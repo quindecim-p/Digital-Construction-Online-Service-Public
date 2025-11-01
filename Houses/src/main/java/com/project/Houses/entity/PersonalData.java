@@ -14,7 +14,12 @@ public class PersonalData {
 
     private String firstName;
     private String lastName;
+
+    @Column(nullable = false)
     private String phoneNumber;
+
+    @Column(unique = true)
+    private String email;
 
     private String companyName;
     @Column(columnDefinition = "TEXT")
@@ -25,4 +30,5 @@ public class PersonalData {
     @JoinColumn(name = "id")
     @ToString.Exclude
     private User user;
+
 }
