@@ -15,6 +15,7 @@ import org.springframework.security.authentication.UsernamePasswordAuthenticatio
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+import org.springframework.util.StringUtils;
 
 @Service
 @RequiredArgsConstructor
@@ -27,24 +28,42 @@ public class AuthenticationServiceImpl implements AuthenticationService {
     @Override
     @Transactional
     public JwtAuthenticationResponse signup(SignUpRequest request) {
+        // 1. Проверяем выбранную роль и валидируем поля риелтора
+        if (request.getRole() == Role.ROLE_SELLER) {
+            if (!StringUtils.hasText(request.getCompanyName())) {
+                // Вместо стандартной ошибки валидации, бросаем более понятное исключение
+                throw new IllegalArgumentException("Название компании обязательно для риелтора.");
+            }
+        }
+
         var user = new User();
         user.setLogin(request.getLogin());
         user.setPassword(passwordEncoder.encode(request.getPassword()));
-        user.setRole(Role.ROLE_BUYER);
 
+        user.setRole(request.getRole());
+
+        var personalData = getPersonalData(request, user);
+        user.setPersonalData(personalData);
+
+        userRepository.save(user);
+        var jwt = jwtService.generateToken(user);
+        return new JwtAuthenticationResponse(jwt);
+    }
+
+    private static PersonalData getPersonalData(SignUpRequest request, User user) {
         var personalData = new PersonalData();
         personalData.setEmail(request.getEmail());
         personalData.setFirstName(request.getFirstName());
         personalData.setLastName(request.getLastName());
         personalData.setPhoneNumber(request.getPhoneNumber());
 
+        if (request.getRole() == Role.ROLE_SELLER) {
+            personalData.setCompanyName(request.getCompanyName());
+            personalData.setRealtorInfo(request.getRealtorInfo());
+        }
+
         personalData.setUser(user);
-        user.setPersonalData(personalData);
-
-        userRepository.save(user);
-
-        var jwt = jwtService.generateToken(user);
-        return new JwtAuthenticationResponse(jwt);
+        return personalData;
     }
 
     @Override

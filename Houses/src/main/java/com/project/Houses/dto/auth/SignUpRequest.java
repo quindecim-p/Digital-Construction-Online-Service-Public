@@ -1,7 +1,9 @@
 package com.project.Houses.dto.auth;
 
+import com.project.Houses.enums.Role;
 import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Pattern;
 import jakarta.validation.constraints.Size;
 import lombok.Data;
@@ -30,4 +32,10 @@ public class SignUpRequest {
     @NotBlank(message = "Номер телефона не может быть пустым")
     @Pattern(regexp = "^\\+375\\d{9}$", message = "Номер телефона должен быть в формате +375XXXXXXXXX")
     private String phoneNumber;
+
+    @NotNull(message = "Необходимо выбрать роль")
+    private Role role;
+
+    private String companyName;
+    private String realtorInfo;
 }

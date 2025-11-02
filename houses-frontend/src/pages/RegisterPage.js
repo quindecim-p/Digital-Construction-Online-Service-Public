@@ -10,7 +10,10 @@ const RegisterPage = ({ onLogin }) => {
     confirmPassword: '',
     firstName: '',
     lastName: '',
-    phoneNumber: ''
+    phoneNumber: '',
+    role: 'ROLE_BUYER', // <-- Роль по умолчанию
+    companyName: '',
+    realtorInfo: ''
   });
   const [message, setMessage] = useState({ text: '', type: '' });
   const [isLoading, setIsLoading] = useState(false);
@@ -18,6 +21,10 @@ const RegisterPage = ({ onLogin }) => {
 
   const handleChange = (e) => {
     setFormData({ ...formData, [e.target.name]: e.target.value });
+  };
+
+  const handleRoleChange = (e) => {
+    setFormData({ ...formData, role: e.target.value });
   };
 
   const handleSubmit = async (e) => {
@@ -38,10 +45,8 @@ const RegisterPage = ({ onLogin }) => {
       setMessage({ text: 'Регистрация прошла успешно!', type: 'success' });
       setTimeout(() => navigate('/'), 1500);
     } catch (error) {
-      let errorMessage = 'Произошла неизвестная ошибка.';
-      if (error.response?.data?.errors) {
-        errorMessage = error.response.data.errors[0].defaultMessage;
-      } else if (error.response?.data?.message) {
+      let errorMessage = 'Произошла неизвестная ошибка';
+      if (error.response?.data?.message) {
         errorMessage = error.response.data.message;
       }
       setMessage({ text: errorMessage, type: 'error' });
@@ -51,13 +56,23 @@ const RegisterPage = ({ onLogin }) => {
   };
 
   return (
-    // ИСПРАВЛЕНИЕ: Добавляем недостающий контейнер для центрирования
     <div className="auth-container">
       <div className="auth-form-wrapper">
         <h2 className="auth-title">Создать аккаунт</h2>
         <p className="auth-subtitle">Присоединяйтесь к платформе PrimeEstates</p>
         
         <form onSubmit={handleSubmit}>
+          <div className="role-selector">
+            <label className={formData.role === 'ROLE_BUYER' ? 'active' : ''}>
+              <input type="radio" value="ROLE_BUYER" checked={formData.role === 'ROLE_BUYER'} onChange={handleRoleChange} />
+              Я Покупатель
+            </label>
+            <label className={formData.role === 'ROLE_SELLER' ? 'active' : ''}>
+              <input type="radio" value="ROLE_SELLER" checked={formData.role === 'ROLE_SELLER'} onChange={handleRoleChange} />
+              Я Риелтор
+            </label>
+          </div>
+
           <div className="input-group">
               <label className="input-label">Логин *</label>
               <input type="text" name="login" required className="input-field" onChange={handleChange} />
@@ -86,6 +101,21 @@ const RegisterPage = ({ onLogin }) => {
               <label className="input-label">Телефон *</label>
               <input type="tel" name="phoneNumber" required className="input-field" placeholder="+375XXXXXXXXX" onChange={handleChange} />
           </div>
+
+          {/* --- НОВЫЙ БЛОК, КОТОРЫЙ ПОЯВЛЯЕТСЯ ДЛЯ РИЕЛТОРА --- */}
+          {formData.role === 'ROLE_SELLER' && (
+            <>
+              <div className="input-group">
+                <label className="input-label">Название компании *</label>
+                <input type="text" name="companyName" required className="input-field" onChange={handleChange} />
+              </div>
+              <div className="input-group">
+                <label className="input-label">Информация о себе/компании</label>
+                <textarea name="realtorInfo" className="input-field" rows="3" onChange={handleChange}></textarea>
+              </div>
+            </>
+          )}
+
           <button type="submit" className="submit-button" disabled={isLoading}>
             {isLoading ? 'Регистрация...' : 'Зарегистрироваться'}
           </button>

@@ -44,7 +44,6 @@ body {
   justify-content: center; /* Центрируем по горизонтали */
   align-items: center; /* Центрируем по вертикали */
   padding: 2rem;
-  background-color: var(--background-light);
 }
 
 .auth-form-wrapper {
@@ -62,6 +61,7 @@ body {
   font-size: 2.5rem;
   font-weight: 700;
   margin-bottom: 0.5rem;
+  margin-top: 0;
 }
 
 .auth-subtitle {
@@ -166,7 +166,7 @@ body {
 .main-nav {
   display: flex;
   justify-content: space-between;
-  align-items: center;
+  align-items: center; /* <-- ВОТ ЭТА СТРОКА РЕШАЕТ ПРОБЛЕМУ */
   max-width: 1400px;
   margin: 0 auto;
 }
@@ -302,6 +302,7 @@ body {
 .cta-button:hover {
   transform: translateY(-3px);
   box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+  cursor: pointer;
 }
 
 .features-section {
@@ -311,6 +312,7 @@ body {
   padding: 4rem 2rem;
   max-width: 1200px;
   margin: 0 auto;
+  background-color: var(--background-dark);
 }
 
 .feature-card {
@@ -337,4 +339,184 @@ body {
   border-top: 1px solid var(--border-color);
   color: var(--secondary-text);
   background-color: var(--background-light);
+}
+
+/* --- Стили для выбора роли --- */
+.role-selector {
+  display: flex;
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  overflow: hidden;
+  margin-bottom: 2rem;
+}
+
+.role-selector label {
+  flex: 1;
+  padding: 0.8rem;
+  text-align: center;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+  color: var(--secondary-text);
+  position: relative;
+}
+
+.role-selector label.active {
+  background-color: var(--accent-gold);
+  color: var(--background-dark);
+  font-weight: 700;
+}
+
+.role-selector input[type="radio"] {
+  /* Прячем стандартный radio button */
+  position: absolute;
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+textarea.input-field {
+  resize: vertical;
+  min-height: 80px;
+}
+
+/* --- Стили страницы профиля --- */
+.container {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 2rem;
+}
+
+.page-container {
+  animation: fadeIn 0.5s ease-in-out;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.profile-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 2rem;
+  border-bottom: 1px solid var(--border-color);
+  padding-bottom: 1.5rem;
+}
+
+.profile-header h1 {
+  margin: 0;
+}
+
+.profile-form {
+  display: flex;
+  flex-direction: column;
+  gap: 2.5rem;
+}
+
+.form-section {
+  background-color: var(--background-light);
+  padding: 2rem;
+  border-radius: 12px;
+  border: 1px solid var(--border-color);
+}
+
+.form-section h3 {
+  margin-top: 0;
+  margin-bottom: 1.5rem;
+  color: var(--accent-gold);
+}
+
+.input-group-row {
+  display: flex;
+  gap: 1.5rem;
+}
+
+.input-group-row .input-group {
+  flex: 1;
+}
+
+.profile-form .input-field:disabled {
+  background-color: var(--surface-color);
+  color: var(--secondary-text);
+  cursor: not-allowed;
+}
+
+.form-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 1rem;
+  margin-top: 1rem;
+}
+
+.danger-zone {
+  margin-top: 4rem;
+  margin-bottom: 2rem;
+  border: 1px solid var(--error-color);
+  border-radius: 12px;
+  padding: 2rem;
+  background-color: rgba(207, 102, 121, 0.05);
+}
+
+.danger-zone h3 {
+  margin-top: 0;
+  color: var(--error-color);
+}
+
+.danger-zone-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem 0;
+}
+
+.danger-zone-item:not(:last-child) {
+  border-bottom: 1px solid var(--border-color);
+}
+
+.danger-zone-item p {
+  color: var(--secondary-text);
+  margin: 0.5rem 0 0 0;
+  font-size: 0.9rem;
+}
+
+/* --- ИСПРАВЛЕНИЕ: Выравнивание в "Зоне опасности" --- */
+.danger-zone-item div {
+  /* Это контейнер для текста */
+  margin-right: 1rem; /* Добавим небольшой отступ справа от текста */
+}
+
+.danger-zone-item h4,
+.danger-zone-item p {
+  margin: 0; /* Убираем все стандартные отступы у заголовка и параграфа */
+}
+
+.danger-zone-item h4 {
+  margin-bottom: 0.25rem; /* Добавляем маленький отступ между заголовком и параграфом */
+}
+
+.cta-button.danger {
+  background-color: var(--error-color);
+  color: var(--primary-text);
+  border: none;
+}
+
+/* --- Стили для индикатора загрузки --- */
+.loading-spinner {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  width: 50px;
+  height: 50px;
+  border: 5px solid var(--surface-color);
+  border-top-color: var(--accent-gold);
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+  transform: translate(-50%, -50%);
+}
+
+@keyframes spin {
+  to {
+    transform: translate(-50%, -50%) rotate(360deg);
+  }
 }

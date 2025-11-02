@@ -1,0 +1,10 @@
+package com.project.Houses.service;
+
+import com.project.Houses.dto.user.ProfileUpdateDto;
+import com.project.Houses.dto.user.UserProfileDto;
+import org.springframework.security.core.userdetails.UserDetails;
+
+public interface ProfileService {
+    UserProfileDto getProfile(UserDetails currentUser);
+    UserProfileDto updateProfile(UserDetails currentUser, ProfileUpdateDto profileUpdateDto);
+}
