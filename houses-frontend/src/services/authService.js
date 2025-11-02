@@ -1,10 +1,10 @@
 import axios from 'axios';
 
+const API_URL = 'http://localhost:8080/api/auth';
+
 const apiClient = axios.create({
-  baseURL: 'http://localhost:8080/api/auth',
-  headers: {
-    'Content-Type': 'application/json'
-  }
+  baseURL: API_URL,
+  headers: { 'Content-Type': 'application/json' }
 });
 
 export const signUp = (userData) => {
@@ -13,4 +13,9 @@ export const signUp = (userData) => {
 
 export const signIn = (credentials) => {
   return apiClient.post('/signin', credentials);
+};
+
+export const logout = () => {
+  localStorage.removeItem('token');
+  localStorage.removeItem('user');
 };
