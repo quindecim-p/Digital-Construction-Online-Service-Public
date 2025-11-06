@@ -1,10 +1,12 @@
 package com.project.Houses.controller;
 
+import com.project.Houses.dto.user.PasswordChangeDto;
 import com.project.Houses.dto.user.ProfileUpdateDto;
 import com.project.Houses.dto.user.UserProfileDto;
 import com.project.Houses.service.ProfileService;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
+import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.security.core.userdetails.UserDetails;
@@ -27,5 +29,13 @@ public class ProfileController {
             @AuthenticationPrincipal UserDetails currentUser,
             @Valid @RequestBody ProfileUpdateDto profileUpdateDto) {
         return ResponseEntity.ok(profileService.updateProfile(currentUser, profileUpdateDto));
+    }
+
+    @PutMapping("/change-password")
+    public ResponseEntity<Void> changeCurrentUserPassword(
+            @AuthenticationPrincipal UserDetails currentUser,
+            @Valid @RequestBody PasswordChangeDto passwordChangeDto) {
+        profileService.changePassword(currentUser, passwordChangeDto);
+        return new ResponseEntity<>(HttpStatus.OK);
     }
 }

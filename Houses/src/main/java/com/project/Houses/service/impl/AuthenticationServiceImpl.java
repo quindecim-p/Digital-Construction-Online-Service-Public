@@ -17,6 +17,8 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.util.StringUtils;
 
+import java.time.LocalDateTime;
+
 @Service
 @RequiredArgsConstructor
 public class AuthenticationServiceImpl implements AuthenticationService {
@@ -28,10 +30,8 @@ public class AuthenticationServiceImpl implements AuthenticationService {
     @Override
     @Transactional
     public JwtAuthenticationResponse signup(SignUpRequest request) {
-        // 1. Проверяем выбранную роль и валидируем поля риелтора
         if (request.getRole() == Role.ROLE_SELLER) {
             if (!StringUtils.hasText(request.getCompanyName())) {
-                // Вместо стандартной ошибки валидации, бросаем более понятное исключение
                 throw new IllegalArgumentException("Название компании обязательно для риелтора.");
             }
         }
@@ -67,13 +67,23 @@ public class AuthenticationServiceImpl implements AuthenticationService {
     }
 
     @Override
+    @Transactional // <-- Добавляем аннотацию, так как теперь мы изменяем данные
     public JwtAuthenticationResponse signin(SignInRequest request) {
+        // 1. Проверяем, что логин и пароль верны
         authenticationManager.authenticate(
                 new UsernamePasswordAuthenticationToken(request.getLogin(), request.getPassword()));
 
+        // 2. Находим пользователя в базе
         var user = userRepository.findByLogin(request.getLogin())
-                .orElseThrow(() -> new IllegalArgumentException("Invalid login or password."));
+                .orElseThrow(() -> new IllegalArgumentException("Неверный логин или пароль."));
 
+        // 3. Устанавливаем текущее время в поле lastLoginDate
+        user.setLastLoginDate(LocalDateTime.now()); // <-- НОВАЯ СТРОКА
+
+        // 4. Сохраняем обновленного пользователя обратно в базу данных
+        userRepository.save(user); // <-- НОВАЯ СТРОКА
+
+        // 5. Генерируем токен и возвращаем его
         var jwt = jwtService.generateToken(user);
         return new JwtAuthenticationResponse(jwt);
     }

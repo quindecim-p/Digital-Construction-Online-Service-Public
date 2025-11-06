@@ -29,3 +29,7 @@ export const getProfile = () => {
 export const updateProfile = (profileData) => {
     return apiClient.put('/profile', profileData);
 };
+
+export const changePassword = (passwordData) => {
+    return apiClient.put('/profile/change-password', passwordData);
+};

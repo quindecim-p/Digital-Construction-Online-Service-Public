@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import { Link } from 'react-router-dom'; // <-- ДОБАВЬТЕ ИЛИ ИЗМЕНИТЕ ЭТУ СТРОКУ
 import { getProfile, updateProfile } from '../services/apiService';
 
 const ProfilePage = () => {
@@ -13,7 +14,7 @@ const ProfilePage = () => {
       setProfile(response.data);
     } catch (error) {
       console.error("Ошибка при загрузке профиля:", error);
-      setMessage({ text: 'Не удалось загрузить данные профиля.', type: 'error' });
+      setMessage({ text: 'Не удалось загрузить данные профиля', type: 'error' });
     } finally {
       setIsLoading(false);
     }
@@ -134,7 +135,7 @@ const ProfilePage = () => {
             <h4>Сменить пароль</h4>
             <p>Рекомендуется периодически обновлять пароль для повышения безопасности.</p>
           </div>
-          <button className="cta-button secondary" disabled>Сменить</button>
+          <Link to="/settings" className="cta-button secondary">Сменить</Link>
         </div>
         <div className="danger-zone-item">
           <div>

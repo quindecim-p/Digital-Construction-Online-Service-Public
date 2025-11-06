@@ -1,5 +1,6 @@
 package com.project.Houses.service.impl;
 
+import com.project.Houses.dto.user.PasswordChangeDto;
 import com.project.Houses.dto.user.ProfileUpdateDto;
 import com.project.Houses.dto.user.UserProfileDto;
 import com.project.Houses.entity.PersonalData;
@@ -10,6 +11,7 @@ import com.project.Houses.service.ProfileService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.security.core.userdetails.UsernameNotFoundException;
+import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -18,6 +20,7 @@ import org.springframework.transaction.annotation.Transactional;
 public class ProfileServiceImpl implements ProfileService {
 
     private final UserRepository userRepository;
+    private final PasswordEncoder passwordEncoder;
 
     @Override
     public UserProfileDto getProfile(UserDetails currentUser) {
@@ -53,6 +56,23 @@ public class ProfileServiceImpl implements ProfileService {
         }
 
         return getProfile(currentUser);
+    }
+
+    @Override
+    @Transactional
+    public void changePassword(UserDetails currentUser, PasswordChangeDto passwordChangeDto) {
+        User user = findUserByDetails(currentUser);
+
+        // 1. Проверяем, что старый пароль введен верно
+        if (!passwordEncoder.matches(passwordChangeDto.getOldPassword(), user.getPassword())) {
+            throw new IllegalArgumentException("Неверный текущий пароль");
+        }
+
+        // 2. Кодируем и устанавливаем новый пароль
+        user.setPassword(passwordEncoder.encode(passwordChangeDto.getNewPassword()));
+
+        // 3. Сохраняем изменения
+        userRepository.save(user);
     }
 
     private User findUserByDetails(UserDetails userDetails) {

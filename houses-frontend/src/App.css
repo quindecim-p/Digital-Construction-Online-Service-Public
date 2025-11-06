@@ -176,6 +176,12 @@ body {
   font-weight: 800;
   color: var(--primary-text);
   text-decoration: none;
+  transition: color 0.3s ease; /* <-- Добавляем плавный переход */
+}
+
+/* --- ДОБАВЬТЕ ЭТОТ НОВЫЙ БЛОК --- */
+.logo:hover {
+  color: var(--accent-gold);
 }
 
 .nav-links {
@@ -444,7 +450,7 @@ textarea.input-field {
 
 .form-actions {
   display: flex;
-  justify-content: flex-end;
+  justify-content: center;
   gap: 1rem;
   margin-top: 1rem;
 }
@@ -519,4 +525,207 @@ textarea.input-field {
   to {
     transform: translate(-50%, -50%) rotate(360deg);
   }
+}
+
+/* --- Стили для выпадающего меню профиля --- */
+.profile-dropdown {
+  position: relative;
+}
+
+.profile-avatar-button {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background-color: var(--accent-gold);
+  color: var(--background-dark);
+  border: 2px solid var(--accent-gold);
+  font-size: 1.2rem;
+  font-weight: 700;
+  cursor: pointer;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  transition: box-shadow 0.3s ease;
+}
+
+.profile-avatar-button:hover {
+  box-shadow: 0 0 0 4px rgba(212, 175, 55, 0.2);
+}
+
+.dropdown-menu {
+  position: absolute;
+  top: calc(100% + 10px);
+  right: 0;
+  background-color: var(--surface-color);
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  width: 240px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+  z-index: 1100;
+  overflow: hidden;
+  animation: fadeInDown 0.2s ease-in-out;
+  padding: 0.5rem 0; /* <-- ДОБАВЬТЕ ЭТУ СТРОКУ */
+}
+
+@keyframes fadeInDown {
+  from { opacity: 0; transform: translateY(-10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.dropdown-header {
+  display: flex;
+  align-items: center;
+  padding: 1rem;
+}
+
+.dropdown-avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background-color: var(--accent-gold);
+  color: var(--background-dark);
+  font-size: 1.2rem;
+  font-weight: 700;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-right: 1rem;
+}
+
+.dropdown-user-info {
+  display: flex;
+  flex-direction: column;
+}
+
+.dropdown-username {
+  font-weight: 600;
+  color: var(--primary-text);
+}
+
+.dropdown-role {
+  font-size: 0.8rem;
+  color: var(--secondary-text);
+  text-transform: capitalize;
+}
+
+.dropdown-divider {
+  height: 1px;
+  background-color: var(--border-color);
+  margin: 0.5rem 0;
+}
+
+.dropdown-item {
+  display: block;
+  width: 100%;
+  padding: 0.75rem 1rem;
+  background: none;
+  border: none;
+  text-align: left;
+  font-size: 0.95rem;
+  color: var(--primary-text);
+  text-decoration: none;
+  transition: background-color 0.2s ease;
+  cursor: pointer;
+}
+
+.dropdown-item:hover {
+  background-color: var(--background-light);
+}
+
+.dropdown-item-logout {
+  color: var(--error-color);
+}
+
+/* --- Стили страницы настроек --- */
+.settings-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2rem;
+}
+
+.settings-card {
+  background-color: var(--background-light);
+  padding: 2rem;
+  border-radius: 12px;
+  border: 1px solid var(--border-color);
+}
+
+.settings-card h3 {
+  margin-top: 0;
+  margin-bottom: 2rem;
+  color: var(--accent-gold);
+}
+
+.settings-description {
+  color: var(--secondary-text);
+  margin-top: 0;
+  margin-bottom: 2rem;
+}
+
+.settings-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem 0;
+}
+
+.settings-item:not(:last-child) {
+  border-bottom: 1px solid var(--border-color);
+}
+
+
+/* Стили для переключателя (toggle switch) */
+.switch {
+  position: relative;
+  display: inline-block;
+  width: 50px;
+  height: 28px;
+}
+
+.switch input { 
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+.slider {
+  position: absolute;
+  cursor: pointer;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: var(--surface-color);
+  transition: .4s;
+}
+
+.slider:before {
+  position: absolute;
+  content: "";
+  height: 20px;
+  width: 20px;
+  left: 4px;
+  bottom: 4px;
+  background-color: white;
+  transition: .4s;
+}
+
+input:checked + .slider {
+  background-color: var(--accent-gold);
+}
+
+input:focus + .slider {
+  box-shadow: 0 0 1px var(--accent-gold);
+}
+
+input:checked + .slider:before {
+  transform: translateX(22px);
+}
+
+.slider.round {
+  border-radius: 34px;
+}
+
+.slider.round:before {
+  border-radius: 50%;
 }
