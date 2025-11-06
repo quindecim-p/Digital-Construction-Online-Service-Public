@@ -11,6 +11,8 @@ import RegisterPage from './pages/RegisterPage';
 import ProfilePage from './pages/ProfilePage';
 import SettingsPage from './pages/SettingsPage';
 import CatalogPage from './pages/CatalogPage';
+import ForgotPasswordPage from './pages/ForgotPasswordPage';
+import ResetPasswordPage from './pages/ResetPasswordPage';
 
 // Buyer Pages
 import MyProjectsPage from './pages/buyer/MyProjectsPage';
@@ -69,7 +71,7 @@ const AppRoutes = () => {
   const handleLogout = () => {
     setUser(null);
     localStorage.removeItem('token');
-    navigate('/'); // <-- Теперь navigate используется
+    navigate('/');
   };
 
   if (isLoading) {
@@ -84,6 +86,8 @@ const AppRoutes = () => {
         <Route path="/login" element={user ? <Navigate to="/" /> : <LoginPage onLogin={handleLogin} />} />
         <Route path="/register" element={user ? <Navigate to="/" /> : <RegisterPage onLogin={handleLogin} />} />
         <Route path="/catalog" element={<CatalogPage />} />
+        <Route path="/forgot-password" element={<ForgotPasswordPage />} />
+        <Route path="/reset-password" element={<ResetPasswordPage />} />
 
         {/* --- Общие защищенные роуты --- */}
         <Route path="/profile" element={<ProtectedRoute user={user} allowedRoles={['ROLE_BUYER', 'ROLE_SELLER', 'ROLE_ADMIN']}><ProfilePage /></ProtectedRoute>} />

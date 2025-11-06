@@ -19,3 +19,11 @@ export const logout = () => {
   localStorage.removeItem('token');
   localStorage.removeItem('user');
 };
+
+export const forgotPassword = (email) => {
+  return apiClient.post('/password/forgot', { email });
+};
+
+export const resetPassword = (data) => {
+  return apiClient.post('/password/reset', data);
+};

@@ -729,3 +729,25 @@ input:checked + .slider:before {
 .slider.round:before {
   border-radius: 50%;
 }
+
+/* --- ИСПРАВЛЕНИЕ: Ссылка "Забыли пароль?" под кнопкой входа --- */
+.forgot-password-link {
+  text-align: center; /* Центрируем текст ссылки */
+  margin-top: 1rem;   /* Добавляем отступ сверху от кнопки "Войти" */
+}
+    
+.forgot-password-link a, .forgot-password-link a:visited {
+  color: var(--secondary-text);
+  font-size: 0.9rem;
+  text-decoration: none;
+  transition: color 0.3s ease;
+}
+    
+.forgot-password-link a:hover {
+  color: var(--accent-gold);
+}
+
+/* Возвращаем кнопке 100% ширины, если она была изменена */
+.submit-button {
+  width: 100%;
+}

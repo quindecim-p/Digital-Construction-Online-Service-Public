@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { Link } from 'react-router-dom'; // <-- ДОБАВЬТЕ ИЛИ ИЗМЕНИТЕ ЭТУ СТРОКУ
+import { Link } from 'react-router-dom';
 import { getProfile, updateProfile } from '../services/apiService';
 
 const ProfilePage = () => {
@@ -45,7 +45,13 @@ const ProfilePage = () => {
     }
   };
 
+  const handleEditClick = () => {
+    setMessage({ text: '', type: '' });
+    setIsEditing(true);
+  };
+
   const handleCancel = () => {
+    setMessage({ text: '', type: '' });
     setIsEditing(false);
     fetchProfile();
   };
@@ -63,7 +69,7 @@ const ProfilePage = () => {
       <div className="profile-header">
         <h1>Личный кабинет</h1>
         {!isEditing && (
-          <button className="cta-button primary" onClick={() => setIsEditing(true)}>
+          <button className="cta-button primary" onClick={handleEditClick}>
             Редактировать
           </button>
         )}

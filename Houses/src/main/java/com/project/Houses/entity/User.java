@@ -66,6 +66,9 @@ public class User implements UserDetails {
     @OneToMany(mappedBy = "author", cascade = CascadeType.ALL, fetch = FetchType.LAZY)
     private List<Comment> comments;
 
+    private String passwordResetToken;
+    private LocalDateTime tokenExpiryDate;
+
     @PrePersist
     protected void onCreate() {
         this.registrationDate = LocalDateTime.now();

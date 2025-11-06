@@ -27,7 +27,7 @@ const LoginPage = ({ onLogin }) => {
       setMessage({ text: 'Вход выполнен успешно!', type: 'success' });
       setTimeout(() => navigate('/'), 1500);
     } catch (error) {
-      let errorMessage = 'Произошла неизвестная ошибка.';
+      let errorMessage = 'Произошла неизвестная ошибка';
       if (error.response?.data?.message) {
         errorMessage = error.response.data.message;
       }
@@ -64,8 +64,12 @@ const LoginPage = ({ onLogin }) => {
           </div>
 
           <button type="submit" className="submit-button" disabled={isLoading}>
-            {isLoading ? 'Вход...' : 'Войти'}
+              {isLoading ? 'Вход...' : 'Войти'}
           </button>
+
+          <div className="forgot-password-link">
+              <Link to="/forgot-password">Забыли пароль?</Link>
+          </div>
         </form>
 
         {message.text && (

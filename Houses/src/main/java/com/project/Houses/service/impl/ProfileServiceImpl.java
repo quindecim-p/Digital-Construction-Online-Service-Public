@@ -45,6 +45,22 @@ public class ProfileServiceImpl implements ProfileService {
         User user = findUserByDetails(currentUser);
         PersonalData personalData = user.getPersonalData();
 
+        String newEmail = profileUpdateDto.getEmail();
+
+        if (!personalData.getEmail().equals(newEmail)) {
+            if (userRepository.existsByPersonalDataEmail(newEmail)) {
+                throw new IllegalArgumentException("Этот email уже используется другим пользователем");
+            }
+        }
+
+        String newPhoneNumber = profileUpdateDto.getPhoneNumber();
+
+        if (!personalData.getPhoneNumber().equals(newPhoneNumber)) {
+            if (userRepository.existsByPersonalDataPhoneNumber(newPhoneNumber)) {
+                throw new IllegalArgumentException("Этот номер телефона уже зарегистрирован у другого пользователя");
+            }
+        }
+
         personalData.setEmail(profileUpdateDto.getEmail());
         personalData.setFirstName(profileUpdateDto.getFirstName());
         personalData.setLastName(profileUpdateDto.getLastName());
@@ -63,15 +79,12 @@ public class ProfileServiceImpl implements ProfileService {
     public void changePassword(UserDetails currentUser, PasswordChangeDto passwordChangeDto) {
         User user = findUserByDetails(currentUser);
 
-        // 1. Проверяем, что старый пароль введен верно
         if (!passwordEncoder.matches(passwordChangeDto.getOldPassword(), user.getPassword())) {
             throw new IllegalArgumentException("Неверный текущий пароль");
         }
 
-        // 2. Кодируем и устанавливаем новый пароль
         user.setPassword(passwordEncoder.encode(passwordChangeDto.getNewPassword()));
 
-        // 3. Сохраняем изменения
         userRepository.save(user);
     }
 
