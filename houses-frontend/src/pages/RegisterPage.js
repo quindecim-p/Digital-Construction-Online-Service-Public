@@ -1,8 +1,10 @@
 import React, { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { signUp } from '../services/authService';
+import { useAuth } from '../context/AuthContext';
 
-const RegisterPage = ({ onLogin }) => {
+const RegisterPage = () => {
+  const { login } = useAuth();
   const [formData, setFormData] = useState({
     login: '',
     email: '',
@@ -11,7 +13,7 @@ const RegisterPage = ({ onLogin }) => {
     firstName: '',
     lastName: '',
     phoneNumber: '',
-    role: 'ROLE_BUYER', // <-- Роль по умолчанию
+    role: 'ROLE_BUYER',
     companyName: '',
     realtorInfo: ''
   });
@@ -40,8 +42,8 @@ const RegisterPage = ({ onLogin }) => {
 
     try {
       const response = await signUp(formData);
-      localStorage.setItem('token', response.data.token);
-      onLogin();
+      await login(response.data.token);
+      
       setMessage({ text: 'Регистрация прошла успешно!', type: 'success' });
       setTimeout(() => navigate('/'), 1500);
     } catch (error) {
@@ -102,7 +104,6 @@ const RegisterPage = ({ onLogin }) => {
               <input type="tel" name="phoneNumber" required className="input-field" placeholder="+375XXXXXXXXX" onChange={handleChange} />
           </div>
 
-          {/* --- НОВЫЙ БЛОК, КОТОРЫЙ ПОЯВЛЯЕТСЯ ДЛЯ РИЕЛТОРА --- */}
           {formData.role === 'ROLE_SELLER' && (
             <>
               <div className="input-group">

@@ -35,6 +35,8 @@ public class User implements UserDetails {
 
     private LocalDateTime lastLoginDate;
 
+    private boolean isLocked = false;
+
     @OneToOne(mappedBy = "user", cascade = CascadeType.ALL)
     private PersonalData personalData;
 

@@ -15,11 +15,6 @@ export const signIn = (credentials) => {
   return apiClient.post('/signin', credentials);
 };
 
-export const logout = () => {
-  localStorage.removeItem('token');
-  localStorage.removeItem('user');
-};
-
 export const forgotPassword = (email) => {
   return apiClient.post('/password/forgot', { email });
 };

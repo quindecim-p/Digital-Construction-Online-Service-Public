@@ -1,6 +1,6 @@
-import React, { useState, useEffect } from 'react';
+import React from 'react';
 import { BrowserRouter as Router, Routes, Route, Navigate, useNavigate } from 'react-router-dom';
-import { jwtDecode } from 'jwt-decode';
+import { AuthProvider, useAuth } from './context/AuthContext';
 
 // Layout & Common Pages
 import Layout from './components/Layout';
@@ -13,6 +13,8 @@ import SettingsPage from './pages/SettingsPage';
 import CatalogPage from './pages/CatalogPage';
 import ForgotPasswordPage from './pages/ForgotPasswordPage';
 import ResetPasswordPage from './pages/ResetPasswordPage';
+import ErrorPage from './pages/ErrorPage';
+import ForbiddenPage from './pages/ForbiddenPage';
 
 // Buyer Pages
 import MyProjectsPage from './pages/buyer/MyProjectsPage';
@@ -32,45 +34,15 @@ import AdminModerationPage from './pages/admin/AdminModerationPage';
 import './App.css';
 
 const AppRoutes = () => {
-  const [user, setUser] = useState(null);
-  const [isLoading, setIsLoading] = useState(true); 
+  const { currentUser, isLoading, login, logout } = useAuth();
   const navigate = useNavigate();
 
-  useEffect(() => {
-    try {
-      const token = localStorage.getItem('token');
-      if (token) {
-        const decodedToken = jwtDecode(token);
-        if (decodedToken.exp * 1000 > Date.now()) {
-          setUser(decodedToken);
-        } else {
-          localStorage.removeItem('token');
-        }
-      }
-    } catch (error) {
-      console.error("Ошибка декодирования токена", error);
-      localStorage.removeItem('token');
-    } finally {
-      setIsLoading(false);
-    }
-  }, []);
-
-  const handleLogin = () => {
-    try {
-      const token = localStorage.getItem('token');
-      if (token) {
-        const decodedToken = jwtDecode(token);
-        setUser(decodedToken);
-      }
-    } catch (error) {
-      console.error("Ошибка при обработке входа", error);
-      setUser(null);
-    }
+  const handleLoginSuccess = () => {
+    login();
   };
 
   const handleLogout = () => {
-    setUser(null);
-    localStorage.removeItem('token');
+    logout();
     navigate('/');
   };
 
@@ -79,35 +51,38 @@ const AppRoutes = () => {
   }
 
   return (
-    <Layout user={user} onLogout={handleLogout}>
+    <Layout user={currentUser} onLogout={handleLogout}>
       <Routes>
-        {/* --- Публичные роуты --- */}
-        <Route path="/" element={<HomePage user={user} />} />
-        <Route path="/login" element={user ? <Navigate to="/" /> : <LoginPage onLogin={handleLogin} />} />
-        <Route path="/register" element={user ? <Navigate to="/" /> : <RegisterPage onLogin={handleLogin} />} />
+        <Route path="/" element={<HomePage user={currentUser} />} />
+        <Route path="/login" element={currentUser ? <Navigate to="/" /> : <LoginPage onLogin={handleLoginSuccess} />} />
+        <Route path="/register" element={currentUser ? <Navigate to="/" /> : <RegisterPage onLogin={handleLoginSuccess} />} />
         <Route path="/catalog" element={<CatalogPage />} />
         <Route path="/forgot-password" element={<ForgotPasswordPage />} />
         <Route path="/reset-password" element={<ResetPasswordPage />} />
 
-        {/* --- Общие защищенные роуты --- */}
-        <Route path="/profile" element={<ProtectedRoute user={user} allowedRoles={['ROLE_BUYER', 'ROLE_SELLER', 'ROLE_ADMIN']}><ProfilePage /></ProtectedRoute>} />
 
-        <Route path="/settings" element={user ? <SettingsPage /> : <Navigate to="/login" />}/>
+        <Route path="/profile" element={<ProtectedRoute user={currentUser} allowedRoles={['ROLE_BUYER', 'ROLE_SELLER', 'ROLE_ADMIN']}><ProfilePage /></ProtectedRoute>} />
 
-        {/* --- Роуты Покупателя --- */}
-        <Route path="/my-projects" element={<ProtectedRoute user={user} allowedRoles={['ROLE_BUYER']}><MyProjectsPage /></ProtectedRoute>} />
-        <Route path="/favorites" element={<ProtectedRoute user={user} allowedRoles={['ROLE_BUYER']}><FavoritesPage /></ProtectedRoute>} />
+        <Route path="/settings" element={currentUser ? <SettingsPage /> : <Navigate to="/login" />}/>
 
-        {/* --- Роуты Риелтора --- */}
-        <Route path="/seller/projects" element={<ProtectedRoute user={user} allowedRoles={['ROLE_SELLER']}><SellerProjectsPage /></ProtectedRoute>} />
-        <Route path="/seller/applications" element={<ProtectedRoute user={user} allowedRoles={['ROLE_SELLER']}><SellerApplicationsPage /></ProtectedRoute>} />
-        <Route path="/seller/stats" element={<ProtectedRoute user={user} allowedRoles={['ROLE_SELLER']}><SellerStatsPage /></ProtectedRoute>} />
+        <Route path="/my-projects" element={<ProtectedRoute user={currentUser} allowedRoles={['ROLE_BUYER']}><MyProjectsPage /></ProtectedRoute>} />
+        <Route path="/favorites" element={<ProtectedRoute user={currentUser} allowedRoles={['ROLE_BUYER']}><FavoritesPage /></ProtectedRoute>} />
+
+        <Route path="/seller/projects" element={<ProtectedRoute user={currentUser} allowedRoles={['ROLE_SELLER']}><SellerProjectsPage /></ProtectedRoute>} />
+        <Route path="/seller/applications" element={<ProtectedRoute user={currentUser} allowedRoles={['ROLE_SELLER']}><SellerApplicationsPage /></ProtectedRoute>} />
+        <Route path="/seller/stats" element={<ProtectedRoute user={currentUser} allowedRoles={['ROLE_SELLER']}><SellerStatsPage /></ProtectedRoute>} />
         
-        {/* --- Роуты Администратора --- */}
-        <Route path="/admin/users" element={<ProtectedRoute user={user} allowedRoles={['ROLE_ADMIN']}><AdminUsersPage /></ProtectedRoute>} />
-        <Route path="/admin/stats" element={<ProtectedRoute user={user} allowedRoles={['ROLE_ADMIN']}><AdminStatsPage /></ProtectedRoute>} />
-        <Route path="/admin/reports" element={<ProtectedRoute user={user} allowedRoles={['ROLE_ADMIN']}><AdminReportsPage /></ProtectedRoute>} />
-        <Route path="/admin/moderation" element={<ProtectedRoute user={user} allowedRoles={['ROLE_ADMIN']}><AdminModerationPage /></ProtectedRoute>} />
+        <Route path="/admin/users" element={
+            <ProtectedRoute user={currentUser} allowedRoles={['ROLE_ADMIN']}>
+                <AdminUsersPage onForceLogout={handleLogout} /> 
+            </ProtectedRoute>
+        } />
+        <Route path="/admin/stats" element={<ProtectedRoute user={currentUser} allowedRoles={['ROLE_ADMIN']}><AdminStatsPage /></ProtectedRoute>} />
+        <Route path="/admin/reports" element={<ProtectedRoute user={currentUser} allowedRoles={['ROLE_ADMIN']}><AdminReportsPage /></ProtectedRoute>} />
+        <Route path="/admin/moderation" element={<ProtectedRoute user={currentUser} allowedRoles={['ROLE_ADMIN']}><AdminModerationPage /></ProtectedRoute>} />
+
+        <Route path="/forbidden" element={<ForbiddenPage />} />
+        <Route path="*" element={<ErrorPage code="404" title="Страница не найдена" message="К сожалению, страница, которую вы ищете, не существует." />} />
 
       </Routes>
     </Layout>
@@ -115,9 +90,11 @@ const AppRoutes = () => {
 };
 
 const App = () => (
-  <Router>
-    <AppRoutes />
-  </Router>
+  <AuthProvider>
+    <Router>
+      <AppRoutes />
+    </Router>
+  </AuthProvider>
 );
 
 export default App;

@@ -1,8 +1,10 @@
 import React, { useState, useEffect } from 'react';
-import { useSearchParams, useNavigate } from 'react-router-dom';
+import { useSearchParams, useNavigate, Navigate } from 'react-router-dom';
 import { resetPassword } from '../services/authService';
+import { useAuth } from '../context/AuthContext';
 
 const ResetPasswordPage = () => {
+  const { currentUser } = useAuth();
   const [searchParams] = useSearchParams();
   const [token, setToken] = useState(null);
   const [formData, setFormData] = useState({ newPassword: '', confirmPassword: '' });
@@ -41,6 +43,10 @@ const ResetPasswordPage = () => {
         setIsLoading(false);
     }
   };
+
+  if (currentUser) {
+    return <Navigate to="/profile" replace />;
+  }
 
   return (
     <div className="auth-container">

@@ -1,8 +1,10 @@
 import React, { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { signIn } from '../services/authService';
+import { useAuth } from '../context/AuthContext';
 
-const LoginPage = ({ onLogin }) => {
+const LoginPage = () => {
+  const { login } = useAuth();
   const [formData, setFormData] = useState({
     login: '',
     password: ''
@@ -22,8 +24,8 @@ const LoginPage = ({ onLogin }) => {
 
     try {
       const response = await signIn(formData);
-      localStorage.setItem('token', response.data.token);
-      onLogin();
+      await login(response.data.token);
+      
       setMessage({ text: 'Вход выполнен успешно!', type: 'success' });
       setTimeout(() => navigate('/'), 1500);
     } catch (error) {
@@ -38,7 +40,6 @@ const LoginPage = ({ onLogin }) => {
   };
 
   return (
-    // ИСПРАВЛЕНИЕ: Добавляем недостающий контейнер для центрирования
     <div className="auth-container">
       <div className="auth-form-wrapper">
         <h2 className="auth-title">Вход в PrimeEstates</h2>

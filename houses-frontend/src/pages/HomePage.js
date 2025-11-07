@@ -1,7 +1,10 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
+import { useAuth } from '../context/AuthContext';
 
-const HomePage = ({ user }) => {
+const HomePage = () => {
+  const { currentUser } = useAuth();
+
   return (
     <>
       <section className="hero-section">
@@ -11,7 +14,7 @@ const HomePage = ({ user }) => {
             Элитная недвижимость и строительство <br /> через призму цифровых технологий.
           </p>
           <div className="cta-buttons">
-            {user ? (
+            {currentUser ? (
               <Link to="/catalog" className="cta-button primary">Перейти в каталог</Link>
             ) : (
               <>

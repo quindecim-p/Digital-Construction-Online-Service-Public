@@ -2,10 +2,10 @@ import React from 'react';
 import Header from './Header';
 import Footer from './Footer';
 
-const Layout = ({ children, user, onLogout }) => {
+const Layout = ({ children }) => {
   return (
     <>
-      <Header user={user} onLogout={onLogout} />
+      <Header />
       <main className="main-content">
         {children}
       </main>

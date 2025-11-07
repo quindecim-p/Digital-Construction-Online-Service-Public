@@ -1,7 +1,11 @@
 import React, { useState } from 'react';
+import { useNavigate } from 'react-router-dom';
 import { changePassword } from '../services/apiService';
+import { useAuth } from '../context/AuthContext';
 
 const SettingsPage = () => {
+  const { logout } = useAuth();
+  const navigate = useNavigate();
   const [passwordData, setPasswordData] = useState({
     oldPassword: '',
     newPassword: '',
@@ -29,12 +33,16 @@ const SettingsPage = () => {
         oldPassword: passwordData.oldPassword,
         newPassword: passwordData.newPassword
       });
-      setMessage({ text: 'Пароль успешно изменен!', type: 'success' });
-      setPasswordData({ oldPassword: '', newPassword: '', confirmPassword: '' });
+      setMessage({ text: 'Пароль успешно изменен! Вы будете выведены из системы.', type: 'success' });
+      
+      setTimeout(() => {
+        logout();
+        navigate('/login');
+      }, 2500);
+
     } catch (error) {
       const errorMessage = error.response?.data?.message || 'Ошибка при смене пароля';
       setMessage({ text: errorMessage, type: 'error' });
-    } finally {
       setIsLoading(false);
     }
   };
@@ -46,7 +54,6 @@ const SettingsPage = () => {
       </div>
 
       <div className="settings-grid">
-        {/* --- КАРТОЧКА СМЕНЫ ПАРОЛЯ --- */}
         <div className="settings-card">
           <h3>Смена пароля</h3>
           <form onSubmit={handlePasswordSubmit}>
@@ -75,7 +82,6 @@ const SettingsPage = () => {
           )}
         </div>
 
-        {/* --- КАРТОЧКА УВЕДОМЛЕНИЙ (ЗАГЛУШКА) --- */}
         <div className="settings-card">
           <h3>Уведомления</h3>
           <p className="settings-description">Управляйте уведомлениями, которые вы получаете.</p>

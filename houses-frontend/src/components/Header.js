@@ -1,6 +1,7 @@
 import React from 'react';
 import { Link, NavLink } from 'react-router-dom';
-import ProfileDropdown from './ProfileDropdown'; // <-- ИМПОРТИРУЕМ НОВЫЙ КОМПОНЕНТ
+import ProfileDropdown from './ProfileDropdown';
+import { useAuth } from '../context/AuthContext';
 
 const AppNavLink = ({ to, children }) => (
   <NavLink to={to} className="nav-link">
@@ -8,7 +9,9 @@ const AppNavLink = ({ to, children }) => (
   </NavLink>
 );
 
-const Header = ({ user, onLogout }) => {
+const Header = () => {
+  const { currentUser } = useAuth();
+
   return (
     <header className="main-header">
       <nav className="main-nav">
@@ -16,10 +19,9 @@ const Header = ({ user, onLogout }) => {
           PrimeEstates
         </Link>
         <div className="nav-links">
-          {user ? (
+          {currentUser ? (
             <>
-              {/* --- МЕНЮ ПОКУПАТЕЛЯ --- */}
-              {user.role === 'ROLE_BUYER' && (
+              {currentUser.role === 'ROLE_BUYER' && (
                 <>
                   <AppNavLink to="/catalog">Каталог</AppNavLink>
                   <AppNavLink to="/my-projects">Мои объекты</AppNavLink>
@@ -27,8 +29,7 @@ const Header = ({ user, onLogout }) => {
                 </>
               )}
 
-              {/* --- МЕНЮ РИЕЛТОРА --- */}
-              {user.role === 'ROLE_SELLER' && (
+              {currentUser.role === 'ROLE_SELLER' && (
                 <>
                   <AppNavLink to="/seller/projects">Проекты</AppNavLink>
                   <AppNavLink to="/seller/applications">Заявки</AppNavLink>
@@ -36,8 +37,7 @@ const Header = ({ user, onLogout }) => {
                 </>
               )}
 
-              {/* --- МЕНЮ АДМИНИСТРАТОРА --- */}
-              {user.role === 'ROLE_ADMIN' && (
+              {currentUser.role === 'ROLE_ADMIN' && (
                 <>
                   <AppNavLink to="/admin/users">Пользователи</AppNavLink>
                   <AppNavLink to="/admin/moderation">Модерация</AppNavLink>
@@ -46,13 +46,11 @@ const Header = ({ user, onLogout }) => {
                 </>
               )}
               
-              {/* --- ИЗМЕНЕНИЕ: Заменяем текстовые ссылки на компонент --- */}
-              <ProfileDropdown user={user} onLogout={onLogout} />
+              <ProfileDropdown />
 
             </>
           ) : (
             <>
-              {/* Меню для гостей */}
               <AppNavLink to="/catalog">Каталог</AppNavLink>
               <AppNavLink to="/login">Вход</AppNavLink>
               <Link to="/register" className="nav-button">

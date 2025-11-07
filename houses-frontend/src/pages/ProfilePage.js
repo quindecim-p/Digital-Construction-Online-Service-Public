@@ -1,31 +1,25 @@
 import React, { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
-import { getProfile, updateProfile } from '../services/apiService';
+import { updateProfile } from '../services/apiService';
+import { useAuth } from '../context/AuthContext';
 
 const ProfilePage = () => {
-  const [profile, setProfile] = useState(null);
+  const { currentUser, isLoading: isAuthLoading, updateCurrentUser } = useAuth();
+
+  const [formData, setFormData] = useState(null); 
+  
   const [isEditing, setIsEditing] = useState(false);
-  const [isLoading, setIsLoading] = useState(true);
+  const [isLoading, setIsLoading] = useState(false);
   const [message, setMessage] = useState({ text: '', type: '' });
 
-  const fetchProfile = async () => {
-    try {
-      const response = await getProfile();
-      setProfile(response.data);
-    } catch (error) {
-      console.error("Ошибка при загрузке профиля:", error);
-      setMessage({ text: 'Не удалось загрузить данные профиля', type: 'error' });
-    } finally {
-      setIsLoading(false);
-    }
-  };
-
   useEffect(() => {
-    fetchProfile();
-  }, []);
+    if (currentUser) {
+      setFormData(currentUser);
+    }
+  }, [currentUser]);
 
   const handleChange = (e) => {
-    setProfile({ ...profile, [e.target.name]: e.target.value });
+    setFormData({ ...formData, [e.target.name]: e.target.value });
   };
 
   const handleSave = async (e) => {
@@ -33,8 +27,9 @@ const ProfilePage = () => {
     setIsLoading(true);
     setMessage({ text: '', type: '' });
     try {
-      const response = await updateProfile(profile);
-      setProfile(response.data);
+      const response = await updateProfile(formData);
+      updateCurrentUser(response.data); 
+      
       setMessage({ text: 'Профиль успешно обновлен!', type: 'success' });
       setIsEditing(false);
     } catch (error) {
@@ -53,14 +48,14 @@ const ProfilePage = () => {
   const handleCancel = () => {
     setMessage({ text: '', type: '' });
     setIsEditing(false);
-    fetchProfile();
+    setFormData(currentUser); 
   };
 
-  if (isLoading && !profile) {
+  if (isAuthLoading) {
     return <div className="container"><h2>Загрузка профиля...</h2></div>;
   }
 
-  if (!profile) {
+  if (!formData) {
     return <div className="container"><h2>Не удалось загрузить профиль</h2></div>;
   }
 
@@ -80,38 +75,38 @@ const ProfilePage = () => {
           <h3>Основная информация</h3>
           <div className="input-group">
             <label className="input-label">Логин</label>
-            <input type="text" value={profile.login} className="input-field" disabled />
+            <input type="text" value={formData.login} className="input-field" disabled />
           </div>
           <div className="input-group">
             <label className="input-label">Email</label>
-            <input type="email" name="email" value={profile.email} className="input-field" disabled={!isEditing} onChange={handleChange} />
+            <input type="email" name="email" value={formData.email} className="input-field" disabled={!isEditing} onChange={handleChange} />
           </div>
           <div className="input-group-row">
             <div className="input-group">
               <label className="input-label">Имя</label>
-              <input type="text" name="firstName" value={profile.firstName} className="input-field" disabled={!isEditing} onChange={handleChange} />
+              <input type="text" name="firstName" value={formData.firstName} className="input-field" disabled={!isEditing} onChange={handleChange} />
             </div>
             <div className="input-group">
               <label className="input-label">Фамилия</label>
-              <input type="text" name="lastName" value={profile.lastName} className="input-field" disabled={!isEditing} onChange={handleChange} />
+              <input type="text" name="lastName" value={formData.lastName} className="input-field" disabled={!isEditing} onChange={handleChange} />
             </div>
           </div>
           <div className="input-group">
             <label className="input-label">Телефон</label>
-            <input type="tel" name="phoneNumber" value={profile.phoneNumber} className="input-field" disabled={!isEditing} onChange={handleChange} />
+            <input type="tel" name="phoneNumber" value={formData.phoneNumber} className="input-field" disabled={!isEditing} onChange={handleChange} />
           </div>
         </div>
 
-        {profile.role === 'ROLE_SELLER' && (
+        {formData.role === 'ROLE_SELLER' && (
           <div className="form-section">
             <h3>Информация о риелторе</h3>
             <div className="input-group">
               <label className="input-label">Название компании</label>
-              <input type="text" name="companyName" value={profile.companyName || ''} className="input-field" disabled={!isEditing} onChange={handleChange} />
+              <input type="text" name="companyName" value={formData.companyName || ''} className="input-field" disabled={!isEditing} onChange={handleChange} />
             </div>
             <div className="input-group">
               <label className="input-label">О себе/компании</label>
-              <textarea name="realtorInfo" value={profile.realtorInfo || ''} className="input-field" disabled={!isEditing} rows="4" onChange={handleChange}></textarea>
+              <textarea name="realtorInfo" value={formData.realtorInfo || ''} className="input-field" disabled={!isEditing} rows="4" onChange={handleChange}></textarea>
             </div>
           </div>
         )}

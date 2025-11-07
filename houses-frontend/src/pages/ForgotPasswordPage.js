@@ -1,8 +1,10 @@
 import React, { useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, Navigate } from 'react-router-dom';
 import { forgotPassword } from '../services/authService';
+import { useAuth } from '../context/AuthContext';
 
 const ForgotPasswordPage = () => {
+  const { currentUser } = useAuth();
   const [email, setEmail] = useState('');
   const [message, setMessage] = useState({ text: '', type: '' });
   const [isLoading, setIsLoading] = useState(false);
@@ -22,6 +24,10 @@ const ForgotPasswordPage = () => {
       setIsLoading(false);
     }
   };
+
+  if (currentUser) {
+    return <Navigate to="/profile" replace />;
+  }
 
   return (
     <div className="auth-container">
