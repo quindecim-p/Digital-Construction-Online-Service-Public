@@ -1,10 +1,16 @@
 package com.project.Houses.config;
 
 import com.project.Houses.dto.auth.SignUpRequest;
+import com.project.Houses.dto.comment.CommentDto;
+import com.project.Houses.dto.project.ProjectDetailsDto;
+import com.project.Houses.dto.project.SellerProjectDto;
 import com.project.Houses.dto.user.AdminUserDto;
 import com.project.Houses.dto.user.ProfileUpdateDto;
+import com.project.Houses.dto.user.SellerContactDto;
 import com.project.Houses.dto.user.UserProfileDto;
+import com.project.Houses.entity.Comment;
 import com.project.Houses.entity.PersonalData;
+import com.project.Houses.entity.Project;
 import com.project.Houses.entity.User;
 import org.modelmapper.ModelMapper;
 import org.modelmapper.convention.MatchingStrategies;
@@ -51,6 +57,23 @@ public class ApplicationConfig {
                 .addMappings(mapper -> {
                     mapper.skip(PersonalData::setId);
                     mapper.skip(PersonalData::setUser);
+                });
+
+        modelMapper.typeMap(Project.class, SellerProjectDto.class)
+                .addMappings(mapper -> mapper.skip(SellerProjectDto::setPrimaryImageUrl));
+
+        modelMapper.typeMap(Project.class, ProjectDetailsDto.class)
+                .addMappings(mapper -> {
+                    mapper.skip(ProjectDetailsDto::setImages);
+                    mapper.skip(ProjectDetailsDto::setComments);
+                });
+
+        modelMapper.typeMap(PersonalData.class, SellerContactDto.class);
+
+        modelMapper.typeMap(Comment.class, CommentDto.class)
+                .addMappings(mapper -> {
+                    mapper.map(src -> src.getAuthor().getLogin(), (dest, v) -> dest.getAuthor().setLogin((String) v));
+                    mapper.map(src -> src.getAuthor().getId(), (dest, v) -> dest.getAuthor().setId((Long) v));
                 });
 
         return modelMapper;

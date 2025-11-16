@@ -22,11 +22,9 @@ export default apiClient;
 export const getProfile = () => {
     return apiClient.get('/profile');
 };
-
 export const updateProfile = (profileData) => {
     return apiClient.put('/profile', profileData);
 };
-
 export const changePassword = (passwordData) => {
     return apiClient.put('/profile/change-password', passwordData);
 };
@@ -34,11 +32,37 @@ export const changePassword = (passwordData) => {
 export const getAdminUsers = (params) => {
     return apiClient.get('/admin/users', { params });
 };
-
 export const deleteUser = (userId) => apiClient.delete(`/admin/users/${userId}`);
 export const blockUser = (userId) => apiClient.put(`/admin/users/${userId}/block`);
 export const unblockUser = (userId) => apiClient.put(`/admin/users/${userId}/unblock`);
 export const updateUserByAdmin = (userId, userData) => apiClient.put(`/admin/users/${userId}`, userData);
 export const createUserByAdmin = (userData) => {
     return apiClient.post('/admin/users', userData);
+};
+
+export const getSellerProjects = (filters) => {
+    return apiClient.get('/projects/my-projects', { params: filters });
+};
+export const createProject = (formData) => {
+    return apiClient.post('/projects', formData, {
+        headers: {
+            'Content-Type': 'multipart/form-data',
+        },
+    });
+};
+export const getProjectDetails = (id) => {
+    return apiClient.get(`/projects/${id}`);
+};
+export const addComment = (projectId, commentData) => {
+    return apiClient.post(`/projects/${projectId}/comments`, commentData);
+};
+export const updateProject = (id, formData) => {
+    return apiClient.put(`/projects/${id}`, formData, {
+        headers: {
+            'Content-Type': 'multipart/form-data',
+        },
+    });
+};
+export const deleteProject = (id) => {
+    return apiClient.delete(`/projects/${id}`);
 };

@@ -23,7 +23,6 @@ body {
   color: var(--primary-text);
 }
 
-/* --- ИСПРАВЛЕНИЕ: Структура всего приложения --- */
 #root {
   display: flex;
   flex-direction: column;
@@ -36,8 +35,57 @@ body {
   flex-direction: column; /* Элементы внутри будут располагаться вертикально */
 }
 
+/* --- Стили для всплывающих уведомлений (Toast) --- */
+.toast-notification {
+  position: fixed;
+  bottom: 2rem;
+  right: 2rem;
+  padding: 1rem 1.5rem;
+  border-radius: 8px;
+  color: var(--primary-text);
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  animation: slideIn 0.5s ease-out;
+}
 
-/* --- ИСПРАВЛЕНИЕ: Стили для страниц входа и регистрации --- */
+.toast-notification.success {
+  background-color: var(--success-color);
+}
+.toast-notification.error {
+  background-color: var(--error-color);
+}
+
+.toast-notification p {
+  margin: 0;
+  font-weight: 600;
+}
+
+.toast-close-btn {
+  background: none;
+  border: none;
+  color: var(--primary-text);
+  font-size: 1.5rem;
+  line-height: 1;
+  cursor: pointer;
+  opacity: 0.7;
+}
+.toast-close-btn:hover {
+  opacity: 1;
+}
+
+@keyframes slideIn {
+  from {
+    transform: translateX(100%);
+    opacity: 0;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
 .auth-container {
   display: flex; /* Включаем flex */
   flex-grow: 1; /* Разрешаем этому контейнеру расти, чтобы занять все место в .main-content */
@@ -97,6 +145,48 @@ body {
   outline: none;
   border-color: var(--accent-gold);
   box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.2);
+}
+
+/* --- ГЛОБАЛЬНЫЕ СТИЛИ ДЛЯ ВЫПАДАЮЩЕГО СПИСКА (ФИНАЛЬНАЯ ВЕРСИЯ) --- */
+select.input-field {
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  appearance: none;
+  
+  /* Используем тот же background и border, что и у input-field */
+  background-color: var(--background-light);
+  border: 1px solid var(--border-color);
+  
+  /* Добавляем свою стрелку и настраиваем ее позицию */
+  background-image: url('data:image/svg+xml;charset=US-ASCII,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22292.4%22%20height%3D%22292.4%22%3E%3Cpath%20fill%3D%22%23A0A0A0%22%20d%3D%22M287%2069.4a17.6%2017.6%200%200%200-13-5.4H18.4c-5%200-9.3%201.8-12.9%205.4A17.6%2017.6%200%200%200%200%2082.2c0%205%201.8%209.3%205.4%2012.9l128%20127.9c3.6%203.6%207.8%205.4%2012.8%205.4s9.2-1.8%2012.8-5.4L287%2095c3.5-3.5%205.4-7.8%205.4-12.8%200-5-1.9-9.2-5.5-12.8z%22%2F%3E%3C%2Fsvg%3E');
+  background-repeat: no-repeat;
+  background-position: right 1rem center; /* Отодвинули от края */
+  background-size: .65em auto;
+  padding-right: 2.5rem;
+  cursor: pointer;
+  
+  /* Плавно меняем цвет стрелки при фокусе, как и рамку */
+  transition: border-color 0.3s ease, box-shadow 0.3s ease, background-image 0.3s ease;
+}
+
+/* Добавляем hover-эффект, как у других полей */
+select.input-field:hover {
+  border-color: var(--secondary-text);
+}
+
+/* При фокусе рамка и СТРЕЛКА становятся золотыми */
+select.input-field:focus {
+  outline: none;
+  border-color: var(--accent-gold);
+  box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.2);
+  background-image: url('data:image/svg+xml;charset=US-ASCII,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22292.4%22%20height%3D%22292.4%22%3E%3Cpath%20fill%3D%22%23D4AF37%22%20d%3D%22M287%2069.4a17.6%2017.6%200%200%200-13-5.4H18.4c-5%200-9.3%201.8-12.9%205.4A17.6%2017.6%200%200%200%200%2082.2c0%205%201.8%209.3%205.4%2012.9l128%20127.9c3.6%203.6%207.8%205.4%2012.8%205.4s9.2-1.8%2012.8-5.4L287%2095c3.5-3.5%205.4-7.8%205.4-12.8%200-5-1.9-9.2-5.5-12.8z%22%2F%3E%3C%2Fsvg%3E');
+}
+
+/* Стили для опций (сработают в Firefox, но не изменят синюю подсветку в Chrome) */
+select.input-field option {
+  background-color: var(--surface-color);
+  color: var(--primary-text);
+  padding: 1rem; /* Для наглядности, но может не сработать */
 }
 
 .submit-button {
@@ -392,6 +482,12 @@ textarea.input-field {
   padding: 2rem;
 }
 
+.container-wide {
+  max-width: 1200px; /* Значительно шире, чем 900px */
+  margin: 0 auto;
+  padding: 2rem;
+}
+
 .page-container {
   animation: fadeIn 0.5s ease-in-out;
 }
@@ -486,9 +582,7 @@ textarea.input-field {
   font-size: 0.9rem;
 }
 
-/* --- ИСПРАВЛЕНИЕ: Выравнивание в "Зоне опасности" --- */
 .danger-zone-item div {
-  /* Это контейнер для текста */
   margin-right: 1rem; /* Добавим небольшой отступ справа от текста */
 }
 
@@ -1048,4 +1142,571 @@ input:checked + .slider:before {
   overflow-y: auto; /* Добавляем вертикальный скролл */
   padding-right: 15px; /* Чтобы скроллбар не наезжал на контент */
   margin-right: -15px; /* Компенсируем сдвиг от паддинга */
+}
+
+.project-creation-form {
+  gap: 0; /* Убираем gap от profile-form, т.к. form-section уже имеет margin */
+}
+
+.project-image-uploader {
+    margin-top: 1rem;
+}
+
+.project-image-previews {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+}
+
+.project-image-preview-item {
+    position: relative;
+    width: 120px;
+    height: 120px;
+}
+
+.project-image-preview-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 8px;
+    border: 1px solid var(--border-color);
+}
+
+.project-remove-image-btn {
+    position: absolute;
+    top: -8px;
+    right: -8px;
+    background-color: var(--error-color);
+    color: var(--primary-text);
+    border: 2px solid var(--background-light); /* Обводка, чтобы кнопка выделялась */
+    border-radius: 50%;
+    width: 26px;
+    height: 26px;
+    font-size: 18px;
+    font-weight: bold;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    line-height: 1;
+    transition: transform 0.2s ease, background-color 0.2s ease;
+}
+.project-remove-image-btn:hover {
+    transform: scale(1.1);
+    background-color: #e57373;
+}
+
+
+.project-upload-btn {
+    display: inline-block;
+    padding: 0.8rem 1.5rem;
+    background-color: var(--surface-color);
+    color: var(--secondary-text);
+    border: 2px dashed var(--border-color);
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: all 0.2s;
+}
+
+.project-upload-btn:hover {
+    background-color: var(--border-color);
+    color: var(--primary-text);
+}
+
+/* --- НОВЫЕ Стили для страницы "Мои проекты" риелтора --- */
+.seller-projects-page .profile-header {
+    max-width: 1400px; /* Делаем заголовок на всю ширину */
+    margin: 0 auto;
+}
+
+.seller-projects-list {
+  max-width: 1400px; /* Устанавливаем максимальную ширину для самой сетки */
+  margin: 2rem auto 0 auto; /* Центрируем сетку */
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+  gap: 2rem;
+}
+
+.project-card {
+  background-color: var(--background-light);
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.project-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 15px 30px rgba(0, 0, 0, 0.3);
+}
+
+.project-card-header {
+  position: relative;
+  height: 220px;
+}
+
+.project-card-header img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Градиент для читаемости цены */
+.project-card-header::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 80%;
+  background: linear-gradient(to top, rgba(18, 18, 18, 0.9), transparent);
+}
+
+.project-card-price-overlay {
+  position: absolute;
+  bottom: 1rem;
+  left: 1.5rem;
+  z-index: 2;
+  font-size: 1.8rem;
+  font-weight: 700;
+  color: var(--accent-gold);
+}
+
+.status-badge {
+  position: absolute;
+  top: 1rem;
+  left: 1.5rem;
+  z-index: 2;
+  padding: 0.4rem 0.8rem;
+  border-radius: 6px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--background-dark);
+  backdrop-filter: blur(5px);
+}
+.status-badge.sale { background-color: rgba(106, 171, 156, 0.8); }
+.status-badge.construction { background-color: rgba(212, 175, 55, 0.8); }
+.status-badge.sold { background-color: rgba(160, 160, 160, 0.8); color: var(--primary-text); }
+
+
+.project-card-content {
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
+}
+
+.project-card-title {
+  font-size: 1.5rem;
+  margin: 0 0 0.5rem 0;
+  color: var(--primary-text);
+  font-weight: 600;
+}
+
+.project-card-address {
+  font-size: 0.9rem;
+  color: var(--secondary-text);
+  margin-bottom: 1rem;
+  line-height: 1.4;
+}
+
+.project-card-footer {
+  margin-top: auto;
+  padding-top: 1rem;
+  border-top: 1px solid var(--border-color);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  color: var(--secondary-text);
+  font-size: 0.9rem;
+}
+
+.project-card-specs-stats {
+  display: flex;
+  gap: 1.5rem;
+}
+
+.project-card-specs-stats span {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.project-card-actions {
+  margin-top: 1.5rem;
+  display: flex;
+  justify-content: center;
+}
+.project-card-actions .cta-button.secondary:hover {
+  background-color: var(--surface-color);
+  border-color: var(--accent-gold);
+}
+
+.no-projects-placeholder {
+  text-align: center;
+  padding: 4rem 2rem;
+  background-color: var(--background-light);
+  border: 2px dashed var(--border-color);
+  border-radius: 12px;
+  margin-top: 2rem;
+}
+.no-projects-placeholder h2 {
+  font-size: 1.8rem;
+  margin-top: 0;
+}
+.no-projects-placeholder p {
+  color: var(--secondary-text);
+  margin-bottom: 2rem;
+}
+
+project-details-page .profile-header { /* Используем уже существующий стиль */
+  margin-bottom: 2rem;
+}
+
+.project-details-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap; /* Для мобильных */
+  gap: 1rem;
+  padding-bottom: 1.5rem;
+  border-bottom: 1px solid var(--border-color);
+  margin-bottom: 2rem;
+}
+
+.project-details-header h1 {
+  margin: 0;
+}
+
+.project-details-actions {
+  display: flex;
+  gap: 1rem;
+}
+
+.project-details-layout {
+  display: grid;
+  grid-template-columns: 2fr 1fr; /* 2 части для галереи, 1 для инфо */
+  gap: 2rem;
+  margin-bottom: 3rem;
+}
+
+/* --- Улучшенные стили для галереи (исправляем качество) --- */
+.project-gallery .carousel .slide img {
+  width: 100%;
+  height: auto; /* Высота будет автоматической, сохраняя пропорции */
+  max-height: 600px; /* Ограничиваем максимальную высоту */
+  object-fit: contain; /* Гарантирует, что все изображение будет видно */
+  border-radius: 12px;
+}
+
+.project-gallery .carousel.carousel-slider .control-arrow {
+  background: rgba(0,0,0,0.4) !important;
+}
+.project-gallery .carousel.carousel-slider .control-arrow:hover {
+  background: rgba(0,0,0,0.6) !important;
+}
+
+/* --- Информационный блок (без sticky) --- */
+.project-info {
+  background-color: var(--background-light);
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  padding: 2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  height: fit-content; /* <-- Оставляем это свойство, оно полезно */
+}
+
+.project-info .info-section {
+  padding-bottom: 1.5rem;
+  border-bottom: 1px solid var(--border-color);
+}
+.project-info .info-section:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+.project-info .price {
+  font-size: 2.5rem;
+  font-weight: 700;
+  color: var(--accent-gold);
+  margin: 0;
+}
+.project-info .address {
+  color: var(--secondary-text);
+  margin: 0.5rem 0 0 0;
+}
+.project-info .specs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+}
+.project-info .specs div {
+  display: flex;
+  flex-direction: column;
+}
+.project-info .specs span {
+  font-size: 0.9rem;
+  color: var(--secondary-text);
+}
+.project-info .specs strong {
+  font-size: 1.2rem;
+  font-weight: 600;
+}
+.project-info .description h3 {
+  margin-top: 0;
+  color: var(--accent-gold);
+}
+.project-info .description p {
+  line-height: 1.6;
+  color: var(--secondary-text);
+  margin-bottom: 0;
+}
+
+/* Карта */
+.project-map-section {
+  margin-bottom: 3rem;
+}
+.project-map-section h3 {
+  margin-bottom: 1.5rem;
+  font-size: 1.8rem;
+}
+.leaflet-container {
+  border-radius: 12px;
+  border: 1px solid var(--border-color);
+}
+
+/* Комментарии */
+.project-comments-section h3 {
+  margin-bottom: 1.5rem;
+  font-size: 1.8rem;
+}
+
+.comment-form {
+  margin-bottom: 2rem;
+}
+.comment-form textarea {
+  width: 100%;
+  min-height: 100px;
+  resize: vertical;
+  background-color: var(--background-light);
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  color: var(--primary-text);
+  font-size: 1rem;
+  padding: 1rem;
+  box-sizing: border-box;
+  margin-bottom: 1rem;
+}
+.comment-form-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.5rem;
+}
+.cta-button.small {
+  padding: 0.5rem 1rem;
+  font-size: 0.9rem;
+}
+
+.comment-item {
+  padding: 1.5rem;
+  background-color: var(--background-light);
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  margin-bottom: 1rem;
+}
+.comment-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 0.5rem;
+}
+.comment-author {
+  font-weight: 600;
+  color: var(--accent-gold);
+}
+.comment-date {
+  font-size: 0.8rem;
+  color: var(--secondary-text);
+}
+.comment-text {
+  margin: 0.5rem 0 1rem 0;
+  line-height: 1.6;
+}
+.reply-button {
+  background: none;
+  border: none;
+  color: var(--secondary-text);
+  font-weight: 600;
+  cursor: pointer;
+  padding: 0;
+}
+.reply-button:hover {
+  color: var(--accent-gold);
+}
+
+.comment-replies {
+  margin-top: 1rem;
+  margin-left: 2rem;
+  padding-left: 1.5rem;
+  border-left: 2px solid var(--border-color);
+}
+
+.reply-form-container {
+  margin-top: 1rem;
+}
+
+.existing-images .project-image-preview-item {
+  cursor: pointer;
+  position: relative;
+}
+
+.existing-images .project-image-preview-item .delete-overlay {
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background-color: rgba(207, 102, 121, 0.7);
+  color: white;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-weight: 700;
+  border-radius: 8px;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.existing-images .project-image-preview-item:hover .delete-overlay {
+  opacity: 1;
+}
+
+.existing-images .project-image-preview-item.marked-for-deletion img {
+  opacity: 0.3;
+}
+
+.existing-images .project-image-preview-item.marked-for-deletion .delete-overlay {
+  opacity: 1;
+  background-color: rgba(207, 102, 121, 0.9);
+}
+
+.project-seller-section {
+  margin-top: 3rem;
+  padding-top: 2rem;
+  border-top: 1px solid var(--border-color);
+}
+
+.project-seller-section h3 {
+  margin-top: 0;
+  margin-bottom: 1.5rem;
+  font-size: 1.8rem;
+}
+
+.seller-info-content {
+  display: flex;
+  gap: 1.5rem;
+  align-items: center;
+  background-color: var(--background-light);
+  border: 1px solid var(--border-color);
+  padding: 1.5rem;
+  border-radius: 12px;
+}
+
+.seller-avatar {
+  flex-shrink: 0;
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  background-color: var(--accent-gold);
+  color: var(--background-dark);
+  font-size: 2rem;
+  font-weight: 700;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.seller-details .seller-name {
+  font-size: 1.2rem;
+  font-weight: 600;
+  margin-bottom: 0.25rem;
+}
+
+.seller-details .seller-company {
+  color: var(--secondary-text);
+  margin-bottom: 1rem;
+}
+
+.seller-details .seller-contacts {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.seller-details .seller-contacts a {
+  color: var(--primary-text);
+  text-decoration: none;
+  transition: color 0.3s ease;
+}
+
+.seller-details .seller-contacts a:hover {
+  color: var(--accent-gold);
+}
+
+.project-description-section {
+  margin-top: 3rem;
+  padding-top: 2rem;
+  border-top: 1px solid var(--border-color);
+}
+
+.project-description-section h3 {
+  margin-top: 0;
+  margin-bottom: 1rem;
+  font-size: 1.8rem;
+}
+
+.project-description-section p {
+  line-height: 1.7;
+  color: var(--secondary-text);
+}
+
+/* --- Стили для панели фильтров (ФИНАЛЬНАЯ FLEXBOX ВЕРСИЯ) --- */
+.filters-panel {
+  display: flex; /* Используем Flexbox для выравнивания в строку */
+  flex-wrap: wrap; /* Разрешаем перенос на маленьких экранах */
+  gap: 1rem;
+  padding: 1rem;
+  background-color: var(--background-light);
+  border-radius: 12px;
+  margin: 2rem auto 0 auto;
+  max-width: 1400px;
+  align-items: center;
+}
+
+/* Все поля ввода будут пытаться занять равное доступное место */
+.filters-panel .input-field {
+  flex: 1 1 160px; /* Расти, сжиматься, базовая ширина 160px */
+}
+
+.filters-panel .search-field {
+  flex: 2 1 300px; /* Поле поиска будет в два раза шире остальных полей */
+}
+
+.filter-buttons {
+  /* --- ВОТ КЛЮЧЕВОЕ ИЗМЕНЕНИЕ --- */
+  margin-right: auto; /* Этот трюк с Flexbox всегда прижимает блок к правому краю */
+  /* ------------------------------ */
+  display: flex;
+  gap: 1rem;
+  flex-shrink: 0; /* Запрещаем кнопкам сжиматься */
+}
+
+/* На маленьких экранах делаем кнопки на всю ширину для удобства */
+@media (max-width: 768px) {
+  .filter-buttons {
+    flex-basis: 100%;
+    margin-left: 0;
+  }
 }

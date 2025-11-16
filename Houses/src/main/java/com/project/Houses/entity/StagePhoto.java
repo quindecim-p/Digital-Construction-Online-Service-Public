@@ -8,19 +8,14 @@ import lombok.ToString;
 @Entity
 @Table(name = "stage_photos")
 public class StagePhoto {
-
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
     private String imageUrl;
 
-    @Column(columnDefinition = "TEXT")
-    private String description;
-
     @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "stage_id")
+    @JoinColumn(name = "stage_id", nullable = false)
     @ToString.Exclude
     private ConstructionStage stage;
-
 }

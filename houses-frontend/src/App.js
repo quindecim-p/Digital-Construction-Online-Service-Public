@@ -22,6 +22,9 @@ import FavoritesPage from './pages/buyer/FavoritesPage';
 
 // Seller Pages
 import SellerProjectsPage from './pages/seller/SellerProjectsPage';
+import ManageProjectPage from './pages/seller/ManageProjectPage';
+import EditProjectPage from './pages/seller/EditProjectPage';
+import CreateProjectPage from './pages/seller/CreateProjectPage';
 import SellerApplicationsPage from './pages/seller/SellerApplicationsPage';
 import SellerStatsPage from './pages/seller/SellerStatsPage';
 
@@ -62,13 +65,15 @@ const AppRoutes = () => {
 
 
         <Route path="/profile" element={<ProtectedRoute user={currentUser} allowedRoles={['ROLE_BUYER', 'ROLE_SELLER', 'ROLE_ADMIN']}><ProfilePage /></ProtectedRoute>} />
-
         <Route path="/settings" element={currentUser ? <SettingsPage /> : <Navigate to="/login" />}/>
 
         <Route path="/my-projects" element={<ProtectedRoute user={currentUser} allowedRoles={['ROLE_BUYER']}><MyProjectsPage /></ProtectedRoute>} />
         <Route path="/favorites" element={<ProtectedRoute user={currentUser} allowedRoles={['ROLE_BUYER']}><FavoritesPage /></ProtectedRoute>} />
 
         <Route path="/seller/projects" element={<ProtectedRoute user={currentUser} allowedRoles={['ROLE_SELLER']}><SellerProjectsPage /></ProtectedRoute>} />
+        <Route path="/seller/projects/:id" element={<ProtectedRoute user={currentUser} allowedRoles={['ROLE_SELLER']}><ManageProjectPage /></ProtectedRoute>} />
+        <Route path="/seller/projects/:id/edit" element={<ProtectedRoute user={currentUser} allowedRoles={['ROLE_SELLER']}><EditProjectPage /></ProtectedRoute>} />
+        <Route path="/seller/projects/new" element={<ProtectedRoute user={currentUser} allowedRoles={['ROLE_SELLER']}><CreateProjectPage /></ProtectedRoute>} />
         <Route path="/seller/applications" element={<ProtectedRoute user={currentUser} allowedRoles={['ROLE_SELLER']}><SellerApplicationsPage /></ProtectedRoute>} />
         <Route path="/seller/stats" element={<ProtectedRoute user={currentUser} allowedRoles={['ROLE_SELLER']}><SellerStatsPage /></ProtectedRoute>} />
         

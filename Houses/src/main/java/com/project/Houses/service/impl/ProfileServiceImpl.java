@@ -3,7 +3,6 @@ package com.project.Houses.service.impl;
 import com.project.Houses.dto.user.PasswordChangeDto;
 import com.project.Houses.dto.user.ProfileUpdateDto;
 import com.project.Houses.dto.user.UserProfileDto;
-import com.project.Houses.entity.PersonalData;
 import com.project.Houses.entity.User;
 import com.project.Houses.enums.Role;
 import com.project.Houses.repository.UserRepository;

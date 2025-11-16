@@ -113,11 +113,11 @@ const ProfilePage = () => {
 
         {isEditing && (
           <div className="form-actions">
-            <button type="button" className="cta-button secondary" onClick={handleCancel} disabled={isLoading}>
-              Отмена
-            </button>
             <button type="submit" className="cta-button primary" disabled={isLoading}>
               {isLoading ? 'Сохранение...' : 'Сохранить изменения'}
+            </button>
+            <button type="button" className="cta-button secondary" onClick={handleCancel} disabled={isLoading}>
+              Отмена
             </button>
           </div>
         )}

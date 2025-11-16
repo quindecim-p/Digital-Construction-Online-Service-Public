@@ -186,9 +186,6 @@ public class AdminServiceImpl implements AdminService {
         }
     }
 
-    /**
-     * Проверяет уникальность данных при создании нового пользователя.
-     */
     private void validateNewUserCredentials(SignUpRequest request) {
         if (userRepository.existsByLogin(request.getLogin())) throw new IllegalArgumentException("Этот логин уже занят");
         if (userRepository.existsByPersonalDataEmail(request.getEmail())) throw new IllegalArgumentException("Этот email уже используется");
@@ -196,9 +193,6 @@ public class AdminServiceImpl implements AdminService {
         if (request.getRole() == Role.ROLE_SELLER && !StringUtils.hasText(request.getCompanyName())) throw new IllegalArgumentException("Название компании обязательно для риелтора");
     }
 
-    /**
-     * Проверяет уникальность данных при обновлении существующего пользователя.
-     */
     private void validateUserCredentialsOnUpdate(AdminUserUpdateDto updateDto, User userToUpdate) {
         if (!userToUpdate.getLogin().equals(updateDto.getLogin()) && userRepository.existsByLogin(updateDto.getLogin())) throw new IllegalArgumentException("Этот логин уже занят");
         if (!userToUpdate.getPersonalData().getEmail().equals(updateDto.getEmail()) && userRepository.existsByPersonalDataEmail(updateDto.getEmail())) throw new IllegalArgumentException("Этот email уже используется");

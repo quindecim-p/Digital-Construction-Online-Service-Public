@@ -31,9 +31,10 @@ const Header = () => {
 
               {currentUser.role === 'ROLE_SELLER' && (
                 <>
-                  <AppNavLink to="/seller/projects">Проекты</AppNavLink>
+                  <AppNavLink to="/seller/projects">Мои объекты</AppNavLink>
                   <AppNavLink to="/seller/applications">Заявки</AppNavLink>
                   <AppNavLink to="/seller/stats">Статистика</AppNavLink>
+                  <Link to="/seller/projects/new" className="nav-button">Добавить объект</Link>
                 </>
               )}
 
