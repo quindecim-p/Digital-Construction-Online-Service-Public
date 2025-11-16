@@ -39,3 +39,6 @@ export const deleteUser = (userId) => apiClient.delete(`/admin/users/${userId}`)
 export const blockUser = (userId) => apiClient.put(`/admin/users/${userId}/block`);
 export const unblockUser = (userId) => apiClient.put(`/admin/users/${userId}/unblock`);
 export const updateUserByAdmin = (userId, userData) => apiClient.put(`/admin/users/${userId}`, userData);
+export const createUserByAdmin = (userData) => {
+    return apiClient.post('/admin/users', userData);
+};

@@ -767,6 +767,7 @@ input:checked + .slider:before {
 .admin-table {
   width: 100%;
   border-collapse: collapse;
+  min-width: 900px;
 }
 
 .admin-table th, .admin-table td {

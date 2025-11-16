@@ -35,7 +35,7 @@ public class User implements UserDetails {
 
     private LocalDateTime lastLoginDate;
 
-    private boolean isLocked = false;
+    private boolean locked = false;
 
     @OneToOne(mappedBy = "user", cascade = CascadeType.ALL)
     private PersonalData personalData;
@@ -93,7 +93,7 @@ public class User implements UserDetails {
 
     @Override
     public boolean isAccountNonLocked() {
-        return true;
+        return !this.locked;
     }
 
     @Override

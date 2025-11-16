@@ -9,6 +9,7 @@ import com.project.Houses.enums.Role;
 import com.project.Houses.repository.UserRepository;
 import com.project.Houses.service.ProfileService;
 import lombok.RequiredArgsConstructor;
+import org.modelmapper.ModelMapper;
 import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.security.core.userdetails.UsernameNotFoundException;
 import org.springframework.security.crypto.password.PasswordEncoder;
@@ -21,54 +22,26 @@ public class ProfileServiceImpl implements ProfileService {
 
     private final UserRepository userRepository;
     private final PasswordEncoder passwordEncoder;
+    private final ModelMapper modelMapper;
 
     @Override
     public UserProfileDto getProfile(UserDetails currentUser) {
         User user = findUserByDetails(currentUser);
-        PersonalData personalData = user.getPersonalData();
-
-        return UserProfileDto.builder()
-                .login(user.getLogin())
-                .email(personalData.getEmail())
-                .firstName(personalData.getFirstName())
-                .lastName(personalData.getLastName())
-                .phoneNumber(personalData.getPhoneNumber())
-                .companyName(personalData.getCompanyName())
-                .realtorInfo(personalData.getRealtorInfo())
-                .role(user.getRole().name())
-                .build();
+        return modelMapper.map(user, UserProfileDto.class);
     }
 
     @Override
     @Transactional
     public UserProfileDto updateProfile(UserDetails currentUser, ProfileUpdateDto profileUpdateDto) {
         User user = findUserByDetails(currentUser);
-        PersonalData personalData = user.getPersonalData();
 
-        String newEmail = profileUpdateDto.getEmail();
+        validateProfileUpdate(profileUpdateDto, user);
 
-        if (!personalData.getEmail().equals(newEmail)) {
-            if (userRepository.existsByPersonalDataEmail(newEmail)) {
-                throw new IllegalArgumentException("Этот email уже используется другим пользователем");
-            }
-        }
+        modelMapper.map(profileUpdateDto, user.getPersonalData());
 
-        String newPhoneNumber = profileUpdateDto.getPhoneNumber();
-
-        if (!personalData.getPhoneNumber().equals(newPhoneNumber)) {
-            if (userRepository.existsByPersonalDataPhoneNumber(newPhoneNumber)) {
-                throw new IllegalArgumentException("Этот номер телефона уже зарегистрирован у другого пользователя");
-            }
-        }
-
-        personalData.setEmail(profileUpdateDto.getEmail());
-        personalData.setFirstName(profileUpdateDto.getFirstName());
-        personalData.setLastName(profileUpdateDto.getLastName());
-        personalData.setPhoneNumber(profileUpdateDto.getPhoneNumber());
-
-        if (user.getRole() == Role.ROLE_SELLER) {
-            personalData.setCompanyName(profileUpdateDto.getCompanyName());
-            personalData.setRealtorInfo(profileUpdateDto.getRealtorInfo());
+        if (user.getRole() != Role.ROLE_SELLER) {
+            user.getPersonalData().setCompanyName(null);
+            user.getPersonalData().setRealtorInfo(null);
         }
 
         return getProfile(currentUser);
@@ -91,5 +64,17 @@ public class ProfileServiceImpl implements ProfileService {
     private User findUserByDetails(UserDetails userDetails) {
         return userRepository.findByLogin(userDetails.getUsername())
                 .orElseThrow(() -> new UsernameNotFoundException("Пользователь не найден"));
+    }
+
+    private void validateProfileUpdate(ProfileUpdateDto profileUpdateDto, User user) {
+        if (!user.getPersonalData().getEmail().equals(profileUpdateDto.getEmail()) &&
+                userRepository.existsByPersonalDataEmail(profileUpdateDto.getEmail())) {
+            throw new IllegalArgumentException("Этот email уже используется другим пользователем");
+        }
+
+        if (!user.getPersonalData().getPhoneNumber().equals(profileUpdateDto.getPhoneNumber()) &&
+                userRepository.existsByPersonalDataPhoneNumber(profileUpdateDto.getPhoneNumber())) {
+            throw new IllegalArgumentException("Этот номер телефона уже зарегистрирован у другого пользователя");
+        }
     }
 }

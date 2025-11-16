@@ -11,6 +11,7 @@ import com.project.Houses.service.AuthenticationService;
 import com.project.Houses.service.EmailService;
 import com.project.Houses.service.JwtService;
 import lombok.RequiredArgsConstructor;
+import org.modelmapper.ModelMapper;
 import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
 import org.springframework.security.crypto.password.PasswordEncoder;
@@ -30,53 +31,23 @@ public class AuthenticationServiceImpl implements AuthenticationService {
     private final JwtService jwtService;
     private final AuthenticationManager authenticationManager;
     private final EmailService emailService;
+    private final ModelMapper modelMapper;
 
     @Override
     @Transactional
     public JwtAuthenticationResponse signup(SignUpRequest request) {
+        validateNewUserCredentials(request);
 
-        if (userRepository.existsByLogin(request.getLogin())) {
-            throw new IllegalArgumentException("Этот логин уже занят");
-        }
-        if (userRepository.existsByPersonalDataEmail(request.getEmail())) {
-            throw new IllegalArgumentException("Этот email уже используется");
-        }
-        if (userRepository.existsByPersonalDataPhoneNumber(request.getPhoneNumber())) {
-            throw new IllegalArgumentException("Этот номер телефона уже зарегистрирован");
-        }
+        User user = modelMapper.map(request, User.class);
+        PersonalData personalData = modelMapper.map(request, PersonalData.class);
 
-        if (request.getRole() == Role.ROLE_SELLER && !StringUtils.hasText(request.getCompanyName())) {
-            throw new IllegalArgumentException("Название компании обязательно для риелтора");
-        }
-
-        var user = new User();
-        user.setLogin(request.getLogin());
         user.setPassword(passwordEncoder.encode(request.getPassword()));
-        user.setRole(request.getRole());
-
-        var personalData = getPersonalData(request, user);
-
         user.setPersonalData(personalData);
+        personalData.setUser(user);
 
         userRepository.save(user);
         var jwt = jwtService.generateToken(user);
         return new JwtAuthenticationResponse(jwt);
-    }
-
-    private static PersonalData getPersonalData(SignUpRequest request, User user) {
-        var personalData = new PersonalData();
-        personalData.setEmail(request.getEmail());
-        personalData.setFirstName(request.getFirstName());
-        personalData.setLastName(request.getLastName());
-        personalData.setPhoneNumber(request.getPhoneNumber());
-
-        if (request.getRole() == Role.ROLE_SELLER) {
-            personalData.setCompanyName(request.getCompanyName());
-            personalData.setRealtorInfo(request.getRealtorInfo());
-        }
-
-        personalData.setUser(user);
-        return personalData;
     }
 
     @Override
@@ -124,5 +95,12 @@ public class AuthenticationServiceImpl implements AuthenticationService {
         user.setTokenExpiryDate(null);
 
         userRepository.save(user);
+    }
+
+    private void validateNewUserCredentials(SignUpRequest request) {
+        if (userRepository.existsByLogin(request.getLogin())) throw new IllegalArgumentException("Этот логин уже занят");
+        if (userRepository.existsByPersonalDataEmail(request.getEmail())) throw new IllegalArgumentException("Этот email уже используется");
+        if (userRepository.existsByPersonalDataPhoneNumber(request.getPhoneNumber())) throw new IllegalArgumentException("Этот номер телефона уже зарегистрирован");
+        if (request.getRole() == Role.ROLE_SELLER && !StringUtils.hasText(request.getCompanyName())) throw new IllegalArgumentException("Название компании обязательно для риелтора");
     }
 }

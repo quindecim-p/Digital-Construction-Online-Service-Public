@@ -1,11 +1,13 @@
 package com.project.Houses.controller;
 
+import com.project.Houses.dto.auth.SignUpRequest;
 import com.project.Houses.dto.user.AdminUserDto;
 import com.project.Houses.dto.user.AdminUserUpdateDto;
 import com.project.Houses.service.AdminService;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Sort;
+import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
@@ -55,5 +57,12 @@ public class AdminController {
     public ResponseEntity<Void> unblockUser(@PathVariable Long id) {
         adminService.unblockUser(id);
         return ResponseEntity.ok().build();
+    }
+
+    @PostMapping("/users")
+    @PreAuthorize("hasRole('ADMIN')")
+    public ResponseEntity<AdminUserDto> createUser(@Valid @RequestBody SignUpRequest signUpRequest) {
+        AdminUserDto createdUser = adminService.createUser(signUpRequest);
+        return new ResponseEntity<>(createdUser, HttpStatus.CREATED);
     }
 }

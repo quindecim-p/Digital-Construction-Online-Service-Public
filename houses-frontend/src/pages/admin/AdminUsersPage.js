@@ -1,6 +1,6 @@
 import React, { useState, useEffect, useCallback, useRef } from 'react';
 import { Navigate } from 'react-router-dom';
-import { getAdminUsers, deleteUser, blockUser, unblockUser, updateUserByAdmin } from '../../services/apiService'; 
+import { getAdminUsers, deleteUser, blockUser, unblockUser, updateUserByAdmin, createUserByAdmin } from '../../services/apiService'; 
 import { useAuth } from '../../context/AuthContext'; 
 import Modal from '../../components/Modal';
 
@@ -32,7 +32,7 @@ const ActionsDropdown = ({ user, isDisabled, onEdit, onBlock, onUnblock, onDelet
                 <div className="dropdown-menu">
                     <button className="dropdown-item" onClick={handleAction(onEdit)}>Редактировать</button>
                     <div className="dropdown-divider"></div>
-                    {user.accountNonLocked ? (
+                    {!user.locked ? (
                         <button className="dropdown-item dropdown-item-warning" onClick={handleAction(onBlock)}>Заблокировать</button>
                     ) : (
                         <button className="dropdown-item dropdown-item-success" onClick={handleAction(onUnblock)}>Разблокировать</button>
@@ -57,6 +57,9 @@ const AdminUsersPage = () => {
     const [modalState, setModalState] = useState({ type: null, user: null });
     const [editFormData, setEditFormData] = useState(null);
     const [modalError, setModalError] = useState('');
+    const [createFormData, setCreateFormData] = useState({
+        login: '', email: '', password: '', firstName: '', lastName: '', phoneNumber: '', role: 'ROLE_BUYER', companyName: '', realtorInfo: ''
+    });
 
     useEffect(() => {
         if (isAuthLoading || !currentUser) return;
@@ -129,23 +132,68 @@ const AdminUsersPage = () => {
         }
     };
 
-    const handleActionRequest = useCallback((type, user) => () => {
-        setError(null);
-        const isSelf = user.login === currentUser?.login;
-        if ((type === 'delete' || type === 'block') && isSelf) {
-            setError("Вы не можете заблокировать или удалить свой собственный аккаунт");
-            return;
-        }
-        if (type === 'unblock') {
-            performAction(unblockUser(user.id));
-            return;
-        }
+    const handleCreateSave = async (e) => {
+        e.preventDefault();
         setModalError('');
-        setModalState({ type, user });
-        if (type === 'edit') {
-            setEditFormData({ ...user, newPassword: '', role: user.role.replace('ROLE_', '') });
+        try {
+            await createUserByAdmin(createFormData);
+            handleCloseModal();
+            if (currentUser) {
+                const params = { search: searchTerm, role: activeTab, sort: sortConfig.key, direction: sortConfig.direction };
+                const response = await getAdminUsers(params);
+                setUsers(response.data);
+            }
+        } catch (error) {
+            setModalError(error.response?.data?.message || 'Ошибка при создании пользователя');
         }
-    }, [currentUser, performAction]);
+    };
+
+    const handleCreateChange = (e) => setCreateFormData({ ...createFormData, [e.target.name]: e.target.value });
+
+    const handleActionRequest = useCallback((type, user) => () => {
+    setError(null);
+
+    if (type === 'add') {
+        setModalError('');
+        setModalState({ type: 'add', user: null });
+        setCreateFormData({ 
+            login: '', email: '', password: '', firstName: '', 
+            lastName: '', phoneNumber: '', 
+            role: 'ROLE_BUYER',
+            companyName: '', realtorInfo: '' 
+        });
+        return;
+    }
+
+    const isSelf = user.login === currentUser?.login;
+    const canManageAdmins = currentUser?.login.toLowerCase() === 'admin';
+    const isTargetAdmin = user.role === 'ROLE_ADMIN';
+
+    if ((type === 'delete' || type === 'block') && isSelf) {
+        setError("Вы не можете заблокировать или удалить свой собственный аккаунт");
+        return;
+    }
+
+    if (type === 'unblock') {
+        if (isTargetAdmin && !canManageAdmins && !isSelf) {
+             setError("Только супер-администратор (admin) может изменять другие аккаунты администраторов");
+             return;
+        }
+        performAction(unblockUser(user.id));
+        return;
+    }
+
+    if (isTargetAdmin && !canManageAdmins && !isSelf) {
+        setError("Только супер-администратор (admin) может изменять другие аккаунты администраторов");
+        return;
+    }
+
+    setModalError('');
+    setModalState({ type, user });
+    if (type === 'edit') {
+        setEditFormData({ ...user, newPassword: '', role: user.role.replace('ROLE_', '') });
+    }
+}, [currentUser, performAction]);
 
     const handleEditChange = (e) => setEditFormData({ ...editFormData, [e.target.name]: e.target.value });
     
@@ -177,7 +225,12 @@ const AdminUsersPage = () => {
 
     return (
         <div className="container page-container">
-            <div className="profile-header"><h1>Управление пользователями</h1></div>
+            <div className="profile-header">
+                <h1>Управление пользователями</h1>
+                <button className="cta-button primary" onClick={handleActionRequest('add', null)}>
+                    Добавить пользователя
+                </button>
+            </div>
             {error && <p className="message error" style={{marginBottom: '1rem'}}>{error}</p>}
             
             <div className="controls-panel">
@@ -214,7 +267,7 @@ const AdminUsersPage = () => {
                                 const isDisabled = isTargetAdmin && !isSelf && !isSuperAdmin;
 
                                 return (
-                                    <tr key={user.id} className={!user.accountNonLocked ? 'locked-row' : ''}>
+                                    <tr key={user.id} className={user.locked ? 'locked-row' : ''}>
                                         <td>{user.id}</td>
                                         <td>{user.login}</td>
                                         <td>
@@ -244,6 +297,42 @@ const AdminUsersPage = () => {
                     </table>
                 </div>
             </div>
+
+            <Modal isOpen={modalState.type === 'add'} onClose={handleCloseModal} title="Создание нового пользователя">
+                <form onSubmit={handleCreateSave} className="modal-form">
+                    <div className="role-selector">
+                        <label className={createFormData.role === 'ROLE_BUYER' ? 'active' : ''}>
+                            <input type="radio" name="role" value="ROLE_BUYER" checked={createFormData.role === 'ROLE_BUYER'} onChange={handleCreateChange} />
+                            Покупатель
+                        </label>
+                        <label className={createFormData.role === 'ROLE_SELLER' ? 'active' : ''}>
+                            <input type="radio" name="role" value="ROLE_SELLER" checked={createFormData.role === 'ROLE_SELLER'} onChange={handleCreateChange} />
+                            Риелтор
+                        </label>
+                    </div>
+                    <div className="input-group"><label className="input-label">Логин *</label><input type="text" name="login" value={createFormData.login} onChange={handleCreateChange} className="input-field" required /></div>
+                    <div className="input-group"><label className="input-label">Пароль *</label><input type="password" name="password" value={createFormData.password} onChange={handleCreateChange} className="input-field" required /></div>
+                    <div className="input-group-row">
+                        <div className="input-group"><label className="input-label">Имя *</label><input type="text" name="firstName" value={createFormData.firstName} onChange={handleCreateChange} className="input-field" required /></div>
+                        <div className="input-group"><label className="input-label">Фамилия *</label><input type="text" name="lastName" value={createFormData.lastName} onChange={handleCreateChange} className="input-field" required /></div>
+                    </div>
+                    <div className="input-group"><label className="input-label">Email *</label><input type="email" name="email" value={createFormData.email} onChange={handleCreateChange} className="input-field" required /></div>
+                    <div className="input-group"><label className="input-label">Телефон *</label><input type="tel" name="phoneNumber" value={createFormData.phoneNumber} onChange={handleCreateChange} className="input-field" required placeholder="+375XXXXXXXXX"/></div>
+                    
+                    {createFormData.role === 'ROLE_SELLER' && (
+                        <>
+                            <div className="input-group"><label className="input-label">Компания *</label><input type="text" name="companyName" value={createFormData.companyName} onChange={handleCreateChange} className="input-field" required /></div>
+                            <div className="input-group"><label className="input-label">Информация</label><textarea name="realtorInfo" value={createFormData.realtorInfo} onChange={handleCreateChange} className="input-field" rows="3"></textarea></div>
+                        </>
+                    )}
+
+                    {modalError && <p className="message error">{modalError}</p>}
+                    <div className="modal-actions">
+                        <button type="button" className="cta-button secondary" onClick={handleCloseModal}>Отмена</button>
+                        <button type="submit" className="cta-button primary">Создать</button>
+                    </div>
+                </form>
+            </Modal>
 
             <Modal isOpen={modalState.type === 'delete'} onClose={handleCloseModal} title="Подтверждение удаления">
                 <p>Вы уверены, что хотите навсегда удалить пользователя <strong>{modalState.user?.login}</strong>? Это действие необратимо.</p>

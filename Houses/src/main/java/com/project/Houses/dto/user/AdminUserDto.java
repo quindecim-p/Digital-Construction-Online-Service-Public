@@ -23,5 +23,5 @@ public class AdminUserDto {
     private String role;
     private LocalDateTime registrationDate;
     private LocalDateTime lastLoginDate;
-    private boolean accountNonLocked;
+    private boolean locked;
 }

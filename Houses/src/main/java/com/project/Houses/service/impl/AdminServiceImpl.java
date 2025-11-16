@@ -1,5 +1,6 @@
 package com.project.Houses.service.impl;
 
+import com.project.Houses.dto.auth.SignUpRequest;
 import com.project.Houses.dto.user.AdminUserDto;
 import com.project.Houses.dto.user.AdminUserUpdateDto;
 import com.project.Houses.entity.PersonalData;
@@ -104,18 +105,16 @@ public class AdminServiceImpl implements AdminService {
     @Override
     @Transactional
     public AdminUserDto updateUser(Long userId, AdminUserUpdateDto updateDto) {
-        User userToUpdate = findUserById(userId);
-        User currentUser = getCurrentUser();
+        User userToUpdate = findAndAuthorizeTargetUser(userId, false);
 
-        checkPermissions(userToUpdate, currentUser);
         if (updateDto.getRole() == Role.ROLE_ADMIN && userToUpdate.getRole() != Role.ROLE_ADMIN) {
-            checkSuperAdminPermissions(currentUser);
+            checkSuperAdminPermissions(getCurrentUser());
         }
-        if (userToUpdate.getId().equals(currentUser.getId()) && userToUpdate.getRole() == Role.ROLE_ADMIN && userToUpdate.getRole() != updateDto.getRole()) {
+        if (userToUpdate.getId().equals(getCurrentUser().getId()) && userToUpdate.getRole() == Role.ROLE_ADMIN && userToUpdate.getRole() != updateDto.getRole()) {
             throw new AccessDeniedException("Администратор не может изменить свою собственную роль.");
         }
 
-        validateUserCredentials(updateDto, userToUpdate);
+        validateUserCredentialsOnUpdate(updateDto, userToUpdate);
 
         userToUpdate.setLogin(updateDto.getLogin());
         userToUpdate.setRole(updateDto.getRole());
@@ -124,22 +123,31 @@ public class AdminServiceImpl implements AdminService {
             userToUpdate.setPassword(passwordEncoder.encode(updateDto.getNewPassword()));
         }
 
-        PersonalData pd = userToUpdate.getPersonalData();
-        pd.setFirstName(updateDto.getFirstName());
-        pd.setLastName(updateDto.getLastName());
-        pd.setEmail(updateDto.getEmail());
-        pd.setPhoneNumber(updateDto.getPhoneNumber());
+        modelMapper.map(updateDto, userToUpdate.getPersonalData());
 
-        if (updateDto.getRole() == Role.ROLE_SELLER) {
-            pd.setCompanyName(updateDto.getCompanyName());
-            pd.setRealtorInfo(updateDto.getRealtorInfo());
-        } else {
-            pd.setCompanyName(null);
-            pd.setRealtorInfo(null);
+        if (updateDto.getRole() != Role.ROLE_SELLER) {
+            userToUpdate.getPersonalData().setCompanyName(null);
+            userToUpdate.getPersonalData().setRealtorInfo(null);
         }
 
         User updatedUser = userRepository.save(userToUpdate);
         return modelMapper.map(updatedUser, AdminUserDto.class);
+    }
+
+    @Override
+    @Transactional
+    public AdminUserDto createUser(SignUpRequest request) {
+        validateNewUserCredentials(request);
+
+        User user = modelMapper.map(request, User.class);
+        PersonalData personalData = modelMapper.map(request, PersonalData.class);
+
+        user.setPassword(passwordEncoder.encode(request.getPassword()));
+        user.setPersonalData(personalData);
+        personalData.setUser(user);
+
+        User savedUser = userRepository.save(user);
+        return modelMapper.map(savedUser, AdminUserDto.class);
     }
 
     private User findUserById(Long userId) {
@@ -153,11 +161,22 @@ public class AdminServiceImpl implements AdminService {
                 .orElseThrow(() -> new IllegalStateException("Текущий аутентифицированный пользователь не найден"));
     }
 
+    private User findAndAuthorizeTargetUser(Long targetUserId, boolean disallowSelf) {
+        User currentUser = getCurrentUser();
+        if (disallowSelf && targetUserId.equals(currentUser.getId())) {
+            throw new IllegalStateException("Вы не можете выполнить это действие над своим аккаунтом");
+        }
+        User targetUser = findUserById(targetUserId);
+        checkPermissions(targetUser, currentUser);
+        return targetUser;
+    }
+
     private void checkPermissions(User targetUser, User currentUser) {
+        if (targetUser.getId().equals(currentUser.getId())) {
+            return;
+        }
         if (targetUser.getRole() == Role.ROLE_ADMIN) {
-            if (!targetUser.getId().equals(currentUser.getId())) {
-                checkSuperAdminPermissions(currentUser);
-            }
+            checkSuperAdminPermissions(currentUser);
         }
     }
 
@@ -167,18 +186,23 @@ public class AdminServiceImpl implements AdminService {
         }
     }
 
-    private void validateUserCredentials(AdminUserUpdateDto updateDto, User userToUpdate) {
-        if (!userToUpdate.getPersonalData().getEmail().equals(updateDto.getEmail()) && userRepository.existsByPersonalDataEmail(updateDto.getEmail())) {
-            throw new IllegalArgumentException("Этот email уже используется");
-        }
-        if (!userToUpdate.getPersonalData().getPhoneNumber().equals(updateDto.getPhoneNumber()) && userRepository.existsByPersonalDataPhoneNumber(updateDto.getPhoneNumber())) {
-            throw new IllegalArgumentException("Этот номер телефона уже зарегистрирован");
-        }
-        if (!userToUpdate.getLogin().equals(updateDto.getLogin()) && userRepository.existsByLogin(updateDto.getLogin())) {
-            throw new IllegalArgumentException("Этот логин уже занят");
-        }
-        if (updateDto.getRole() == Role.ROLE_SELLER && !StringUtils.hasText(updateDto.getCompanyName())) {
-            throw new IllegalArgumentException("Название компании обязательно для риелтора");
-        }
+    /**
+     * Проверяет уникальность данных при создании нового пользователя.
+     */
+    private void validateNewUserCredentials(SignUpRequest request) {
+        if (userRepository.existsByLogin(request.getLogin())) throw new IllegalArgumentException("Этот логин уже занят");
+        if (userRepository.existsByPersonalDataEmail(request.getEmail())) throw new IllegalArgumentException("Этот email уже используется");
+        if (userRepository.existsByPersonalDataPhoneNumber(request.getPhoneNumber())) throw new IllegalArgumentException("Этот номер телефона уже зарегистрирован");
+        if (request.getRole() == Role.ROLE_SELLER && !StringUtils.hasText(request.getCompanyName())) throw new IllegalArgumentException("Название компании обязательно для риелтора");
+    }
+
+    /**
+     * Проверяет уникальность данных при обновлении существующего пользователя.
+     */
+    private void validateUserCredentialsOnUpdate(AdminUserUpdateDto updateDto, User userToUpdate) {
+        if (!userToUpdate.getLogin().equals(updateDto.getLogin()) && userRepository.existsByLogin(updateDto.getLogin())) throw new IllegalArgumentException("Этот логин уже занят");
+        if (!userToUpdate.getPersonalData().getEmail().equals(updateDto.getEmail()) && userRepository.existsByPersonalDataEmail(updateDto.getEmail())) throw new IllegalArgumentException("Этот email уже используется");
+        if (!userToUpdate.getPersonalData().getPhoneNumber().equals(updateDto.getPhoneNumber()) && userRepository.existsByPersonalDataPhoneNumber(updateDto.getPhoneNumber())) throw new IllegalArgumentException("Этот номер телефона уже зарегистрирован");
+        if (updateDto.getRole() == Role.ROLE_SELLER && !StringUtils.hasText(updateDto.getCompanyName())) throw new IllegalArgumentException("Название компании обязательно для риелтора");
     }
 }
