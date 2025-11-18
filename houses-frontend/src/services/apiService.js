@@ -76,3 +76,6 @@ export const createApplication = (projectId, applicationData) => {
 export const toggleFavorite = (id) => {
     return apiClient.post(`/projects/${id}/favorite`);
 };
+export const addReview = (projectId, reviewData) => {
+    return apiClient.post(`/reviews/project/${projectId}`, reviewData);
+};

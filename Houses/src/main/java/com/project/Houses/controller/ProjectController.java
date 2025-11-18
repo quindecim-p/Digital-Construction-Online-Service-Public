@@ -52,7 +52,7 @@ public class ProjectController {
     }
 
     @GetMapping("/{id}")
-    @PreAuthorize("isAuthenticated()")
+    @PreAuthorize("permitAll()")
     public ResponseEntity<ProjectDetailsDto> getProjectDetails(
             @PathVariable Long id,
             HttpServletRequest request

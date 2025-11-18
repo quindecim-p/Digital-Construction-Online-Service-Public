@@ -11,6 +11,7 @@ import RegisterPage from './pages/RegisterPage';
 import ProfilePage from './pages/ProfilePage';
 import SettingsPage from './pages/SettingsPage';
 import CatalogPage from './pages/CatalogPage';
+import ProjectPage from './pages/ProjectPage';
 import ForgotPasswordPage from './pages/ForgotPasswordPage';
 import ResetPasswordPage from './pages/ResetPasswordPage';
 import ErrorPage from './pages/ErrorPage';
@@ -23,7 +24,6 @@ import ApplicationPage from './pages/buyer/ApplicationPage';
 
 // Seller Pages
 import SellerProjectsPage from './pages/seller/SellerProjectsPage';
-import ManageProjectPage from './pages/seller/ManageProjectPage';
 import EditProjectPage from './pages/seller/EditProjectPage';
 import CreateProjectPage from './pages/seller/CreateProjectPage';
 import SellerApplicationsPage from './pages/seller/SellerApplicationsPage';
@@ -67,12 +67,12 @@ const AppRoutes = () => {
         <Route path="/settings" element={currentUser ? <SettingsPage /> : <Navigate to="/login" />}/>
 
         <Route path="/catalog" element={<CatalogPage />} />
-        <Route path="/project/:id" element={<ManageProjectPage />} />
+        <Route path="/project/:id" element={<ProjectPage />} />
         <Route path="/my-projects" element={<ProtectedRoute user={currentUser} allowedRoles={['ROLE_BUYER']}><MyProjectsPage /></ProtectedRoute>} />
         <Route path="/favorites" element={<ProtectedRoute user={currentUser} allowedRoles={['ROLE_BUYER']}><FavoritesPage /></ProtectedRoute>} />
 
         <Route path="/seller/projects" element={<ProtectedRoute user={currentUser} allowedRoles={['ROLE_SELLER']}><SellerProjectsPage /></ProtectedRoute>} />
-        <Route path="/seller/projects/:id" element={<ProtectedRoute user={currentUser} allowedRoles={['ROLE_SELLER']}><ManageProjectPage /></ProtectedRoute>} />
+        <Route path="/seller/projects/:id" element={<ProtectedRoute user={currentUser} allowedRoles={['ROLE_SELLER']}><ProjectPage /></ProtectedRoute>} />
         <Route path="/seller/projects/:id/edit" element={<ProtectedRoute user={currentUser} allowedRoles={['ROLE_SELLER']}><EditProjectPage /></ProtectedRoute>} />
         <Route path="/seller/projects/new" element={<ProtectedRoute user={currentUser} allowedRoles={['ROLE_SELLER']}><CreateProjectPage /></ProtectedRoute>} />
         <Route path="/seller/applications" element={<ProtectedRoute user={currentUser} allowedRoles={['ROLE_SELLER']}><SellerApplicationsPage /></ProtectedRoute>} />

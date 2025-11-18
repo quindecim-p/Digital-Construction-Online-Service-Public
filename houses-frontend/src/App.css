@@ -250,7 +250,7 @@ select.input-field option {
   padding: 1rem 2rem;
   position: sticky;
   top: 0;
-  z-index: 1000;
+  z-index: 1001;
 }
 
 .main-nav {
@@ -1745,4 +1745,61 @@ project-details-page .profile-header { /* Используем уже сущес
 
 .favorite-button svg {
   transition: color 0.3s ease;
+}
+
+/* --- Стили для формы отзывов --- */
+.project-reviews-section {
+  margin-top: 3rem;
+  padding-top: 2rem;
+  border-top: 1px solid var(--border-color);
+}
+.project-reviews-section h3 {
+  margin-top: 0;
+  margin-bottom: 1.5rem;
+  font-size: 1.8rem;
+}
+
+.review-form {
+  background-color: var(--background-light);
+  padding: 2rem;
+  border-radius: 12px;
+  border: 1px solid var(--border-color);
+  margin-bottom: 2rem;
+}
+.star-rating { display: flex; gap: 0.5rem; }
+.star { cursor: pointer; font-size: 2rem; transition: color 0.2s ease-in-out; }
+
+.reviews-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+.review-item {
+  background-color: var(--background-light);
+  padding: 1.5rem;
+  border-radius: 12px;
+  border: 1px solid var(--border-color);
+}
+.review-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 0.5rem;
+}
+.review-author {
+  font-weight: 600;
+  color: var(--accent-gold);
+}
+.star-rating.static .star-small {
+  font-size: 1rem;
+}
+.review-date {
+  font-size: 0.8rem;
+  color: var(--secondary-text);
+  display: block;
+  margin-bottom: 1rem;
+}
+.review-text {
+  line-height: 1.6;
+  margin: 0;
 }

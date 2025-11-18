@@ -3,6 +3,7 @@ package com.project.Houses.service.impl;
 import com.project.Houses.dto.comment.CommentCreateDto;
 import com.project.Houses.dto.comment.CommentDto;
 import com.project.Houses.dto.project.*;
+import com.project.Houses.dto.review.ReviewDto;
 import com.project.Houses.dto.user.SellerContactDto;
 import com.project.Houses.entity.*;
 import com.project.Houses.enums.ProjectStatus;
@@ -17,7 +18,11 @@ import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpSession;
 import lombok.RequiredArgsConstructor;
 import org.modelmapper.ModelMapper;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.security.access.AccessDeniedException;
+import org.springframework.security.authentication.AnonymousAuthenticationToken;
+import org.springframework.security.core.Authentication;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -35,6 +40,8 @@ import java.util.stream.Collectors;
 @RequiredArgsConstructor
 public class ProjectServiceImpl implements ProjectService {
 
+    private static final Logger log = LoggerFactory.getLogger(ProjectServiceImpl.class);
+
     private final ProjectRepository projectRepository;
     private final UserRepository userRepository;
     private final FileStorageService fileStorageService;
@@ -42,6 +49,19 @@ public class ProjectServiceImpl implements ProjectService {
     private final ProjectImageRepository projectImageRepository;
     private final FavoriteProjectRepository favoriteProjectRepository;
     private final ModelMapper modelMapper;
+
+    private Optional<User> getOptionalCurrentUser() {
+        Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
+        if (authentication == null || !authentication.isAuthenticated() || authentication instanceof AnonymousAuthenticationToken) {
+            return Optional.empty();
+        }
+        String login = authentication.getName();
+        return userRepository.findByLogin(login);
+    }
+
+    private User getCurrentUser() {
+        return getOptionalCurrentUser().orElseThrow(() -> new IllegalStateException("Пользователь не аутентифицирован"));
+    }
 
     @Override
     @Transactional
@@ -69,12 +89,6 @@ public class ProjectServiceImpl implements ProjectService {
         Project savedProject = projectRepository.save(project);
 
         return modelMapper.map(savedProject, ProjectResponseDto.class);
-    }
-
-    private User getCurrentUser() {
-        String login = SecurityContextHolder.getContext().getAuthentication().getName();
-        return userRepository.findByLogin(login)
-                .orElseThrow(() -> new IllegalStateException("Текущий аутентифицированный пользователь не найден"));
     }
 
     @Override
@@ -118,36 +132,45 @@ public class ProjectServiceImpl implements ProjectService {
     @Override
     @Transactional
     public ProjectDetailsDto getProjectDetailsById(Long id, HttpServletRequest request) {
-        User currentUser = getCurrentUser();
-        Project project = projectRepository.findById(id)
+        Project project = projectRepository.findByIdWithSeller(id)
                 .orElseThrow(() -> new EntityNotFoundException("Проект с ID " + id + " не найден"));
 
-        if (currentUser.getRole() == Role.ROLE_BUYER && !currentUser.getId().equals(project.getSeller().getId())) {
-            HttpSession session = request.getSession();
-
-            @SuppressWarnings("unchecked")
-            Set<Long> viewedProjects = (Set<Long>) session.getAttribute("viewedProjects");
-            if (viewedProjects == null) {
-                viewedProjects = new HashSet<>();
-            }
-
-            if (!viewedProjects.contains(id)) {
-                projectRepository.incrementViewCount(id);
-                viewedProjects.add(id);
-                session.setAttribute("viewedProjects", viewedProjects);
-            }
-        }
-
+        Optional<User> optionalCurrentUser = getOptionalCurrentUser();
         ProjectDetailsDto dto = modelMapper.map(project, ProjectDetailsDto.class);
 
-        boolean isOwner = project.getSeller().getId().equals(currentUser.getId());
-        dto.setOwner(isOwner);
+        if (optionalCurrentUser.isPresent()) {
+            User currentUser = optionalCurrentUser.get();
 
-        boolean isFavorite = favoriteProjectRepository.existsByUserIdAndProjectId(currentUser.getId(), id);
-        dto.setFavorite(isFavorite);
+            dto.setOwner(project.getSeller().getId().equals(currentUser.getId()));
+
+            if (currentUser.getRole() == Role.ROLE_BUYER) {
+                dto.setFavorite(favoriteProjectRepository.existsByUserIdAndProjectId(currentUser.getId(), id));
+
+                if (!currentUser.getId().equals(project.getSeller().getId())) {
+                    HttpSession session = request.getSession();
+                    @SuppressWarnings("unchecked")
+                    Set<Long> viewedProjects = (Set<Long>) session.getAttribute("viewedProjects");
+                    if (viewedProjects == null) {
+                        viewedProjects = new HashSet<>();
+                    }
+                    if (!viewedProjects.contains(id)) {
+                        projectRepository.incrementViewCount(id);
+                        viewedProjects.add(id);
+                        session.setAttribute("viewedProjects", viewedProjects);
+                    }
+                }
+            } else {
+                dto.setFavorite(false);
+            }
+        } else {
+            dto.setOwner(false);
+            dto.setFavorite(false);
+        }
 
         PersonalData sellerData = project.getSeller().getPersonalData();
-        dto.setSeller(modelMapper.map(sellerData, SellerContactDto.class));
+        SellerContactDto sellerDto = modelMapper.map(sellerData, SellerContactDto.class);
+        sellerDto.setId(project.getSeller().getId());
+        dto.setSeller(sellerDto);
 
         dto.setImages(project.getImages().stream()
                 .map(img -> {
@@ -158,12 +181,14 @@ public class ProjectServiceImpl implements ProjectService {
                 })
                 .collect(Collectors.toList()));
 
+        dto.setReviews(project.getReviews().stream()
+                .map(review -> modelMapper.map(review, ReviewDto.class))
+                .collect(Collectors.toList()));
+
         dto.setComments(project.getComments().stream()
                 .filter(c -> c.getParentComment() == null)
                 .map(c -> modelMapper.map(c, CommentDto.class))
                 .collect(Collectors.toList()));
-
-        dto.setOwner(project.getSeller().getId().equals(currentUser.getId()));
 
         return dto;
     }

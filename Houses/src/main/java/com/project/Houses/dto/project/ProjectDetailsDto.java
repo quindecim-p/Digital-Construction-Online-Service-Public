@@ -1,6 +1,8 @@
 package com.project.Houses.dto.project;
 
+import com.fasterxml.jackson.annotation.JsonProperty;
 import com.project.Houses.dto.comment.CommentDto;
+import com.project.Houses.dto.review.ReviewDto;
 import com.project.Houses.dto.user.SellerContactDto;
 import com.project.Houses.enums.ProjectStatus;
 import lombok.Data;
@@ -29,7 +31,11 @@ public class ProjectDetailsDto {
 
     private List<ProjectImageDto> images;
     private List<CommentDto> comments;
+    private List<ReviewDto> reviews;
 
+    @JsonProperty("isOwner")
     private boolean isOwner;
+
+    @JsonProperty("isFavorite")
     private boolean isFavorite;
 }
