@@ -19,6 +19,7 @@ import ForbiddenPage from './pages/ForbiddenPage';
 // Buyer Pages
 import MyProjectsPage from './pages/buyer/MyProjectsPage';
 import FavoritesPage from './pages/buyer/FavoritesPage';
+import ApplicationPage from './pages/buyer/ApplicationPage';
 
 // Seller Pages
 import SellerProjectsPage from './pages/seller/SellerProjectsPage';
@@ -59,14 +60,14 @@ const AppRoutes = () => {
         <Route path="/" element={<HomePage user={currentUser} />} />
         <Route path="/login" element={currentUser ? <Navigate to="/" /> : <LoginPage onLogin={handleLoginSuccess} />} />
         <Route path="/register" element={currentUser ? <Navigate to="/" /> : <RegisterPage onLogin={handleLoginSuccess} />} />
-        <Route path="/catalog" element={<CatalogPage />} />
         <Route path="/forgot-password" element={<ForgotPasswordPage />} />
         <Route path="/reset-password" element={<ResetPasswordPage />} />
-
 
         <Route path="/profile" element={<ProtectedRoute user={currentUser} allowedRoles={['ROLE_BUYER', 'ROLE_SELLER', 'ROLE_ADMIN']}><ProfilePage /></ProtectedRoute>} />
         <Route path="/settings" element={currentUser ? <SettingsPage /> : <Navigate to="/login" />}/>
 
+        <Route path="/catalog" element={<CatalogPage />} />
+        <Route path="/project/:id" element={<ManageProjectPage />} />
         <Route path="/my-projects" element={<ProtectedRoute user={currentUser} allowedRoles={['ROLE_BUYER']}><MyProjectsPage /></ProtectedRoute>} />
         <Route path="/favorites" element={<ProtectedRoute user={currentUser} allowedRoles={['ROLE_BUYER']}><FavoritesPage /></ProtectedRoute>} />
 

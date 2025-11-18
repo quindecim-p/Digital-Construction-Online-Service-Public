@@ -31,4 +31,5 @@ public class ProjectDetailsDto {
     private List<CommentDto> comments;
 
     private boolean isOwner;
+    private boolean isFavorite;
 }

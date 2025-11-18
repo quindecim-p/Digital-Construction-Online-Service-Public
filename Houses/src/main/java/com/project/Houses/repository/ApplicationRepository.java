@@ -6,4 +6,5 @@ import org.springframework.stereotype.Repository;
 
 @Repository
 public interface ApplicationRepository extends JpaRepository<Application, Long> {
+    boolean existsByBuyerIdAndProjectId(Long buyerId, Long projectId);
 }

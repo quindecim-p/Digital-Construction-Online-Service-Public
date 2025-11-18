@@ -86,4 +86,30 @@ public class ProjectController {
         projectService.deleteProject(id);
         return ResponseEntity.noContent().build();
     }
+
+    @GetMapping("/catalog")
+    @PreAuthorize("permitAll()")
+    public ResponseEntity<List<SellerProjectDto>> getCatalogProjects(
+            @RequestParam(required = false) String search,
+            @RequestParam(required = false) Integer roomCount,
+            @RequestParam(required = false) BigDecimal minPrice,
+            @RequestParam(required = false) BigDecimal maxPrice,
+            @RequestParam(required = false) ProjectStatus status,
+            @RequestParam(required = false) Integer floorCount,
+            @RequestParam(required = false) Double minArea,
+            @RequestParam(required = false) Double maxArea) {
+
+        List<SellerProjectDto> projects = projectService.getCatalogProjects(
+                search, roomCount, minPrice, maxPrice, status, floorCount, minArea, maxArea);
+
+        return ResponseEntity.ok(projects);
+    }
+
+    @PostMapping("/{id}/favorite")
+    @PreAuthorize("hasRole('BUYER')")
+    public ResponseEntity<Void> toggleFavorite(@PathVariable Long id) {
+        projectService.toggleFavorite(id);
+        return ResponseEntity.ok().build();
+    }
+
 }

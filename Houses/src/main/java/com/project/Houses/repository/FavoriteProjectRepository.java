@@ -4,6 +4,11 @@ import com.project.Houses.entity.FavoriteProject;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.stereotype.Repository;
 
+import java.util.Optional;
+
 @Repository
 public interface FavoriteProjectRepository extends JpaRepository<FavoriteProject, Long> {
+    Optional<FavoriteProject> findByUserIdAndProjectId(Long userId, Long projectId);
+
+    boolean existsByUserIdAndProjectId(Long userId, Long projectId);
 }

@@ -21,10 +21,11 @@ const Header = () => {
         <div className="nav-links">
           {currentUser ? (
             <>
+              <AppNavLink to="/catalog">Каталог</AppNavLink>
+
               {currentUser.role === 'ROLE_BUYER' && (
                 <>
-                  <AppNavLink to="/catalog">Каталог</AppNavLink>
-                  <AppNavLink to="/my-projects">Мои объекты</AppNavLink>
+                  <AppNavLink to="/my-projects">Мои заявки</AppNavLink>
                   <AppNavLink to="/favorites">Избранное</AppNavLink>
                 </>
               )}

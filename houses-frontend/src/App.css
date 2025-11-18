@@ -1672,6 +1672,13 @@ project-details-page .profile-header { /* Используем уже сущес
   color: var(--secondary-text);
 }
 
+.project-card-link {
+  text-decoration: none;
+  color: inherit;
+  display: block; /* Важно, чтобы ссылка занимала все пространство */
+  cursor: pointer;
+}
+
 /* --- Стили для панели фильтров (ФИНАЛЬНАЯ FLEXBOX ВЕРСИЯ) --- */
 .filters-panel {
   display: flex; /* Используем Flexbox для выравнивания в строку */
@@ -1709,4 +1716,33 @@ project-details-page .profile-header { /* Используем уже сущес
     flex-basis: 100%;
     margin-left: 0;
   }
+}
+
+/* --- Стили для кнопки "В избранное" --- */
+.favorite-button {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  background-color: transparent;
+  color: var(--primary-text);
+  border: 1px solid var(--border-color);
+}
+
+.favorite-button:hover {
+  background-color: var(--surface-color);
+  border-color: var(--accent-gold);
+}
+
+.favorite-button.active {
+  background-color: rgba(207, 102, 121, 0.1);
+  border-color: var(--error-color);
+  color: var(--error-color);
+}
+
+.favorite-button.active:hover {
+  background-color: rgba(207, 102, 121, 0.2);
+}
+
+.favorite-button svg {
+  transition: color 0.3s ease;
 }

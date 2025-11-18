@@ -20,4 +20,9 @@ public interface ProjectService {
     CommentDto addCommentToProject(Long projectId, CommentCreateDto commentDto);
     ProjectResponseDto updateProject(Long projectId, ProjectUpdateDto updateDto, List<MultipartFile> newImages);
     void deleteProject(Long projectId);
+    List<SellerProjectDto> getCatalogProjects(
+            String search, Integer roomCount, BigDecimal minPrice, BigDecimal maxPrice,
+            ProjectStatus status, Integer floorCount, Double minArea, Double maxArea
+    );
+    void toggleFavorite(Long projectId);
 }

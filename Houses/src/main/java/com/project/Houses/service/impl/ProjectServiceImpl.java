@@ -7,13 +7,12 @@ import com.project.Houses.dto.user.SellerContactDto;
 import com.project.Houses.entity.*;
 import com.project.Houses.enums.ProjectStatus;
 import com.project.Houses.enums.Role;
-import com.project.Houses.repository.CommentRepository;
-import com.project.Houses.repository.ProjectImageRepository;
-import com.project.Houses.repository.ProjectRepository;
-import com.project.Houses.repository.UserRepository;
+import com.project.Houses.repository.*;
 import com.project.Houses.service.FileStorageService;
 import com.project.Houses.service.ProjectService;
 import jakarta.persistence.EntityNotFoundException;
+import jakarta.persistence.criteria.CriteriaBuilder;
+import jakarta.persistence.criteria.Root;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpSession;
 import lombok.RequiredArgsConstructor;
@@ -25,13 +24,11 @@ import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.multipart.MultipartFile;
 
 import java.math.BigDecimal;
-import java.util.ArrayList;
-import java.util.HashSet;
-import java.util.List;
+import java.util.*;
+
 import org.springframework.data.jpa.domain.Specification;
 import jakarta.persistence.criteria.Predicate;
 
-import java.util.Set;
 import java.util.stream.Collectors;
 
 @Service
@@ -43,6 +40,7 @@ public class ProjectServiceImpl implements ProjectService {
     private final FileStorageService fileStorageService;
     private final CommentRepository commentRepository;
     private final ProjectImageRepository projectImageRepository;
+    private final FavoriteProjectRepository favoriteProjectRepository;
     private final ModelMapper modelMapper;
 
     @Override
@@ -92,22 +90,8 @@ public class ProjectServiceImpl implements ProjectService {
 
             predicates.add(criteriaBuilder.equal(root.get("seller").get("id"), currentUser.getId()));
 
-            if (search != null && !search.isBlank()) {
-                String pattern = "%" + search.toLowerCase() + "%";
-                predicates.add(criteriaBuilder.or(
-                        criteriaBuilder.like(criteriaBuilder.lower(root.get("title")), pattern),
-                        criteriaBuilder.like(criteriaBuilder.lower(root.get("address")), pattern)
-                ));
-            }
-            if (roomCount != null) {
-                predicates.add(criteriaBuilder.equal(root.get("roomCount"), roomCount));
-            }
-            if (minPrice != null) {
-                predicates.add(criteriaBuilder.greaterThanOrEqualTo(root.get("price"), minPrice));
-            }
-            if (maxPrice != null) {
-                predicates.add(criteriaBuilder.lessThanOrEqualTo(root.get("price"), maxPrice));
-            }
+            applyFilter(search, roomCount, minPrice, maxPrice, root, criteriaBuilder, predicates);
+
             if (status != null) {
                 predicates.add(criteriaBuilder.equal(root.get("status"), status));
             }
@@ -156,6 +140,12 @@ public class ProjectServiceImpl implements ProjectService {
 
         ProjectDetailsDto dto = modelMapper.map(project, ProjectDetailsDto.class);
 
+        boolean isOwner = project.getSeller().getId().equals(currentUser.getId());
+        dto.setOwner(isOwner);
+
+        boolean isFavorite = favoriteProjectRepository.existsByUserIdAndProjectId(currentUser.getId(), id);
+        dto.setFavorite(isFavorite);
+
         PersonalData sellerData = project.getSeller().getPersonalData();
         dto.setSeller(modelMapper.map(sellerData, SellerContactDto.class));
 
@@ -176,6 +166,26 @@ public class ProjectServiceImpl implements ProjectService {
         dto.setOwner(project.getSeller().getId().equals(currentUser.getId()));
 
         return dto;
+    }
+
+    @Override
+    @Transactional
+    public void toggleFavorite(Long projectId) {
+        User currentUser = getCurrentUser();
+        Project project = projectRepository.findById(projectId)
+                .orElseThrow(() -> new EntityNotFoundException("Проект не найден"));
+
+        if (currentUser.getRole() != Role.ROLE_BUYER) {
+            throw new AccessDeniedException("Только покупатели могут добавлять объекты в избранное.");
+        }
+
+        Optional<FavoriteProject> existingFavorite = favoriteProjectRepository.findByUserIdAndProjectId(currentUser.getId(), projectId);
+
+        if (existingFavorite.isPresent()) {
+            favoriteProjectRepository.delete(existingFavorite.get());
+        } else {
+            favoriteProjectRepository.save(new FavoriteProject(currentUser, project));
+        }
     }
 
     @Override
@@ -258,6 +268,60 @@ public class ProjectServiceImpl implements ProjectService {
         // TODO: Добавить удаление фото для этапов строительства, если они есть
 
         projectRepository.delete(project);
+    }
+
+    @Override
+    @Transactional(readOnly = true)
+    public List<SellerProjectDto> getCatalogProjects(
+            String search, Integer roomCount, BigDecimal minPrice, BigDecimal maxPrice,
+            ProjectStatus status, Integer floorCount, Double minArea, Double maxArea) {
+
+        Specification<Project> spec = (root, query, criteriaBuilder) -> {
+            List<Predicate> predicates = new ArrayList<>();
+
+            if (status != null) {
+                predicates.add(criteriaBuilder.equal(root.get("status"), status));
+            }
+
+            applyFilter(search, roomCount, minPrice, maxPrice, root, criteriaBuilder, predicates);
+
+            if (floorCount != null) {
+                predicates.add(criteriaBuilder.equal(root.get("floorCount"), floorCount));
+            }
+            if (minArea != null) {
+                predicates.add(criteriaBuilder.greaterThanOrEqualTo(root.get("houseArea"), minArea));
+            }
+            if (maxArea != null) {
+                predicates.add(criteriaBuilder.lessThanOrEqualTo(root.get("houseArea"), maxArea));
+            }
+
+            return criteriaBuilder.and(predicates.toArray(new Predicate[0]));
+        };
+
+        List<Project> projects = projectRepository.findAll(spec);
+
+        return projects.stream()
+                .map(this::mapProjectToSellerProjectDto)
+                .collect(Collectors.toList());
+    }
+
+    private void applyFilter(String search, Integer roomCount, BigDecimal minPrice, BigDecimal maxPrice, Root<Project> root, CriteriaBuilder criteriaBuilder, List<Predicate> predicates) {
+        if (search != null && !search.isBlank()) {
+            String pattern = "%" + search.toLowerCase() + "%";
+            predicates.add(criteriaBuilder.or(
+                    criteriaBuilder.like(criteriaBuilder.lower(root.get("title")), pattern),
+                    criteriaBuilder.like(criteriaBuilder.lower(root.get("address")), pattern)
+            ));
+        }
+        if (roomCount != null) {
+            predicates.add(criteriaBuilder.equal(root.get("roomCount"), roomCount));
+        }
+        if (minPrice != null) {
+            predicates.add(criteriaBuilder.greaterThanOrEqualTo(root.get("price"), minPrice));
+        }
+        if (maxPrice != null) {
+            predicates.add(criteriaBuilder.lessThanOrEqualTo(root.get("price"), maxPrice));
+        }
     }
 
     private SellerProjectDto mapProjectToSellerProjectDto(Project project) {
