@@ -9,7 +9,7 @@ const AppNavLink = ({ to, children }) => (
   </NavLink>
 );
 
-const Header = () => {
+const Header = ({ onLogout }) => {
   const { currentUser } = useAuth();
 
   return (
@@ -48,7 +48,7 @@ const Header = () => {
                 </>
               )}
               
-              <ProfileDropdown />
+              <ProfileDropdown onLogout={onLogout} />
 
             </>
           ) : (

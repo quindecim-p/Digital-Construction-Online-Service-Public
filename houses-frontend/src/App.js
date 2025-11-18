@@ -68,6 +68,7 @@ const AppRoutes = () => {
 
         <Route path="/catalog" element={<CatalogPage />} />
         <Route path="/project/:id" element={<ProjectPage />} />
+        <Route path="/project/:id/apply" element={<ProtectedRoute user={currentUser} allowedRoles={['ROLE_BUYER']}><ApplicationPage /></ProtectedRoute>} />
         <Route path="/my-projects" element={<ProtectedRoute user={currentUser} allowedRoles={['ROLE_BUYER']}><MyProjectsPage /></ProtectedRoute>} />
         <Route path="/favorites" element={<ProtectedRoute user={currentUser} allowedRoles={['ROLE_BUYER']}><FavoritesPage /></ProtectedRoute>} />
 
@@ -78,11 +79,7 @@ const AppRoutes = () => {
         <Route path="/seller/applications" element={<ProtectedRoute user={currentUser} allowedRoles={['ROLE_SELLER']}><SellerApplicationsPage /></ProtectedRoute>} />
         <Route path="/seller/stats" element={<ProtectedRoute user={currentUser} allowedRoles={['ROLE_SELLER']}><SellerStatsPage /></ProtectedRoute>} />
         
-        <Route path="/admin/users" element={
-            <ProtectedRoute user={currentUser} allowedRoles={['ROLE_ADMIN']}>
-                <AdminUsersPage onForceLogout={handleLogout} /> 
-            </ProtectedRoute>
-        } />
+        <Route path="/admin/users" element={<ProtectedRoute user={currentUser} allowedRoles={['ROLE_ADMIN']}><AdminUsersPage onForceLogout={handleLogout} /> </ProtectedRoute>} />
         <Route path="/admin/stats" element={<ProtectedRoute user={currentUser} allowedRoles={['ROLE_ADMIN']}><AdminStatsPage /></ProtectedRoute>} />
         <Route path="/admin/reports" element={<ProtectedRoute user={currentUser} allowedRoles={['ROLE_ADMIN']}><AdminReportsPage /></ProtectedRoute>} />
         <Route path="/admin/moderation" element={<ProtectedRoute user={currentUser} allowedRoles={['ROLE_ADMIN']}><AdminModerationPage /></ProtectedRoute>} />

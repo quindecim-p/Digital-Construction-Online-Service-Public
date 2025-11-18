@@ -2,8 +2,8 @@ import React, { useState, useEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 
-const ProfileDropdown = () => {
-  const { currentUser, logout } = useAuth();
+const ProfileDropdown = ({ onLogout }) => {
+  const { currentUser } = useAuth();
 
   const [isOpen, setIsOpen] = useState(false);
   const dropdownRef = useRef(null);
@@ -51,7 +51,7 @@ const ProfileDropdown = () => {
             Настройки
           </Link>
           <div className="dropdown-divider"></div>
-          <button onClick={logout} className="dropdown-item dropdown-item-logout">
+          <button onClick={onLogout} className="dropdown-item dropdown-item-logout">
             Выйти
           </button>
         </div>

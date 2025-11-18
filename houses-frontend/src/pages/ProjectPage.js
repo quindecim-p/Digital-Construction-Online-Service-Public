@@ -123,6 +123,35 @@ const ReviewItem = ({ review }) => {
     );
 };
 
+const PaginatedList = ({ items, renderItem, initialVisible = 5 }) => {
+    const [visibleCount, setVisibleCount] = useState(initialVisible);
+
+    const handleLoadMore = () => {
+        setVisibleCount(prevCount => prevCount + initialVisible);
+    };
+
+    const visibleItems = items.slice(0, visibleCount);
+    const hasMore = items.length > visibleCount;
+
+    return (
+        <>
+            <div className="items-list">
+                {visibleItems.length > 0 ? (
+                    visibleItems.map(item => renderItem(item))
+                ) : (
+                    <p className="text-muted">Записей пока нет.</p>
+                )}
+            </div>
+            {hasMore && (
+                <div className="load-more-container">
+                    <button onClick={handleLoadMore} className="cta-button secondary">
+                        Показать еще
+                    </button>
+                </div>
+            )}
+        </>
+    );
+};
 
 const ProjectPage = () => {
     const { id } = useParams();
@@ -134,6 +163,8 @@ const ProjectPage = () => {
     const [error, setError] = useState('');
     const [modalState, setModalState] = useState({ isOpen: false });
     const [isFavorite, setIsFavorite] = useState(false);
+
+    const [activeTab, setActiveTab] = useState('reviews');
 
     const fetchProject = useCallback(async () => {
         try {
@@ -184,6 +215,8 @@ const ProjectPage = () => {
     const isOwner = project.isOwner;
     const isBuyer = currentUser?.role === 'ROLE_BUYER';
     const position = [project.latitude || 53.9045, project.longitude || 27.5615];
+    const reviews = project.reviews || [];
+    const comments = project.comments || [];
 
     return (
         <div className="container-wide page-container project-details-page">
@@ -255,23 +288,38 @@ const ProjectPage = () => {
 
             <div className="project-map-section"><h3>Расположение на карте</h3><MapContainer center={position} zoom={15} scrollWheelZoom={true} attributionControl={false} style={{ height: '400px', width: '100%' }}><TileLayer attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors' url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png" /><Marker position={position}><Popup>{project.address}</Popup></Marker></MapContainer></div>
             
-            <div className="project-reviews-section">
-                <h3>Отзывы</h3>
-                {isBuyer && !isOwner && <ReviewForm onSubmit={handleAddReview} />}
-                <div className="reviews-list">
-                    {(project.reviews || []).length > 0 ? (
-                        project.reviews.map(review => <ReviewItem key={review.id} review={review} />)
-                    ) : (
-                        <p className="text-muted">Отзывов пока нет.</p>
-                    )}
+           <div className="project-tabs">
+                <div className="project-tabs__list">
+                    <button className={`tab-button ${activeTab === 'reviews' ? 'active' : ''}`} onClick={() => setActiveTab('reviews')}>
+                        Отзывы ({reviews.length})
+                    </button>
+                    <button className={`tab-button ${activeTab === 'comments' ? 'active' : ''}`} onClick={() => setActiveTab('comments')}>
+                        Обсуждение ({comments.length})
+                    </button>
                 </div>
-            </div>
 
-            <div className="project-comments-section">
-                <h3>Обсуждение</h3>
-                {currentUser ? <CommentForm onSubmit={handleAddComment} /> : <p className="text-muted">Только авторизованные пользователи могут оставлять комментарии.</p>}
-                <div className="comments-list">
-                    {(project.comments || []).map(comment => <CommentItem key={comment.id} comment={comment} onReply={handleAddComment} />)}
+                <div className="project-tabs__list">
+                    {activeTab === 'reviews' && (
+                        <div className="project-reviews-section">
+                            {isBuyer && !isOwner && <ReviewForm onSubmit={handleAddReview} />}
+                            <PaginatedList
+                                items={reviews}
+                                renderItem={review => <ReviewItem key={review.id} review={review} />}
+                                initialVisible={5}
+                            />
+                        </div>
+                    )}
+
+                    {activeTab === 'comments' && (
+                        <div className="project-comments-section">
+                            {currentUser && <CommentForm onSubmit={handleAddComment} />}
+                            <PaginatedList
+                                items={comments}
+                                renderItem={comment => <CommentItem key={comment.id} comment={comment} onReply={handleAddComment} />}
+                                initialVisible={5}
+                            />
+                        </div>
+                    )}
                 </div>
             </div>
 

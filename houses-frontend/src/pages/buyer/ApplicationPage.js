@@ -30,7 +30,7 @@ const ApplicationPage = () => {
             <ToastNotification toast={toast} onClose={() => setToast({ show: false, message: '', type: '' })} />
             
             <div className="profile-header">
-                <h1>Подача заявки на объект</h1>
+                <h1>Подача заявки на покупку объекта</h1>
             </div>
 
             <form onSubmit={handleSubmit} className="profile-form">
