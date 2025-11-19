@@ -40,6 +40,7 @@ public class SecurityConfig {
                         .requestMatchers("/uploads/**").permitAll()
                         .requestMatchers(HttpMethod.GET, "/api/projects/catalog").permitAll()
                         .requestMatchers(HttpMethod.GET, "/api/projects/{id:\\d+}").permitAll()
+                        .requestMatchers(HttpMethod.GET, "/api/projects/map").permitAll()
                         .anyRequest().authenticated()
                 )
                 .authenticationProvider(authenticationProvider())

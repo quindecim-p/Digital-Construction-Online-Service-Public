@@ -11,6 +11,7 @@ import RegisterPage from './pages/RegisterPage';
 import ProfilePage from './pages/ProfilePage';
 import SettingsPage from './pages/SettingsPage';
 import CatalogPage from './pages/CatalogPage';
+import ProjectsMapPage from './pages/ProjectsMapPage';
 import ProjectPage from './pages/ProjectPage';
 import ForgotPasswordPage from './pages/ForgotPasswordPage';
 import ResetPasswordPage from './pages/ResetPasswordPage';
@@ -67,6 +68,7 @@ const AppRoutes = () => {
         <Route path="/settings" element={currentUser ? <SettingsPage /> : <Navigate to="/login" />}/>
 
         <Route path="/catalog" element={<CatalogPage />} />
+        <Route path="/map" element={<ProjectsMapPage />} />
         <Route path="/project/:id" element={<ProjectPage />} />
         <Route path="/project/:id/apply" element={<ProtectedRoute user={currentUser} allowedRoles={['ROLE_BUYER']}><ApplicationPage /></ProtectedRoute>} />
         <Route path="/my-applications" element={<ProtectedRoute user={currentUser} allowedRoles={['ROLE_BUYER']}><MyApplicationsPage /></ProtectedRoute>} />

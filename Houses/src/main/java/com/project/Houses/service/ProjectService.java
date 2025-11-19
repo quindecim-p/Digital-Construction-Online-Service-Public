@@ -26,5 +26,5 @@ public interface ProjectService {
     );
     void toggleFavorite(Long projectId);
     List<SellerProjectDto> getFavoriteProjects();
-
+    List<ProjectMapDto> getProjectsForMap();
 }

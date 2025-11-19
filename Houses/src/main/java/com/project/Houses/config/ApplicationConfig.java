@@ -4,6 +4,7 @@ import com.project.Houses.dto.application.ApplicationBuyerDto;
 import com.project.Houses.dto.auth.SignUpRequest;
 import com.project.Houses.dto.comment.CommentDto;
 import com.project.Houses.dto.project.ProjectDetailsDto;
+import com.project.Houses.dto.project.ProjectMapDto;
 import com.project.Houses.dto.project.SellerProjectDto;
 import com.project.Houses.dto.review.ReviewDto;
 import com.project.Houses.dto.user.AdminUserDto;
@@ -97,6 +98,9 @@ public class ApplicationConfig {
                     }
                     return destination;
                 });
+
+        modelMapper.typeMap(Project.class, ProjectMapDto.class)
+                .addMappings(mapper -> mapper.skip(ProjectMapDto::setPrimaryImageUrl));
 
         return modelMapper;
     }

@@ -362,6 +362,23 @@ public class ProjectServiceImpl implements ProjectService {
         }
     }
 
+    @Override
+    @Transactional(readOnly = true)
+    public List<ProjectMapDto> getProjectsForMap() {
+        List<Project> projects = projectRepository.findAll();
+
+        return projects.stream()
+                .filter(project -> project.getLatitude() != null && project.getLongitude() != null)
+                .map(project -> {
+                    ProjectMapDto dto = modelMapper.map(project, ProjectMapDto.class);
+                    if (project.getImages() != null && !project.getImages().isEmpty()) {
+                        dto.setPrimaryImageUrl(project.getImages().getFirst().getImageUrl());
+                    }
+                    return dto;
+                })
+                .collect(Collectors.toList());
+    }
+
     private SellerProjectDto mapProjectToSellerProjectDto(Project project) {
         SellerProjectDto dto = modelMapper.map(project, SellerProjectDto.class);
 
@@ -385,4 +402,5 @@ public class ProjectServiceImpl implements ProjectService {
                 .average()
                 .orElse(0.0);
     }
+
 }

@@ -67,9 +67,6 @@ export const deleteProject = (id) => {
     return apiClient.delete(`/projects/${id}`);
 };
 
-export const getCatalogProjects = (filters) => {
-    return apiClient.get('/projects/catalog', { params: filters });
-};
 export const toggleFavorite = (id) => {
     return apiClient.post(`/projects/${id}/favorite`);
 };
@@ -87,4 +84,11 @@ export const getBuyerApplications = (params) => {
 };
 export const cancelApplication = (applicationId) => {
     return apiClient.put(`/applications/${applicationId}/cancel`);
+};
+
+export const getCatalogProjects = (filters) => {
+    return apiClient.get('/projects/catalog', { params: filters });
+};
+export const getProjectsForMap = () => {
+    return apiClient.get('/projects/map');
 };

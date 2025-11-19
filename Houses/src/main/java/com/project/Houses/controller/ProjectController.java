@@ -119,4 +119,9 @@ public class ProjectController {
         return ResponseEntity.ok(favoriteProjects);
     }
 
+    @GetMapping("/map")
+    public ResponseEntity<List<ProjectMapDto>> getProjectsForMap() {
+        return ResponseEntity.ok(projectService.getProjectsForMap());
+    }
+
 }

@@ -60,10 +60,6 @@ public class Project {
     private List<ProjectImage> images = new ArrayList<>();
 
     @ToString.Exclude
-    @OneToMany(mappedBy = "project", cascade = CascadeType.ALL, fetch = FetchType.LAZY, orphanRemoval = true)
-    private List<ConstructionStage> stages = new ArrayList<>();
-
-    @ToString.Exclude
     @OneToMany(mappedBy = "project", cascade = CascadeType.ALL, fetch = FetchType.LAZY)
     private List<Application> applications = new ArrayList<>();
 
