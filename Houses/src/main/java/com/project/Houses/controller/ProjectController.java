@@ -112,4 +112,11 @@ public class ProjectController {
         return ResponseEntity.ok().build();
     }
 
+    @GetMapping("/favorites")
+    @PreAuthorize("hasAuthority('ROLE_BUYER')")
+    public ResponseEntity<List<SellerProjectDto>> getFavoriteProjects() {
+        List<SellerProjectDto> favoriteProjects = projectService.getFavoriteProjects();
+        return ResponseEntity.ok(favoriteProjects);
+    }
+
 }

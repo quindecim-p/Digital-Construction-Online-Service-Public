@@ -51,10 +51,10 @@ const ApplicationPage = () => {
                     </div>
                 </div>
                 <div className="form-actions">
-                    <button type="button" className="cta-button secondary" onClick={() => navigate(`/project/${id}`)}>Отмена</button>
                     <button type="submit" className="cta-button primary" disabled={isLoading}>
                         {isLoading ? 'Отправка...' : 'Отправить заявку'}
                     </button>
+                    <button type="button" className="cta-button secondary" onClick={() => navigate(`/project/${id}`)}>Отмена</button>
                 </div>
             </form>
         </div>

@@ -1,5 +1,6 @@
 package com.project.Houses.config;
 
+import com.project.Houses.dto.application.ApplicationBuyerDto;
 import com.project.Houses.dto.auth.SignUpRequest;
 import com.project.Houses.dto.comment.CommentDto;
 import com.project.Houses.dto.project.ProjectDetailsDto;
@@ -14,6 +15,8 @@ import org.modelmapper.ModelMapper;
 import org.modelmapper.convention.MatchingStrategies;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
+
+import java.math.BigDecimal;
 
 @Configuration
 public class ApplicationConfig {
@@ -80,6 +83,35 @@ public class ApplicationConfig {
                     mapper.map(src -> src.getAuthor().getId(), (dest, v) -> dest.getAuthor().setId((Long) v));
                 });
 
+        modelMapper.typeMap(Application.class, ApplicationBuyerDto.class)
+                .addMappings(mapper -> mapper.skip(ApplicationBuyerDto::setProjectInfo))
+                .setPostConverter(context -> {
+                    Application source = context.getSource();
+                    ApplicationBuyerDto destination = context.getDestination();
+                    Project project = source.getProject();
+
+                    if (project != null) {
+                        ApplicationBuyerDto.ProjectInfo projectInfo = getProjectInfo(project);
+
+                        destination.setProjectInfo(projectInfo);
+                    }
+                    return destination;
+                });
+
         return modelMapper;
+    }
+
+    private static ApplicationBuyerDto.ProjectInfo getProjectInfo(Project project) {
+        ApplicationBuyerDto.ProjectInfo projectInfo = new ApplicationBuyerDto.ProjectInfo();
+        projectInfo.setId(project.getId());
+        projectInfo.setTitle(project.getTitle());
+
+        BigDecimal price = project.getPrice();
+        projectInfo.setPrice(price != null ? price.doubleValue() : null);
+
+        if (project.getImages() != null && !project.getImages().isEmpty()) {
+            projectInfo.setMainImageUrl(project.getImages().getFirst().getImageUrl());
+        }
+        return projectInfo;
     }
 }

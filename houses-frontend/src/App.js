@@ -18,7 +18,7 @@ import ErrorPage from './pages/ErrorPage';
 import ForbiddenPage from './pages/ForbiddenPage';
 
 // Buyer Pages
-import MyProjectsPage from './pages/buyer/MyProjectsPage';
+import MyApplicationsPage from './pages/buyer/MyApplicationsPage';
 import FavoritesPage from './pages/buyer/FavoritesPage';
 import ApplicationPage from './pages/buyer/ApplicationPage';
 
@@ -69,7 +69,7 @@ const AppRoutes = () => {
         <Route path="/catalog" element={<CatalogPage />} />
         <Route path="/project/:id" element={<ProjectPage />} />
         <Route path="/project/:id/apply" element={<ProtectedRoute user={currentUser} allowedRoles={['ROLE_BUYER']}><ApplicationPage /></ProtectedRoute>} />
-        <Route path="/my-projects" element={<ProtectedRoute user={currentUser} allowedRoles={['ROLE_BUYER']}><MyProjectsPage /></ProtectedRoute>} />
+        <Route path="/my-applications" element={<ProtectedRoute user={currentUser} allowedRoles={['ROLE_BUYER']}><MyApplicationsPage /></ProtectedRoute>} />
         <Route path="/favorites" element={<ProtectedRoute user={currentUser} allowedRoles={['ROLE_BUYER']}><FavoritesPage /></ProtectedRoute>} />
 
         <Route path="/seller/projects" element={<ProtectedRoute user={currentUser} allowedRoles={['ROLE_SELLER']}><SellerProjectsPage /></ProtectedRoute>} />

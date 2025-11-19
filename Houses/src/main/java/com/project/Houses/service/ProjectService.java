@@ -25,4 +25,6 @@ public interface ProjectService {
             ProjectStatus status, Integer floorCount, Double minArea, Double maxArea
     );
     void toggleFavorite(Long projectId);
+    List<SellerProjectDto> getFavoriteProjects();
+
 }

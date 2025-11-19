@@ -70,12 +70,21 @@ export const deleteProject = (id) => {
 export const getCatalogProjects = (filters) => {
     return apiClient.get('/projects/catalog', { params: filters });
 };
-export const createApplication = (projectId, applicationData) => {
-    return apiClient.post(`/applications/project/${projectId}`, applicationData);
-};
 export const toggleFavorite = (id) => {
     return apiClient.post(`/projects/${id}/favorite`);
 };
+export const getFavoriteProjects = () => {
+    return apiClient.get('/projects/favorites');
+};
 export const addReview = (projectId, reviewData) => {
     return apiClient.post(`/reviews/project/${projectId}`, reviewData);
+};
+export const createApplication = (projectId, applicationData) => {
+    return apiClient.post(`/applications/project/${projectId}`, applicationData);
+};
+export const getBuyerApplications = (params) => {
+    return apiClient.get('/applications/my', { params });
+};
+export const cancelApplication = (applicationId) => {
+    return apiClient.put(`/applications/${applicationId}/cancel`);
 };

@@ -8,13 +8,23 @@ const CatalogPage = () => {
     const [isLoading, setIsLoading] = useState(true);
     const [error, setError] = useState(null);
 
+    const FILTERS_STORAGE_KEY = 'catalogFilters';
+    
     const initialFilters = {
         search: '', roomCount: '', minPrice: '', maxPrice: '',
         status: 'FOR_SALE',
         floorCount: '', minArea: '', maxArea: ''
     };
-    const [filters, setFilters] = useState(initialFilters);
-    const [appliedFilters, setAppliedFilters] = useState(initialFilters);
+    
+    const [filters, setFilters] = useState(() => {
+        const savedFilters = sessionStorage.getItem(FILTERS_STORAGE_KEY);
+        return savedFilters ? JSON.parse(savedFilters) : initialFilters;
+    });
+
+    const [appliedFilters, setAppliedFilters] = useState(() => {
+        const savedFilters = sessionStorage.getItem(FILTERS_STORAGE_KEY);
+        return savedFilters ? JSON.parse(savedFilters) : initialFilters;
+    });
 
     const fetchProjects = useCallback(async () => {
         setIsLoading(true);
@@ -45,11 +55,13 @@ const CatalogPage = () => {
 
     const handleApplyFilters = () => {
         setAppliedFilters(filters);
+        sessionStorage.setItem(FILTERS_STORAGE_KEY, JSON.stringify(filters));
     };
 
     const handleResetFilters = () => {
         setFilters(initialFilters);
         setAppliedFilters(initialFilters);
+        sessionStorage.removeItem(FILTERS_STORAGE_KEY);
     };
 
     const getStatusBadge = (status) => {
@@ -95,7 +107,7 @@ const CatalogPage = () => {
             )}
 
             {!isLoading && !error && projects.length > 0 && (
-                <div className="seller-projects-list">
+                <div className="catalog-projects-list">
                     {projects.map(project => (
                       <Link to={`/project/${project.id}`} key={project.id} className="project-card-link">
                         <div key={project.id} className="project-card">

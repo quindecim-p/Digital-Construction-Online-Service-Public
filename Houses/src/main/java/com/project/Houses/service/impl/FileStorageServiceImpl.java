@@ -34,7 +34,7 @@ public class FileStorageServiceImpl implements FileStorageService {
         } catch (Exception e) {
             // No extension
         }
-        String fileName = UUID.randomUUID().toString() + fileExtension;
+        String fileName = UUID.randomUUID() + fileExtension;
 
         try {
             if(fileName.contains("..")) {

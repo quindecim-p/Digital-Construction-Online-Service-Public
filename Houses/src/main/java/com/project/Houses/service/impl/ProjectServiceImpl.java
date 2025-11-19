@@ -214,6 +214,19 @@ public class ProjectServiceImpl implements ProjectService {
     }
 
     @Override
+    @Transactional(readOnly = true)
+    public List<SellerProjectDto> getFavoriteProjects() {
+        User currentUser = getCurrentUser();
+
+        List<FavoriteProject> favorites = favoriteProjectRepository.findAllByUser(currentUser);
+
+        return favorites.stream()
+                .map(FavoriteProject::getProject)
+                .map(this::mapProjectToSellerProjectDto)
+                .collect(Collectors.toList());
+    }
+
+    @Override
     @Transactional
     public CommentDto addCommentToProject(Long projectId, CommentCreateDto commentDto) {
         User currentUser = getCurrentUser();

@@ -25,7 +25,7 @@ const Header = ({ onLogout }) => {
 
               {currentUser.role === 'ROLE_BUYER' && (
                 <>
-                  <AppNavLink to="/my-projects">Мои заявки</AppNavLink>
+                  <AppNavLink to="/my-applications">Мои заявки</AppNavLink>
                   <AppNavLink to="/favorites">Избранное</AppNavLink>
                 </>
               )}
