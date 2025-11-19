@@ -36,7 +36,6 @@ const Header = ({ onLogout }) => {
                   <AppNavLink to="/seller/projects">Мои объекты</AppNavLink>
                   <AppNavLink to="/seller/applications">Заявки</AppNavLink>
                   <AppNavLink to="/seller/stats">Статистика</AppNavLink>
-                  <Link to="/seller/projects/new" className="nav-button">Добавить объект</Link>
                 </>
               )}
 
@@ -45,9 +44,19 @@ const Header = ({ onLogout }) => {
                   <AppNavLink to="/admin/users">Пользователи</AppNavLink>
                   <AppNavLink to="/admin/moderation">Модерация</AppNavLink>
                   <AppNavLink to="/admin/stats">Статистика</AppNavLink>
-                  <AppNavLink to="/admin/reports">Отчеты</AppNavLink>
+                  <AppNavLink to="/admin/reports">Сообщения</AppNavLink>
                 </>
               )}
+
+              <AppNavLink to="/contacts">Контакты</AppNavLink>
+              <AppNavLink to="/faq">FAQ</AppNavLink>
+
+              {currentUser.role === 'ROLE_SELLER' && (
+                <>
+                  <Link to="/seller/projects/new" className="nav-button">Добавить объект</Link>
+                </>
+              )}
+
               
               <ProfileDropdown onLogout={onLogout} />
 
@@ -55,6 +64,9 @@ const Header = ({ onLogout }) => {
           ) : (
             <>
               <AppNavLink to="/catalog">Каталог</AppNavLink>
+              <AppNavLink to="/map">Карта</AppNavLink>
+              <AppNavLink to="/contacts">Контакты</AppNavLink>
+              <AppNavLink to="/faq">FAQ</AppNavLink>
               <AppNavLink to="/login">Вход</AppNavLink>
               <Link to="/register" className="nav-button">
                 Регистрация

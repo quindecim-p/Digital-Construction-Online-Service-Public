@@ -12,6 +12,9 @@ import ProfilePage from './pages/ProfilePage';
 import SettingsPage from './pages/SettingsPage';
 import CatalogPage from './pages/CatalogPage';
 import ProjectsMapPage from './pages/ProjectsMapPage';
+import FaqPage from './pages/FaqPage';
+import ContactsPage from './pages/ContactsPage';
+import ReportProblemPage from './pages/ReportProblemPage';
 import ProjectPage from './pages/ProjectPage';
 import ForgotPasswordPage from './pages/ForgotPasswordPage';
 import ResetPasswordPage from './pages/ResetPasswordPage';
@@ -69,6 +72,10 @@ const AppRoutes = () => {
 
         <Route path="/catalog" element={<CatalogPage />} />
         <Route path="/map" element={<ProjectsMapPage />} />
+        <Route path="/faq" element={<FaqPage />} />
+        <Route path="/contacts" element={<ContactsPage />} />
+        <Route path="/report-problem" element={<ProtectedRoute user={currentUser} allowedRoles={['ROLE_BUYER', 'ROLE_SELLER', 'ROLE_ADMIN']}><ReportProblemPage /></ProtectedRoute>} />
+
         <Route path="/project/:id" element={<ProjectPage />} />
         <Route path="/project/:id/apply" element={<ProtectedRoute user={currentUser} allowedRoles={['ROLE_BUYER']}><ApplicationPage /></ProtectedRoute>} />
         <Route path="/my-applications" element={<ProtectedRoute user={currentUser} allowedRoles={['ROLE_BUYER']}><MyApplicationsPage /></ProtectedRoute>} />

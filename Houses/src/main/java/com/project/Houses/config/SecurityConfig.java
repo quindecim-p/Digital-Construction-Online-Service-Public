@@ -41,6 +41,7 @@ public class SecurityConfig {
                         .requestMatchers(HttpMethod.GET, "/api/projects/catalog").permitAll()
                         .requestMatchers(HttpMethod.GET, "/api/projects/{id:\\d+}").permitAll()
                         .requestMatchers(HttpMethod.GET, "/api/projects/map").permitAll()
+                        .requestMatchers(HttpMethod.GET, "/api/content/**").permitAll()
                         .anyRequest().authenticated()
                 )
                 .authenticationProvider(authenticationProvider())

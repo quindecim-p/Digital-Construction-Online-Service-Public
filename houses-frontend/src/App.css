@@ -1,4 +1,3 @@
-/* --- Глобальные стили и переменные --- */
 :root {
   --background-dark: #121212;
   --background-light: #1E1E1E;
@@ -10,6 +9,10 @@
   --border-color: #3a3a3a;
   --error-color: #CF6679;
   --success-color: #6aab9c;
+}
+
+html {
+  overflow-y: scroll;
 }
 
 body {
@@ -30,12 +33,24 @@ body {
 }
 
 .main-content {
-  flex: 1; /* Заставляет main занимать все доступное пространство между хедером и футером */
-  display: flex; /* Делаем main flex-контейнером */
-  flex-direction: column; /* Элементы внутри будут располагаться вертикально */
+  flex: 1;
+  display: flex;
+  flex-direction: column;
 }
 
-/* --- Стили для всплывающих уведомлений (Toast) --- */
+.container {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 2rem;
+}
+
+.container-wide {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 2rem;
+}
+
 .toast-notification {
   position: fixed;
   bottom: 2rem;
@@ -152,12 +167,8 @@ select.input-field {
   -webkit-appearance: none;
   -moz-appearance: none;
   appearance: none;
-  
-  /* Используем тот же background и border, что и у input-field */
   background-color: var(--background-light);
   border: 1px solid var(--border-color);
-  
-  /* Добавляем свою стрелку и настраиваем ее позицию */
   background-image: url('data:image/svg+xml;charset=US-ASCII,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22292.4%22%20height%3D%22292.4%22%3E%3Cpath%20fill%3D%22%23A0A0A0%22%20d%3D%22M287%2069.4a17.6%2017.6%200%200%200-13-5.4H18.4c-5%200-9.3%201.8-12.9%205.4A17.6%2017.6%200%200%200%200%2082.2c0%205%201.8%209.3%205.4%2012.9l128%20127.9c3.6%203.6%207.8%205.4%2012.8%205.4s9.2-1.8%2012.8-5.4L287%2095c3.5-3.5%205.4-7.8%205.4-12.8%200-5-1.9-9.2-5.5-12.8z%22%2F%3E%3C%2Fsvg%3E');
   background-repeat: no-repeat;
   background-position: right 1rem center; /* Отодвинули от края */
@@ -165,16 +176,13 @@ select.input-field {
   padding-right: 2.5rem;
   cursor: pointer;
   
-  /* Плавно меняем цвет стрелки при фокусе, как и рамку */
   transition: border-color 0.3s ease, box-shadow 0.3s ease, background-image 0.3s ease;
 }
 
-/* Добавляем hover-эффект, как у других полей */
 select.input-field:hover {
   border-color: var(--secondary-text);
 }
 
-/* При фокусе рамка и СТРЕЛКА становятся золотыми */
 select.input-field:focus {
   outline: none;
   border-color: var(--accent-gold);
@@ -182,11 +190,10 @@ select.input-field:focus {
   background-image: url('data:image/svg+xml;charset=US-ASCII,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22292.4%22%20height%3D%22292.4%22%3E%3Cpath%20fill%3D%22%23D4AF37%22%20d%3D%22M287%2069.4a17.6%2017.6%200%200%200-13-5.4H18.4c-5%200-9.3%201.8-12.9%205.4A17.6%2017.6%200%200%200%200%2082.2c0%205%201.8%209.3%205.4%2012.9l128%20127.9c3.6%203.6%207.8%205.4%2012.8%205.4s9.2-1.8%2012.8-5.4L287%2095c3.5-3.5%205.4-7.8%205.4-12.8%200-5-1.9-9.2-5.5-12.8z%22%2F%3E%3C%2Fsvg%3E');
 }
 
-/* Стили для опций (сработают в Firefox, но не изменят синюю подсветку в Chrome) */
 select.input-field option {
   background-color: var(--surface-color);
   color: var(--primary-text);
-  padding: 1rem; /* Для наглядности, но может не сработать */
+  padding: 1rem;
 }
 
 .submit-button {
@@ -236,14 +243,13 @@ select.input-field option {
   color: var(--secondary-text);
 }
 
-.switch-form-link, .switch-form-link:visited { /* <-- ИСПРАВЛЕНИЕ: добавили :visited */
+.switch-form-link, .switch-form-link:visited {
   color: var(--accent-gold);
   text-decoration: none;
   font-weight: 600;
   margin-left: 0.5rem;
 }
 
-/* --- Стили Навигации --- */
 .main-header {
   background-color: var(--background-light);
   border-bottom: 1px solid var(--border-color);
@@ -269,7 +275,6 @@ select.input-field option {
   transition: color 0.3s ease; /* <-- Добавляем плавный переход */
 }
 
-/* --- ДОБАВЬТЕ ЭТОТ НОВЫЙ БЛОК --- */
 .logo:hover {
   color: var(--accent-gold);
 }
@@ -344,7 +349,6 @@ select.input-field option {
 }
 
 
-/* --- Стили Главной страницы --- */
 .hero-section {
   display: flex;
   align-items: center;
@@ -375,7 +379,7 @@ select.input-field option {
   gap: 1rem;
 }
 
-.cta-button, a.cta-button:visited { /* <-- ИСПРАВЛЕНИЕ: добавили :visited */
+.cta-button, a.cta-button:visited {
   padding: 1rem 2.5rem;
   border-radius: 8px;
   font-size: 1.1rem;
@@ -437,7 +441,6 @@ select.input-field option {
   background-color: var(--background-light);
 }
 
-/* --- Стили для выбора роли --- */
 .role-selector {
   display: flex;
   border: 1px solid var(--border-color);
@@ -463,7 +466,6 @@ select.input-field option {
 }
 
 .role-selector input[type="radio"] {
-  /* Прячем стандартный radio button */
   position: absolute;
   opacity: 0;
   width: 0;
@@ -473,18 +475,6 @@ select.input-field option {
 textarea.input-field {
   resize: vertical;
   min-height: 80px;
-}
-
-.container {
-  max-width: 900px;
-  margin: 0 auto;
-  padding: 2rem;
-}
-
-.container-wide {
-  max-width: 1200px;
-  margin: 0 auto;
-  padding: 2rem;
 }
 
 .page-container {
@@ -600,7 +590,6 @@ textarea.input-field {
   border: none;
 }
 
-/* --- Стили для индикатора загрузки --- */
 .loading-spinner {
   position: fixed;
   top: 50%;
@@ -620,7 +609,6 @@ textarea.input-field {
   }
 }
 
-/* --- Стили для выпадающего меню профиля --- */
 .profile-dropdown {
   position: relative;
 }
@@ -657,7 +645,7 @@ textarea.input-field {
   z-index: 1100;
   overflow: hidden;
   animation: fadeInDown 0.2s ease-in-out;
-  padding: 0.5rem 0; /* <-- ДОБАВЬТЕ ЭТУ СТРОКУ */
+  padding: 0.5rem 0;
 }
 
 @keyframes fadeInDown {
@@ -729,7 +717,6 @@ textarea.input-field {
   color: var(--error-color);
 }
 
-/* --- Стили страницы настроек --- */
 .settings-grid {
   display: grid;
   grid-template-columns: 1fr;
@@ -766,8 +753,6 @@ textarea.input-field {
   border-bottom: 1px solid var(--border-color);
 }
 
-
-/* Стили для переключателя (toggle switch) */
 .switch {
   position: relative;
   display: inline-block;
@@ -823,7 +808,6 @@ input:checked + .slider:before {
   border-radius: 50%;
 }
 
-/* --- ИСПРАВЛЕНИЕ: Ссылка "Забыли пароль?" под кнопкой входа --- */
 .forgot-password-link {
   text-align: center; /* Центрируем текст ссылки */
   margin-top: 1rem;   /* Добавляем отступ сверху от кнопки "Войти" */
@@ -840,12 +824,10 @@ input:checked + .slider:before {
   color: var(--accent-gold);
 }
 
-/* Возвращаем кнопке 100% ширины, если она была изменена */
 .submit-button {
   width: 100%;
 }
 
-/* --- Стили для админ-панели --- */
 .admin-table-wrapper {
   background-color: var(--background-light);
   border: 1px solid var(--border-color);
@@ -962,7 +944,6 @@ input:checked + .slider:before {
   background-color: var(--surface-color);
 }
 
-/* --- Стили для сортируемых заголовков таблицы --- */
 .admin-table thead th {
   cursor: pointer;
   transition: color 0.2s ease;
@@ -972,12 +953,10 @@ input:checked + .slider:before {
   color: var(--accent-gold);
 }
 
-/* --- Стили для кнопки "Управление" --- */
 .admin-table .table-button {
   background-color: var(--surface-color);
   color: var(--primary-text);
   border: 1px solid var(--border-color);
-  /* Убираем disabled и делаем ее рабочей */
 }
 
 .user-contact-info {
@@ -1057,12 +1036,11 @@ input:checked + .slider:before {
   left: 0;
   right: 0;
   bottom: 0;
-  background-color: rgba(30, 30, 30, 0.5); /* Темно-серый полупрозрачный */
+  background-color: rgba(30, 30, 30, 0.5);
   z-index: 10;
   transition: opacity 0.3s ease;
 }
 
-/* Спиннер, который появляется поверх затемнения */
 .admin-table-container.loading::before {
   content: '';
   position: absolute;
@@ -1079,7 +1057,6 @@ input:checked + .slider:before {
   z-index: 11;
 }
 
-/* --- Стили для модального окна --- */
 .modal-overlay {
   position: fixed;
   top: 0; left: 0; right: 0; bottom: 0;
@@ -1234,7 +1211,14 @@ input:checked + .slider:before {
 }
 
 .seller-projects-list .project-card {
-    height: 500px;
+  height: 500px;
+  background-color: var(--background-light);
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
 }
 
 .catalog-projects-list .project-card {
@@ -1841,9 +1825,29 @@ project-details-page .profile-header { /* Используем уже сущес
 
 /* --- Стили для страницы "Мои заявки" --- */
 
-/* Ограничиваем ширину селекта сортировки, используя существующий класс input-field */
-.sort-select {
-    max-width: 200px; 
+/* 1. Уникальный класс для панели фильтров */
+.my-applications-filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    padding: 1rem;
+    background-color: var(--background-light);
+    border-radius: 12px;
+    margin-bottom: 2rem;
+    align-items: center;
+}
+
+/* 2. Заставляем табы не прижиматься вправо */
+.my-applications-filters .tabs {
+    margin-left: 0;
+}
+
+/* 3. Оставляем селект и кнопки справа */
+.my-applications-filters .sort-and-buttons {
+    margin-left: auto;
+    display: flex;
+    gap: 1rem;
+    align-items: center;
 }
 
 /* Контейнер для списка всех карточек-заявок */
@@ -2069,4 +2073,187 @@ project-details-page .profile-header { /* Используем уже сущес
 .map-popup-content a {
     color: var(--surface-color);
     font-weight: 600;
+}
+
+.faq-list {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+.accordion-item {
+    background-color: var(--background-light);
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+}
+.accordion-header {
+    background: none;
+    border: none;
+    width: 100%;
+    padding: 1.5rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    cursor: pointer;
+    text-align: left;
+    color: var(--primary-text);
+    font-size: 1.2rem;
+    font-weight: 600;
+}
+.accordion-icon {
+    font-size: 2rem;
+    font-weight: 300;
+    color: var(--accent-gold);
+    transition: transform 0.3s ease;
+}
+.accordion-icon.open {
+    transform: rotate(45deg);
+}
+.accordion-content {
+    padding: 1.5rem;
+    border-top: 1px solid var(--border-color);
+}
+.accordion-content p {
+    margin: 0;
+    line-height: 1.7;
+    color: var(--secondary-text);
+}
+
+.contacts-layout {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+    align-items: start;
+}
+.contact-details {
+    background-color: var(--background-light);
+    padding: 2rem;
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+}
+.contact-item { margin-bottom: 2rem; }
+.contact-item:last-child { margin-bottom: 0; }
+.contact-item h3 {
+    margin: 0 0 0.5rem 0;
+    color: var(--accent-gold);
+}
+.contact-item p, .contact-item a {
+    font-size: 1.1rem;
+    color: var(--primary-text);
+    text-decoration: none;
+}
+.contact-item a:hover { color: var(--accent-gold); }
+.contact-map .leaflet-container {
+    height: 500px;
+    width: 100%;
+    border-radius: 12px;
+    border: 1px solid var(--border-color);
+}
+
+.footer-links { display: flex; gap: 1.5rem; justify-content: center; margin-bottom: 1rem; }
+.footer-links a { color: var(--secondary-text); text-decoration: none; }
+.footer-links a:hover { color: var(--accent-gold); }
+
+.faq-edit-list {
+    max-height: 60vh;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    padding-right: 1rem;
+    margin-right: -1rem;
+}
+
+.faq-edit-item {
+    display: flex;
+    gap: 1rem;
+    align-items: flex-start;
+}
+
+.faq-edit-item__controls {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.faq-edit-item__controls button {
+    width: 30px;
+    height: 30px;
+    background-color: var(--surface-color);
+    border: 1px solid var(--border-color);
+    color: var(--primary-text);
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 1.2rem;
+    line-height: 1;
+}
+
+.faq-edit-item__controls button:hover:not(:disabled) {
+    background-color: var(--border-color);
+}
+
+.faq-edit-item__controls button:disabled {
+    opacity: 0.3;
+    cursor: not-allowed;
+}
+
+.faq-edit-item__controls button.danger {
+    color: var(--error-color);
+}
+
+.faq-edit-item__fields {
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.reports-list {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    margin-top: 2rem;
+}
+.report-card {
+    background-color: var(--background-light);
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    padding: 1.5rem;
+}
+.report-card__header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: var(--secondary-text);
+    font-size: 0.9rem;
+    border-bottom: 1px solid var(--border-color);
+    padding-bottom: 1rem;
+    margin-bottom: 1rem;
+}
+.report-card__author {
+    font-weight: 600;
+}
+.report-card__content {
+    line-height: 1.6;
+    margin-bottom: 1.5rem;
+}
+.report-card__actions {
+    text-align: right;
+}
+.report-card__resolved {
+    text-align: right;
+    font-style: italic;
+    color: var(--success-color);
+    font-size: 0.9rem;
+}
+
+.reports-controls {
+    display: flex;
+    margin-bottom: 2rem;
+}
+
+.tabs-reports {
+  display: flex;
+  background-color: var(--surface-color);
+  padding: 5px;
+  border-radius: 8px;
 }

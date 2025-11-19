@@ -73,7 +73,6 @@ const MyApplicationsPage = () => {
         search: '',
         status: '',
         sortBy: 'submittedAt',
-        direction: 'DESC'
     };
 
     const [filters, setFilters] = useState(initialFilters);
@@ -87,7 +86,7 @@ const MyApplicationsPage = () => {
                 search: appliedFilters.search || null,
                 status: appliedFilters.status || null,
                 sortBy: appliedFilters.sortBy,
-                direction: appliedFilters.direction,
+                direction: 'DESC',
             };
             const response = await getBuyerApplications(params);
             setApplications(response.data);
@@ -106,6 +105,11 @@ const MyApplicationsPage = () => {
         setFilters(prev => ({ ...prev, [e.target.name]: e.target.value }));
     };
 
+    const handleTabClick = (status) => {
+        setFilters(prev => ({ ...prev, status }));
+        setAppliedFilters(prev => ({ ...prev, status }));
+    };
+    
     const handleApplyFilters = () => {
         setAppliedFilters(filters);
     };
@@ -139,7 +143,7 @@ const MyApplicationsPage = () => {
                 <h1>Мои заявки</h1>
             </div>
 
-            <form className="filters-panel" onSubmit={(e) => { e.preventDefault(); handleApplyFilters(); }}>
+            <form className="my-applications-filters" onSubmit={(e) => { e.preventDefault(); handleApplyFilters(); }}>
                 <input
                     type="text"
                     name="search"
@@ -148,25 +152,27 @@ const MyApplicationsPage = () => {
                     onChange={handleFilterChange}
                     className="input-field search-field"
                 />
-                <select name="status" value={filters.status} onChange={handleFilterChange} className="input-field">
-                    <option value="">Все статусы</option>
-                    <option value="PENDING">Ожидают</option>
-                    <option value="APPROVED">Одобрены</option>
-                    <option value="REJECTED">Отклонены</option>
-                    <option value="CANCELLED">Отмененные</option>
-                </select>
-                <select
-                    name="sortBy"
-                    value={filters.sortBy}
-                    onChange={handleFilterChange}
-                    className="input-field"
-                >
-                    <option value="submittedAt">Сначала новые</option>
-                    <option value="project.price">Сначала дорогие</option>
-                </select>
+                
+                <div className="tabs">
+                    <button type="button" className={`tab-button ${filters.status === '' ? 'active' : ''}`} onClick={() => handleTabClick('')}>Все</button>
+                    <button type="button" className={`tab-button ${filters.status === 'PENDING' ? 'active' : ''}`} onClick={() => handleTabClick('PENDING')}>Ожидают</button>
+                    <button type="button" className={`tab-button ${filters.status === 'APPROVED' ? 'active' : ''}`} onClick={() => handleTabClick('APPROVED')}>Одобрены</button>
+                    <button type="button" className={`tab-button ${filters.status === 'REJECTED' ? 'active' : ''}`} onClick={() => handleTabClick('REJECTED')}>Отклонены</button>
+                    <button type="button" className={`tab-button ${filters.status === 'CANCELLED' ? 'active' : ''}`} onClick={() => handleTabClick('CANCELLED')}>Отмененные</button>
+                </div>
 
-                <div className="filter-buttons">
-                    <button type="submit" className="cta-button primary">Применить</button>                  
+                <div className="sort-and-buttons">
+                    <select
+                        name="sortBy"
+                        value={filters.sortBy}
+                        onChange={handleFilterChange}
+                        className="input-field"
+                    >
+                        <option value="submittedAt">Сначала новые</option>
+                        <option value="project.price">Сначала дорогие</option>
+                    </select>
+
+                    <button type="submit" className="cta-button primary">Применить</button>
                     <button type="button" onClick={handleResetFilters} className="cta-button secondary">Сбросить</button>
                 </div>
             </form>

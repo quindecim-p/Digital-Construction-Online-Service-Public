@@ -92,3 +92,11 @@ export const getCatalogProjects = (filters) => {
 export const getProjectsForMap = () => {
     return apiClient.get('/projects/map');
 };
+
+export const getFaq = () => apiClient.get('/content/faq');
+export const updateFaq = (faqData) => apiClient.put('/content/faq', faqData);
+export const getContacts = () => apiClient.get('/content/contacts');
+export const updateSiteContent = (contentData) => apiClient.put('/content/site-content', contentData);
+export const createReport = (reportData) => apiClient.post('/reports', reportData);
+export const getAdminReports = (status) => apiClient.get('/reports/admin', { params: { status } });
+export const resolveReport = (reportId) => apiClient.put(`/reports/admin/${reportId}/resolve`);

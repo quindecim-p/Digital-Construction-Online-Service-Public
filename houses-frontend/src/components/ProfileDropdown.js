@@ -50,6 +50,9 @@ const ProfileDropdown = ({ onLogout }) => {
           <Link to="/settings" className="dropdown-item" onClick={() => setIsOpen(false)}>
             Настройки
           </Link>
+          <Link to="/report-problem" className="dropdown-item" onClick={() => setIsOpen(false)}>
+              Сообщить о проблеме
+          </Link>
           <div className="dropdown-divider"></div>
           <button onClick={onLogout} className="dropdown-item dropdown-item-logout">
             Выйти
