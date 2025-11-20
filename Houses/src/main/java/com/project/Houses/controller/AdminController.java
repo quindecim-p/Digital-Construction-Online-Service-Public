@@ -16,13 +16,13 @@ import java.util.List;
 
 @RestController
 @RequestMapping("/api/admin")
+@PreAuthorize("hasAuthority('ROLE_ADMIN')")
 @RequiredArgsConstructor
 public class AdminController {
 
     private final AdminService adminService;
 
     @GetMapping("/users")
-    @PreAuthorize("hasRole('ADMIN')")
     public ResponseEntity<List<AdminUserDto>> getAllUsers(
             @RequestParam(required = false) String search,
             @RequestParam(required = false) String role,
@@ -33,34 +33,29 @@ public class AdminController {
     }
 
     @DeleteMapping("/users/{id}")
-    @PreAuthorize("hasRole('ADMIN')")
     public ResponseEntity<Void> deleteUser(@PathVariable Long id) {
         adminService.deleteUser(id);
         return ResponseEntity.noContent().build();
     }
 
     @PutMapping("/users/{id}/block")
-    @PreAuthorize("hasRole('ADMIN')")
     public ResponseEntity<Void> blockUser(@PathVariable Long id) {
         adminService.blockUser(id);
         return ResponseEntity.ok().build();
     }
 
     @PutMapping("/users/{id}")
-    @PreAuthorize("hasRole('ADMIN')")
     public ResponseEntity<AdminUserDto> updateUser(@PathVariable Long id, @Valid @RequestBody AdminUserUpdateDto updateDto) {
         return ResponseEntity.ok(adminService.updateUser(id, updateDto));
     }
 
     @PutMapping("/users/{id}/unblock")
-    @PreAuthorize("hasRole('ADMIN')")
     public ResponseEntity<Void> unblockUser(@PathVariable Long id) {
         adminService.unblockUser(id);
         return ResponseEntity.ok().build();
     }
 
     @PostMapping("/users")
-    @PreAuthorize("hasRole('ADMIN')")
     public ResponseEntity<AdminUserDto> createUser(@Valid @RequestBody SignUpRequest signUpRequest) {
         AdminUserDto createdUser = adminService.createUser(signUpRequest);
         return new ResponseEntity<>(createdUser, HttpStatus.CREATED);

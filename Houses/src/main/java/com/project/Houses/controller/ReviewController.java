@@ -17,7 +17,7 @@ public class ReviewController {
     private final ReviewService reviewService;
 
     @PostMapping("/project/{projectId}")
-    @PreAuthorize("hasRole('BUYER')")
+    @PreAuthorize("hasAuthority('ROLE_BUYER')")
     public ResponseEntity<Void> createReview(
             @PathVariable Long projectId,
             @Valid @RequestBody ReviewCreateDto reviewDto) {

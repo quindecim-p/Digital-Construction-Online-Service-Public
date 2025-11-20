@@ -22,7 +22,7 @@ public class ApplicationController {
     private final ApplicationService applicationService;
 
     @PostMapping("/project/{projectId}")
-    @PreAuthorize("hasRole('BUYER')")
+    @PreAuthorize("hasAuthority('ROLE_BUYER')")
     public ResponseEntity<Void> createApplication(
             @PathVariable Long projectId,
             @Valid @RequestBody ApplicationCreateDto applicationDto
@@ -44,7 +44,7 @@ public class ApplicationController {
     }
 
     @PutMapping("/{id}/cancel")
-    @PreAuthorize("hasRole('BUYER')")
+    @PreAuthorize("hasAuthority('ROLE_BUYER')")
     public ResponseEntity<Void> cancelMyApplication(@PathVariable("id") Long id) {
         applicationService.cancelMyApplication(id);
         return ResponseEntity.ok().build();

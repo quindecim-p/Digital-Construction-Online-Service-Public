@@ -391,6 +391,7 @@ select.input-field option {
 .cta-button.primary {
   background-color: var(--accent-gold);
   color: var(--background-dark);
+  border: none;
 }
 
 .cta-button.secondary {
@@ -436,6 +437,7 @@ select.input-field option {
 .main-footer {
   text-align: center;
   padding: 2rem;
+  padding-bottom: 1rem;
   border-top: 1px solid var(--border-color);
   color: var(--secondary-text);
   background-color: var(--background-light);
@@ -998,6 +1000,21 @@ input:checked + .slider:before {
   margin-left: auto;
 }
 
+
+.tabs-reports {
+  display: flex;
+  background-color: var(--surface-color);
+  padding: 5px;
+  border-radius: 8px;
+}
+
+.tabs-applications {
+  display: flex;
+  background-color: var(--surface-color);
+  padding: 5px;
+  border-radius: 8px;
+}
+
 .tab-button {
   background: none;
   border: none;
@@ -1018,7 +1035,6 @@ input:checked + .slider:before {
   color: var(--background-dark);
 }
 
-/* Добавляем иконки сортировки по умолчанию */
 .admin-table thead th {
   position: relative;
   padding-right: 20px; /* Место для иконки */
@@ -1028,7 +1044,6 @@ input:checked + .slider:before {
   position: relative;
 }
 
-/* Полупрозрачное "затемнение" таблицы во время загрузки */
 .admin-table-container.loading::after {
   content: '';
   position: absolute;
@@ -1099,12 +1114,10 @@ input:checked + .slider:before {
   gap: 1rem;
   margin-top: 2rem;
 }
-/* Стили для кнопок в выпадающем меню */
 .dropdown-item-warning { color: #f0ad4e; }
 .dropdown-item-danger { color: var(--error-color); }
 .dropdown-item-success { color: var(--success-color); }
 
-/* Стиль для заблокированной строки */
 .locked-row td {
   color: var(--secondary-text) !important;
   font-style: italic;
@@ -1112,14 +1125,14 @@ input:checked + .slider:before {
 }
 
 .modal-form {
-  max-height: 70vh; /* Ограничиваем высоту формы */
-  overflow-y: auto; /* Добавляем вертикальный скролл */
-  padding-right: 15px; /* Чтобы скроллбар не наезжал на контент */
-  margin-right: -15px; /* Компенсируем сдвиг от паддинга */
+  max-height: 70vh;
+  overflow-y: auto;
+  padding-right: 15px;
+  margin-right: -15px;
 }
 
 .project-creation-form {
-  gap: 0; /* Убираем gap от profile-form, т.к. form-section уже имеет margin */
+  gap: 0;
 }
 
 .project-image-uploader {
@@ -1153,7 +1166,7 @@ input:checked + .slider:before {
     right: -8px;
     background-color: var(--error-color);
     color: var(--primary-text);
-    border: 2px solid var(--background-light); /* Обводка, чтобы кнопка выделялась */
+    border: 2px solid var(--background-light);
     border-radius: 50%;
     width: 26px;
     height: 26px;
@@ -1354,7 +1367,7 @@ input:checked + .slider:before {
   margin-bottom: 2rem;
 }
 
-project-details-page .profile-header { /* Используем уже существующий стиль */
+project-details-page .profile-header {
   margin-bottom: 2rem;
 }
 
@@ -1362,7 +1375,7 @@ project-details-page .profile-header { /* Используем уже сущес
   display: flex;
   justify-content: space-between;
   align-items: center;
-  flex-wrap: wrap; /* Для мобильных */
+  flex-wrap: wrap;
   gap: 1rem;
   padding-bottom: 1.5rem;
   border-bottom: 1px solid var(--border-color);
@@ -1380,17 +1393,16 @@ project-details-page .profile-header { /* Используем уже сущес
 
 .project-details-layout {
   display: grid;
-  grid-template-columns: 2fr 1fr; /* 2 части для галереи, 1 для инфо */
+  grid-template-columns: 2fr 1fr;
   gap: 2rem;
   margin-bottom: 3rem;
 }
 
-/* --- Улучшенные стили для галереи (исправляем качество) --- */
 .project-gallery .carousel .slide img {
   width: 100%;
-  height: auto; /* Высота будет автоматической, сохраняя пропорции */
-  max-height: 600px; /* Ограничиваем максимальную высоту */
-  object-fit: contain; /* Гарантирует, что все изображение будет видно */
+  height: auto;
+  max-height: 600px;
+  object-fit: contain;
   border-radius: 12px;
 }
 
@@ -1401,7 +1413,6 @@ project-details-page .profile-header { /* Используем уже сущес
   background: rgba(0,0,0,0.6) !important;
 }
 
-/* --- Информационный блок (без sticky) --- */
 .project-info {
   background-color: var(--background-light);
   border: 1px solid var(--border-color);
@@ -1795,37 +1806,29 @@ project-details-page .profile-header { /* Используем уже сущес
   margin: 0;
 }
 
-/* --- Стили для вкладок (Tabs) --- */
 .tabs-container {
   margin-top: 3rem;
   padding-top: 2rem;
   border-top: 1px solid var(--border-color);
 }
 
-/* --- Стили для вкладок (Tabs) --- */
-/* Убираем старые разделители у секций, т.к. теперь есть вкладки */
 .project-reviews-section, .project-comments-section {
   border-top: none;
   margin-top: 2rem;
   padding-top: 0;
 }
 
-/* Стили для контейнера с кнопкой "Показать еще" */
 .load-more-container {
   text-align: center;
   margin-top: 2rem;
 }
 
-/* Общий класс для списков, чтобы убрать лишние отступы */
 .items-list {
   display: flex;
   flex-direction: column;
   gap: 1rem;
 }
 
-/* --- Стили для страницы "Мои заявки" --- */
-
-/* 1. Уникальный класс для панели фильтров */
 .my-applications-filters {
     display: flex;
     flex-wrap: wrap;
@@ -1837,12 +1840,10 @@ project-details-page .profile-header { /* Используем уже сущес
     align-items: center;
 }
 
-/* 2. Заставляем табы не прижиматься вправо */
 .my-applications-filters .tabs {
     margin-left: 0;
 }
 
-/* 3. Оставляем селект и кнопки справа */
 .my-applications-filters .sort-and-buttons {
     margin-left: auto;
     display: flex;
@@ -1850,7 +1851,6 @@ project-details-page .profile-header { /* Используем уже сущес
     align-items: center;
 }
 
-/* Контейнер для списка всех карточек-заявок */
 .applications-list {
     width: 1200px;
     margin-top: 2rem;
@@ -1859,7 +1859,6 @@ project-details-page .profile-header { /* Используем уже сущес
     gap: 1.5rem;
 }
 
-/* Стили для отдельной карточки заявки */
 .application-card {
     background-color: var(--background-light);
     border: 1px solid var(--border-color);
@@ -1887,7 +1886,6 @@ project-details-page .profile-header { /* Используем уже сущес
     object-fit: cover;
 }
 
-/* Основной контент карточки */
 .application-card-body {
     padding: 1.5rem;
     display: flex;
@@ -1917,7 +1915,7 @@ project-details-page .profile-header { /* Используем уже сущес
 
 .submission-date {
     color: var(--secondary-text);
-    margin-top: auto; /* Прижимает дату к низу карточки */
+    margin-top: auto;
     padding-top: 1rem;
     font-size: 0.9rem;
 }
@@ -1931,14 +1929,14 @@ project-details-page .profile-header { /* Используем уже сущес
 
 .controls-panel {
     width: 100%;
-    box-sizing: border-box; /* Чтобы padding не ломал ширину */
+    box-sizing: border-box;
     justify-content: space-between;
     align-items: center;
 }
 
 .empty-state {
     width: 1200px;
-    box-sizing: border-box; /* Чтобы padding не ломал ширину */
+    box-sizing: border-box;
     text-align: center;
     padding: 4rem 2rem;
     background-color: var(--background-light);
@@ -2149,7 +2147,7 @@ project-details-page .profile-header { /* Используем уже сущес
     border: 1px solid var(--border-color);
 }
 
-.footer-links { display: flex; gap: 1.5rem; justify-content: center; margin-bottom: 1rem; }
+.footer-links { display: flex; gap: 1.5rem; justify-content: center; margin-bottom: 2rem; }
 .footer-links a { color: var(--secondary-text); text-decoration: none; }
 .footer-links a:hover { color: var(--accent-gold); }
 
@@ -2251,9 +2249,45 @@ project-details-page .profile-header { /* Используем уже сущес
     margin-bottom: 2rem;
 }
 
-.tabs-reports {
-  display: flex;
-  background-color: var(--surface-color);
-  padding: 5px;
-  border-radius: 8px;
+.seller-applications-list { margin-top: 2rem; display: flex; flex-direction: column; gap: 1.5rem; }
+.seller-app-card {
+    display: flex;
+    justify-content: space-between;
+    gap: 1.5rem;
+    background-color: var(--background-light);
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    padding: 1.5rem;
+}
+.seller-app-card__main { flex-grow: 1; }
+.seller-app-card__project-info {
+    font-size: 1.2rem;
+    padding-bottom: 1rem;
+    margin-bottom: 1rem;
+    border-bottom: 1px solid var(--border-color);
+}
+.seller-app-card__buyer-info h4 { margin: 0 0 1rem 0; color: var(--accent-gold); }
+.seller-app-card__buyer-info p { margin: 0.5rem 0; }
+.seller-app-card__aside { text-align: right; flex-shrink: 0; display: flex; flex-direction: column; }
+.seller-app-card__aside .submission-date { color: var(--secondary-text); font-size: 0.9rem; margin-bottom: auto; }
+.seller-app-card__aside .actions { display: flex; gap: 1rem; }
+
+.seller-app-card__project-info a {
+    color: var(--primary-text);
+    text-decoration: none;
+    font-weight: 700;
+    transition: color 0.3s ease;
+}
+
+.seller-app-card__project-info a:hover {
+    color: var(--accent-gold);
+    text-decoration: underline;
+}
+
+.seller-app-card__main .submission-date {
+    color: var(--secondary-text);
+    font-size: 0.9rem;
+    margin-top: 1.5rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--border-color);
 }

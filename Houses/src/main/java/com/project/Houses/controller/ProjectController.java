@@ -26,7 +26,7 @@ public class ProjectController {
     private final ProjectService projectService;
 
     @PostMapping(consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
-    @PreAuthorize("hasRole('SELLER')")
+    @PreAuthorize("hasAuthority('ROLE_SELLER')")
     public ResponseEntity<ProjectResponseDto> createProject(
             @Valid @RequestPart("project") ProjectCreateDto projectDto,
             @RequestPart(value = "images", required = false) List<MultipartFile> images) {
@@ -36,7 +36,7 @@ public class ProjectController {
     }
 
     @GetMapping("/my-projects")
-    @PreAuthorize("hasRole('SELLER')")
+    @PreAuthorize("hasAuthority('ROLE_SELLER')")
     public ResponseEntity<List<SellerProjectDto>> getMyProjects(
             @RequestParam(required = false) String search,
             @RequestParam(required = false) Integer roomCount,
@@ -70,7 +70,7 @@ public class ProjectController {
     }
 
     @PutMapping(value = "/{id}", consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
-    @PreAuthorize("hasRole('SELLER')")
+    @PreAuthorize("hasAuthority('ROLE_SELLER')")
     public ResponseEntity<ProjectResponseDto> updateProject(
             @PathVariable Long id,
             @Valid @RequestPart("project") ProjectUpdateDto updateDto,
@@ -81,7 +81,7 @@ public class ProjectController {
     }
 
     @DeleteMapping("/{id}")
-    @PreAuthorize("hasRole('SELLER')")
+    @PreAuthorize("hasAuthority('ROLE_SELLER')")
     public ResponseEntity<Void> deleteProject(@PathVariable Long id) {
         projectService.deleteProject(id);
         return ResponseEntity.noContent().build();
@@ -106,7 +106,7 @@ public class ProjectController {
     }
 
     @PostMapping("/{id}/favorite")
-    @PreAuthorize("hasRole('BUYER')")
+    @PreAuthorize("hasAuthority('ROLE_BUYER')")
     public ResponseEntity<Void> toggleFavorite(@PathVariable Long id) {
         projectService.toggleFavorite(id);
         return ResponseEntity.ok().build();
@@ -122,6 +122,12 @@ public class ProjectController {
     @GetMapping("/map")
     public ResponseEntity<List<ProjectMapDto>> getProjectsForMap() {
         return ResponseEntity.ok(projectService.getProjectsForMap());
+    }
+
+    @GetMapping("/my-simple-list")
+    @PreAuthorize("hasAuthority('ROLE_SELLER')")
+    public ResponseEntity<List<ProjectSimpleDto>> getMyProjectsSimpleList() {
+        return ResponseEntity.ok(projectService.getProjectsByCurrentSellerSimple());
     }
 
 }

@@ -1,6 +1,7 @@
 package com.project.Houses.config;
 
 import com.project.Houses.dto.application.ApplicationBuyerDto;
+import com.project.Houses.dto.application.ApplicationSellerDto;
 import com.project.Houses.dto.auth.SignUpRequest;
 import com.project.Houses.dto.comment.CommentDto;
 import com.project.Houses.dto.project.ProjectDetailsDto;
@@ -102,7 +103,42 @@ public class ApplicationConfig {
         modelMapper.typeMap(Project.class, ProjectMapDto.class)
                 .addMappings(mapper -> mapper.skip(ProjectMapDto::setPrimaryImageUrl));
 
+        modelMapper.typeMap(Application.class, ApplicationSellerDto.class)
+                .setPostConverter(context -> {
+                    Application source = context.getSource();
+                    ApplicationSellerDto destination = context.getDestination();
+
+                    if (source.getProject() != null) {
+                        ApplicationSellerDto.ProjectInfo projectInfo = new ApplicationSellerDto.ProjectInfo();
+                        projectInfo.setId(source.getProject().getId());
+                        projectInfo.setTitle(source.getProject().getTitle());
+                        destination.setProject(projectInfo);
+                    }
+
+                    if (source.getBuyer() != null) {
+                        ApplicationSellerDto.BuyerInfo buyerInfo = getBuyerInfo(source);
+                        destination.setBuyer(buyerInfo);
+                    }
+
+                    return destination;
+                });
+
         return modelMapper;
+    }
+
+    private static ApplicationSellerDto.BuyerInfo getBuyerInfo(Application source) {
+        ApplicationSellerDto.BuyerInfo buyerInfo = new ApplicationSellerDto.BuyerInfo();
+        buyerInfo.setId(source.getBuyer().getId());
+        buyerInfo.setLogin(source.getBuyer().getLogin());
+
+        if (source.getBuyer().getPersonalData() != null) {
+            PersonalData buyerData = source.getBuyer().getPersonalData();
+            buyerInfo.setFirstName(buyerData.getFirstName());
+            buyerInfo.setLastName(buyerData.getLastName());
+            buyerInfo.setEmail(buyerData.getEmail());
+            buyerInfo.setPhoneNumber(buyerData.getPhoneNumber());
+        }
+        return buyerInfo;
     }
 
     private static ApplicationBuyerDto.ProjectInfo getProjectInfo(Project project) {

@@ -18,8 +18,6 @@ import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpSession;
 import lombok.RequiredArgsConstructor;
 import org.modelmapper.ModelMapper;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
 import org.springframework.security.access.AccessDeniedException;
 import org.springframework.security.authentication.AnonymousAuthenticationToken;
 import org.springframework.security.core.Authentication;
@@ -39,8 +37,6 @@ import java.util.stream.Collectors;
 @Service
 @RequiredArgsConstructor
 public class ProjectServiceImpl implements ProjectService {
-
-    private static final Logger log = LoggerFactory.getLogger(ProjectServiceImpl.class);
 
     private final ProjectRepository projectRepository;
     private final UserRepository userRepository;
@@ -376,6 +372,15 @@ public class ProjectServiceImpl implements ProjectService {
                     }
                     return dto;
                 })
+                .collect(Collectors.toList());
+    }
+
+    @Override
+    @Transactional(readOnly = true)
+    public List<ProjectSimpleDto> getProjectsByCurrentSellerSimple() {
+        User currentUser = getCurrentUser();
+        return projectRepository.findAllBySeller(currentUser).stream()
+                .map(p -> new ProjectSimpleDto(p.getId(), p.getTitle()))
                 .collect(Collectors.toList());
     }
 

@@ -19,6 +19,7 @@ apiClient.interceptors.request.use(
 
 export default apiClient;
 
+// Profile
 export const getProfile = () => {
     return apiClient.get('/profile');
 };
@@ -29,6 +30,7 @@ export const changePassword = (passwordData) => {
     return apiClient.put('/profile/change-password', passwordData);
 };
 
+// Admin
 export const getAdminUsers = (params) => {
     return apiClient.get('/admin/users', { params });
 };
@@ -40,6 +42,7 @@ export const createUserByAdmin = (userData) => {
     return apiClient.post('/admin/users', userData);
 };
 
+// Seller
 export const getSellerProjects = (filters) => {
     return apiClient.get('/projects/my-projects', { params: filters });
 };
@@ -66,7 +69,10 @@ export const updateProject = (id, formData) => {
 export const deleteProject = (id) => {
     return apiClient.delete(`/projects/${id}`);
 };
+export const getSellerApplications = (params) => apiClient.get('/seller/applications', { params });
+export const updateApplicationStatus = (id, status) => apiClient.put(`/seller/applications/${id}/status`, { status });
 
+// Buyer
 export const toggleFavorite = (id) => {
     return apiClient.post(`/projects/${id}/favorite`);
 };
@@ -86,6 +92,7 @@ export const cancelApplication = (applicationId) => {
     return apiClient.put(`/applications/${applicationId}/cancel`);
 };
 
+// Common
 export const getCatalogProjects = (filters) => {
     return apiClient.get('/projects/catalog', { params: filters });
 };
@@ -95,8 +102,10 @@ export const getProjectsForMap = () => {
 
 export const getFaq = () => apiClient.get('/content/faq');
 export const updateFaq = (faqData) => apiClient.put('/content/faq', faqData);
+
 export const getContacts = () => apiClient.get('/content/contacts');
 export const updateSiteContent = (contentData) => apiClient.put('/content/site-content', contentData);
+
 export const createReport = (reportData) => apiClient.post('/reports', reportData);
 export const getAdminReports = (status) => apiClient.get('/reports/admin', { params: { status } });
 export const resolveReport = (reportId) => apiClient.put(`/reports/admin/${reportId}/resolve`);

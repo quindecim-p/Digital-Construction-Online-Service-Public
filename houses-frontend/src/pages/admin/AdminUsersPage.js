@@ -328,8 +328,8 @@ const AdminUsersPage = () => {
 
                     {modalError && <p className="message error">{modalError}</p>}
                     <div className="modal-actions">
-                        <button type="button" className="cta-button secondary" onClick={handleCloseModal}>Отмена</button>
                         <button type="submit" className="cta-button primary">Создать</button>
+                        <button type="button" className="cta-button secondary" onClick={handleCloseModal}>Отмена</button>
                     </div>
                 </form>
             </Modal>
@@ -338,8 +338,8 @@ const AdminUsersPage = () => {
                 <p>Вы уверены, что хотите навсегда удалить пользователя <strong>{modalState.user?.login}</strong>? Это действие необратимо.</p>
                 {modalError && <p className="message error">{modalError}</p>}
                 <div className="modal-actions">
-                    <button className="cta-button secondary" onClick={handleCloseModal}>Отмена</button>
                     <button className="cta-button danger" onClick={handleDelete}>Удалить</button>
+                    <button className="cta-button secondary" onClick={handleCloseModal}>Отмена</button>
                 </div>
             </Modal>
 
@@ -347,8 +347,8 @@ const AdminUsersPage = () => {
                  <p>Вы уверены, что хотите заблокировать пользователя <strong>{modalState.user?.login}</strong>? Он не сможет войти в свой аккаунт.</p>
                 {modalError && <p className="message error">{modalError}</p>}
                 <div className="modal-actions">
-                    <button className="cta-button secondary" onClick={handleCloseModal}>Отмена</button>
                     <button className="cta-button danger" onClick={handleBlock}>Заблокировать</button>
+                    <button className="cta-button secondary" onClick={handleCloseModal}>Отмена</button>
                 </div>
             </Modal>
 
@@ -373,8 +373,8 @@ const AdminUsersPage = () => {
                     <div className="input-group"><label className="input-label">Новый пароль (оставьте пустым, чтобы не менять)</label><input type="password" name="newPassword" value={editFormData.newPassword} onChange={handleEditChange} className="input-field" /></div>
                     {modalError && <p className="message error">{modalError}</p>}
                     <div className="modal-actions">
-                        <button type="button" className="cta-button secondary" onClick={handleCloseModal}>Отмена</button>
                         <button type="submit" className="cta-button primary">Сохранить</button>
+                        <button type="button" className="cta-button secondary" onClick={handleCloseModal}>Отмена</button>
                     </div>
                 </form>}
             </Modal>
