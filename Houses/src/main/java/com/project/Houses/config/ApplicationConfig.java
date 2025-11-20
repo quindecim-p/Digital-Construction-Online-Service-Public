@@ -3,6 +3,8 @@ package com.project.Houses.config;
 import com.project.Houses.dto.application.ApplicationBuyerDto;
 import com.project.Houses.dto.application.ApplicationSellerDto;
 import com.project.Houses.dto.auth.SignUpRequest;
+import com.project.Houses.dto.chat.AttachmentDto;
+import com.project.Houses.dto.chat.MessageDto;
 import com.project.Houses.dto.comment.CommentDto;
 import com.project.Houses.dto.project.ProjectDetailsDto;
 import com.project.Houses.dto.project.ProjectMapDto;
@@ -122,6 +124,14 @@ public class ApplicationConfig {
 
                     return destination;
                 });
+
+        modelMapper.typeMap(Message.class, MessageDto.class)
+                .addMappings(mapper -> {
+                    mapper.map(src -> src.getSender().getId(), MessageDto::setSenderId);
+                    mapper.map(src -> src.getSender().getLogin(), MessageDto::setSenderLogin);
+                });
+
+        modelMapper.typeMap(Attachment.class, AttachmentDto.class);
 
         return modelMapper;
     }

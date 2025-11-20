@@ -18,7 +18,7 @@ const EMPTY_STATE_TEXT_MAP = {
 };
 
 const ApplicationCard = ({ application, onCancel }) => {
-    const { projectInfo, status, submittedAt, buyerComment } = application;
+    const { projectInfo, status, submittedAt, buyerComment, chatId } = application;
     const statusInfo = STATUS_MAP[status] || { text: status, className: '' };
 
     const imageUrl = projectInfo.mainImageUrl 
@@ -55,6 +55,11 @@ const ApplicationCard = ({ application, onCancel }) => {
                         <button onClick={() => onCancel(application.id)} className="cta-button danger small">
                             Отменить заявку
                         </button>
+                    )}
+                    {status === 'APPROVED' && chatId && (
+                        <Link to={`/deal/${chatId}`} className="cta-button primary small">
+                            Перейти к сделке
+                        </Link>
                     )}
                 </div>
             </div>

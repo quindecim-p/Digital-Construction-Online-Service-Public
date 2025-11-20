@@ -28,6 +28,13 @@ const ApplicationCard = ({ app, onStatusUpdate }) => {
                         <button onClick={() => onStatusUpdate(app.id, ApplicationStatus.REJECTED)} className="cta-button danger small">Отклонить</button>
                     </div>
                 )}
+                {app.status === 'APPROVED' && app.chatId && (
+                    <div className="actions">
+                        <Link to={`/deal/${app.chatId}`} className="cta-button primary small">
+                            Перейти к сделке
+                        </Link>
+                    </div>
+                )}
             </div>
         </div>
     );

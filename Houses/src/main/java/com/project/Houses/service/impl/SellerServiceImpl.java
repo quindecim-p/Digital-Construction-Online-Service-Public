@@ -23,6 +23,7 @@ import org.springframework.transaction.annotation.Transactional;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.UUID;
 
 @Service
 @RequiredArgsConstructor
@@ -91,6 +92,12 @@ public class SellerServiceImpl implements SellerService {
 
         if (application.getStatus() != ApplicationStatus.PENDING) {
             throw new IllegalStateException("Изменить статус можно только у заявок, находящихся в обработке.");
+        }
+
+        if (newStatus == ApplicationStatus.APPROVED) {
+            if (application.getChatId() == null) {
+                application.setChatId(UUID.randomUUID());
+            }
         }
 
         application.setStatus(newStatus);

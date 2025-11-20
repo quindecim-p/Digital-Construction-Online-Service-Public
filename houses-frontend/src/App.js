@@ -16,6 +16,7 @@ import FaqPage from './pages/FaqPage';
 import ContactsPage from './pages/ContactsPage';
 import ReportProblemPage from './pages/ReportProblemPage';
 import ProjectPage from './pages/ProjectPage';
+import DealPage from './pages/DealPage'
 import ForgotPasswordPage from './pages/ForgotPasswordPage';
 import ResetPasswordPage from './pages/ResetPasswordPage';
 import ErrorPage from './pages/ErrorPage';
@@ -75,6 +76,7 @@ const AppRoutes = () => {
         <Route path="/faq" element={<FaqPage />} />
         <Route path="/contacts" element={<ContactsPage />} />
         <Route path="/report-problem" element={<ProtectedRoute user={currentUser} allowedRoles={['ROLE_BUYER', 'ROLE_SELLER', 'ROLE_ADMIN']}><ReportProblemPage /></ProtectedRoute>} />
+        <Route path="/deal/:chatId" element={<ProtectedRoute user={currentUser} allowedRoles={['ROLE_BUYER', 'ROLE_SELLER']}><DealPage /></ProtectedRoute>} />
 
         <Route path="/project/:id" element={<ProjectPage />} />
         <Route path="/project/:id/apply" element={<ProtectedRoute user={currentUser} allowedRoles={['ROLE_BUYER']}><ApplicationPage /></ProtectedRoute>} />

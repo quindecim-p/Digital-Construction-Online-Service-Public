@@ -5,6 +5,7 @@ import com.project.Houses.enums.ApplicationStatus;
 import lombok.Data;
 
 import java.time.LocalDateTime;
+import java.util.UUID;
 
 @Data
 public class ApplicationBuyerDto {
@@ -15,6 +16,7 @@ public class ApplicationBuyerDto {
     private ApplicationStatus status;
     private String buyerComment;
     private ProjectInfo projectInfo;
+    private UUID chatId;
 
     @Data
     public static class ProjectInfo {

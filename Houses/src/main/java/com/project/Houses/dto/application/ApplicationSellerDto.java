@@ -3,6 +3,7 @@ package com.project.Houses.dto.application;
 import com.project.Houses.enums.ApplicationStatus;
 import lombok.Data;
 import java.time.LocalDateTime;
+import java.util.UUID;
 
 @Data
 public class ApplicationSellerDto {
@@ -13,6 +14,8 @@ public class ApplicationSellerDto {
 
     private BuyerInfo buyer;
     private ProjectInfo project;
+
+    private UUID chatId;
 
     @Data
     public static class BuyerInfo {

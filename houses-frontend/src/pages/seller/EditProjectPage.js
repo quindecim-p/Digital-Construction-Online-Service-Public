@@ -79,7 +79,7 @@ const EditProjectPage = () => {
     if (!formData) return null;
 
     return (
-        <div className="container-wide page-container">
+        <div className="container page-container">
             <div className="profile-header"><h1>Редактирование объекта</h1></div>
             <form onSubmit={handleSubmit} className="profile-form project-creation-form">
                 {error && <p className="message error">{error}</p>}

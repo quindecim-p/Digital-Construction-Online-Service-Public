@@ -5,6 +5,7 @@ import jakarta.persistence.*;
 import lombok.Data;
 
 import java.time.LocalDateTime;
+import java.util.UUID;
 
 @Data
 @Entity
@@ -30,6 +31,9 @@ public class Application {
 
     @Column(columnDefinition = "TEXT")
     private String buyerComment;
+
+    @Column(unique = true)
+    private UUID chatId;
 
     @PrePersist
     protected void onPersist() {

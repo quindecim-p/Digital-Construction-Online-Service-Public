@@ -109,3 +109,23 @@ export const updateSiteContent = (contentData) => apiClient.put('/content/site-c
 export const createReport = (reportData) => apiClient.post('/reports', reportData);
 export const getAdminReports = (status) => apiClient.get('/reports/admin', { params: { status } });
 export const resolveReport = (reportId) => apiClient.put(`/reports/admin/${reportId}/resolve`);
+
+// Chat
+export const getDealInfo = (chatId) => {
+    return apiClient.get(`/deal/${chatId}`);
+};
+export const getChatHistory = (chatId) => {
+    return apiClient.get(`/chat/${chatId}/history`);
+};
+export const uploadFileInChat = (chatId, formData) => {
+    return apiClient.post(`/files/upload/${chatId}`, formData, {
+        headers: {
+            'Content-Type': 'multipart/form-data',
+        },
+    });
+};
+export const downloadFile = (attachmentId) => {
+    return apiClient.get(`/files/download/${attachmentId}`, {
+        responseType: 'blob', 
+    });
+};
