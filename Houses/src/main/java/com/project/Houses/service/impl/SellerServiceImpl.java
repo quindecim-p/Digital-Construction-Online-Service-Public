@@ -1,11 +1,16 @@
 package com.project.Houses.service.impl;
 
 import com.project.Houses.dto.application.ApplicationSellerDto;
+import com.project.Houses.dto.stats.SellerStatisticsDto;
 import com.project.Houses.entity.Application;
 import com.project.Houses.entity.PersonalData;
+import com.project.Houses.entity.Project;
 import com.project.Houses.entity.User;
+import com.project.Houses.entity.Review;
 import com.project.Houses.enums.ApplicationStatus;
+import com.project.Houses.enums.ProjectStatus;
 import com.project.Houses.repository.ApplicationRepository;
+import com.project.Houses.repository.ProjectRepository;
 import com.project.Houses.repository.UserRepository;
 import com.project.Houses.service.SellerService;
 import jakarta.persistence.EntityNotFoundException;
@@ -21,15 +26,16 @@ import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
-import java.util.ArrayList;
-import java.util.List;
-import java.util.UUID;
+import java.math.BigDecimal;
+import java.math.RoundingMode;
+import java.util.*;
 
 @Service
 @RequiredArgsConstructor
 public class SellerServiceImpl implements SellerService {
 
     private final ApplicationRepository applicationRepository;
+    private final ProjectRepository projectRepository;
     private final UserRepository userRepository;
     private final ModelMapper modelMapper;
 
@@ -102,6 +108,93 @@ public class SellerServiceImpl implements SellerService {
 
         application.setStatus(newStatus);
         applicationRepository.save(application);
+    }
+
+    @Override
+    @Transactional(readOnly = true)
+    public SellerStatisticsDto getSellerStatistics() {
+        User currentUser = getCurrentUser();
+        List<Project> projects = projectRepository.findAllBySeller(currentUser);
+
+        SellerStatisticsDto dto = new SellerStatisticsDto();
+        if (projects.isEmpty()) {
+            dto.setTotalProjects(0);
+            dto.setTotalViews(0);
+            dto.setAverageRating(0.0);
+            dto.setSoldProjectsCount(0);
+            dto.setTotalSoldAmount(BigDecimal.ZERO);
+            dto.setAverageSoldPrice(BigDecimal.ZERO);
+            dto.setTotalApplications(0);
+            dto.setPendingApplications(0);
+            dto.setApprovedApplications(0);
+            dto.setRejectedApplications(0);
+            dto.setConversionRate(0.0);
+            return dto;
+        }
+
+        dto.setTotalProjects(projects.size());
+
+        long totalViews = projects.stream()
+                .map(Project::getViewCount)
+                .filter(Objects::nonNull)
+                .mapToLong(Long::longValue)
+                .sum();
+        dto.setTotalViews(totalViews);
+
+        double averageRating = projects.stream()
+                .flatMap(p -> p.getReviews().stream())
+                .mapToDouble(Review::getRating)
+                .average()
+                .orElse(0.0);
+        dto.setAverageRating(averageRating);
+
+        List<Project> soldProjects = projects.stream()
+                .filter(p -> p.getStatus() == ProjectStatus.SOLD)
+                .toList();
+
+        dto.setProjectsUnderConstruction(projects.stream()
+                .filter(p -> p.getStatus() == ProjectStatus.UNDER_CONSTRUCTION)
+                .count());
+
+        dto.setSoldProjectsCount(soldProjects.size());
+
+        BigDecimal totalSoldAmount = soldProjects.stream()
+                .map(Project::getPrice)
+                .reduce(BigDecimal.ZERO, BigDecimal::add);
+        dto.setTotalSoldAmount(totalSoldAmount);
+
+        if (!soldProjects.isEmpty()) {
+            dto.setAverageSoldPrice(totalSoldAmount.divide(new BigDecimal(soldProjects.size()), 2, RoundingMode.HALF_UP));
+        } else {
+            dto.setAverageSoldPrice(BigDecimal.ZERO);
+        }
+
+        List<Application> allApplications = projects.stream()
+                .flatMap(p -> p.getApplications().stream())
+                .toList();
+
+        dto.setTotalApplications(allApplications.size());
+        dto.setPendingApplications(allApplications.stream().filter(a -> a.getStatus() == ApplicationStatus.PENDING).count());
+        dto.setApprovedApplications(allApplications.stream().filter(a -> a.getStatus() == ApplicationStatus.APPROVED).count());
+        dto.setRejectedApplications(allApplications.stream().filter(a -> a.getStatus() == ApplicationStatus.REJECTED).count());
+        dto.setClosedApplications(allApplications.stream().filter(a -> a.getStatus() == ApplicationStatus.CLOSED).count());
+
+        Optional<Project> mostViewedProject = projects.stream()
+                .filter(p -> p.getViewCount() != null)
+                .max(Comparator.comparing(Project::getViewCount));
+
+        if (mostViewedProject.isPresent()) {
+            dto.setMostViewedProjectTitle(mostViewedProject.get().getTitle());
+            dto.setMostViewedProjectViews(mostViewedProject.get().getViewCount());
+        }
+
+        if (totalViews > 0) {
+            dto.setConversionRate((double) allApplications.size() / totalViews * 100);
+        } else {
+            dto.setConversionRate(0.0);
+        }
+
+        return dto;
     }
 
     private User getCurrentUser() {

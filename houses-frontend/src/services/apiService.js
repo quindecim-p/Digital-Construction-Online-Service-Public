@@ -71,6 +71,7 @@ export const deleteProject = (id) => {
 };
 export const getSellerApplications = (params) => apiClient.get('/seller/applications', { params });
 export const updateApplicationStatus = (id, status) => apiClient.put(`/seller/applications/${id}/status`, { status });
+export const getSellerStatistics = () => apiClient.get('/seller/statistics');
 
 // Buyer
 export const toggleFavorite = (id) => {

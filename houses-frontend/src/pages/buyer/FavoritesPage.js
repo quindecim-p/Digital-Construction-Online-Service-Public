@@ -81,7 +81,7 @@ const FavoritesPage = () => {
                 <div className="no-projects-placeholder">
                     <h2>У вас нет избранных объектов</h2>
                     <p>Вы можете добавлять объекты в избранное со страницы каталога или со страницы самого объекта.</p>
-                     <Link to="/catalog" className="cta-button primary">Перейти в каталог</Link>
+                     <Link to="/projects" className="cta-button primary">Перейти в каталог</Link>
                 </div>
             )}
 

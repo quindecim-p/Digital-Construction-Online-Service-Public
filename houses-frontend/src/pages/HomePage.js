@@ -15,10 +15,10 @@ const HomePage = () => {
           </p>
           <div className="cta-buttons">
             {currentUser ? (
-              <Link to="/catalog" className="cta-button primary">Перейти в каталог</Link>
+              <Link to="/projects" className="cta-button primary">Перейти в каталог</Link>
             ) : (
               <>
-                <Link to="/catalog" className="cta-button primary">Найти дом</Link>
+                <Link to="/projects" className="cta-button primary">Найти дом</Link>
                 <Link to="/register" className="cta-button secondary">Стать партнером</Link>
               </>
             )}

@@ -194,7 +194,7 @@ const MyApplicationsPage = () => {
                     <div className="empty-state">
                         <h3>{emptyStateText}</h3>
                         <p>Попробуйте сбросить фильтры или найти недвижимость в каталоге.</p>
-                        <Link to="/catalog" className="cta-button primary">Перейти в каталог</Link>
+                        <Link to="/projects" className="cta-button primary">Перейти в каталог</Link>
                     </div> 
                 )}
             </div>

@@ -17,7 +17,7 @@ const ApplicationPage = () => {
             await createApplication(id, { buyerComment: comment });
             setToast({ show: true, message: 'Ваша заявка успешно отправлена!', type: 'success' });
             setTimeout(() => {
-                navigate('/catalog');
+                navigate('/projects');
             }, 2000);
         } catch (err) {
             setToast({ show: true, message: err.response?.data?.message || 'Не удалось отправить заявку.', type: 'error' });

@@ -65,7 +65,7 @@ const Header = ({ onLogout }) => {
             </>
           ) : (
             <>
-              <AppNavLink to="/catalog">Каталог</AppNavLink>
+              <AppNavLink to="/projects">Каталог</AppNavLink>
               <AppNavLink to="/map">Карта</AppNavLink>
               <AppNavLink to="/contacts">Контакты</AppNavLink>
               <AppNavLink to="/faq">FAQ</AppNavLink>

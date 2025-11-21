@@ -2,6 +2,7 @@ package com.project.Houses.controller;
 
 import com.project.Houses.dto.application.ApplicationSellerDto;
 import com.project.Houses.dto.application.StatusUpdateDto;
+import com.project.Houses.dto.stats.SellerStatisticsDto;
 import com.project.Houses.enums.ApplicationStatus;
 import com.project.Houses.service.SellerService;
 import lombok.RequiredArgsConstructor;
@@ -34,5 +35,10 @@ public class SellerController {
     public ResponseEntity<Void> updateApplicationStatus(@PathVariable Long id, @RequestBody StatusUpdateDto dto) {
         sellerService.updateApplicationStatus(id, dto.getStatus());
         return ResponseEntity.ok().build();
+    }
+
+    @GetMapping("/statistics")
+    public ResponseEntity<SellerStatisticsDto> getStatistics() {
+        return ResponseEntity.ok(sellerService.getSellerStatistics());
     }
 }

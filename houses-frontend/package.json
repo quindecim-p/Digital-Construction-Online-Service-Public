@@ -10,6 +10,8 @@
     "@testing-library/user-event": "^13.5.0",
     "axios": "^1.13.1",
     "buffer": "^6.0.3",
+    "jspdf": "^3.0.4",
+    "jspdf-autotable": "^5.0.2",
     "jwt-decode": "^4.0.0",
     "leaflet": "^1.9.4",
     "process": "^0.11.10",
@@ -20,6 +22,7 @@
     "react-responsive-carousel": "^3.2.23",
     "react-router-dom": "^7.9.5",
     "react-scripts": "5.0.1",
+    "recharts": "^3.4.1",
     "sockjs-client": "^1.6.1",
     "web-vitals": "^2.1.4"
   },
