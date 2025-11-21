@@ -4,6 +4,7 @@ import com.project.Houses.dto.chat.DealInfoDto;
 import com.project.Houses.dto.user.UserProfileDto;
 import com.project.Houses.entity.Application;
 import com.project.Houses.entity.User;
+import com.project.Houses.enums.ApplicationStatus;
 import com.project.Houses.repository.ApplicationRepository;
 import com.project.Houses.repository.UserRepository;
 import com.project.Houses.service.DealService;
@@ -40,7 +41,14 @@ public class DealServiceImpl implements DealService {
 
         DealInfoDto dto = new DealInfoDto();
 
+        dto.setStatus(app.getStatus());
+
         DealInfoDto.ProjectInfo projectInfo = modelMapper.map(app.getProject(), DealInfoDto.ProjectInfo.class);
+
+        if (app.getClosedBy() != null) {
+            dto.setClosedById(app.getClosedBy().getId());
+        }
+
         dto.setProject(projectInfo);
 
         UserProfileDto buyerDto = modelMapper.map(app.getBuyer(), UserProfileDto.class);
@@ -50,6 +58,48 @@ public class DealServiceImpl implements DealService {
         dto.setSeller(sellerDto);
 
         return dto;
+    }
+
+    @Override
+    @Transactional
+    public void closeDeal(UUID chatId) {
+        User currentUser = getCurrentUser();
+        Application app = applicationRepository.findByChatId(chatId)
+                .orElseThrow(() -> new EntityNotFoundException("Сделка не найдена"));
+
+        boolean isBuyer = app.getBuyer().getId().equals(currentUser.getId());
+        boolean isSeller = app.getProject().getSeller().getId().equals(currentUser.getId());
+        if (!isBuyer && !isSeller) {
+            throw new AccessDeniedException("У вас нет доступа к этой сделке.");
+        }
+
+        if (app.getStatus() != ApplicationStatus.APPROVED) {
+            throw new IllegalStateException("Закрыть можно только активную сделку.");
+        }
+
+        app.setStatus(ApplicationStatus.CLOSED);
+        app.setClosedBy(currentUser);
+        applicationRepository.save(app);
+    }
+
+    @Override
+    @Transactional
+    public void reopenDeal(UUID chatId) {
+        User currentUser = getCurrentUser();
+        Application app = applicationRepository.findByChatId(chatId)
+                .orElseThrow(() -> new EntityNotFoundException("Сделка не найдена"));
+
+        if (app.getStatus() != ApplicationStatus.CLOSED) {
+            throw new IllegalStateException("Открыть можно только закрытую сделку.");
+        }
+
+        if (app.getClosedBy() == null || !app.getClosedBy().getId().equals(currentUser.getId())) {
+            throw new AccessDeniedException("Вы не можете открыть эту сделку.");
+        }
+
+        app.setStatus(ApplicationStatus.APPROVED);
+        app.setClosedBy(null);
+        applicationRepository.save(app);
     }
 
     private User getCurrentUser() {

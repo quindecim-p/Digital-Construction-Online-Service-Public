@@ -94,7 +94,7 @@ const ProjectsMapPage = () => {
                                     <div className="map-popup-content">
                                         <h5>{project.title}</h5>
                                         <p>{project.price.toLocaleString('ru-RU')} BYN</p>
-                                        <Link to={`/project/${project.id}`}>Нажмите, чтобы узнать подробнее</Link>
+                                        <Link to={`/projects/${project.id}`}>Нажмите, чтобы узнать подробнее</Link>
                                     </div>
                                 </Popup>
                             </Marker>

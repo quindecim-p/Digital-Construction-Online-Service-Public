@@ -1,10 +1,8 @@
 package com.project.Houses.service.impl;
 
+import com.project.Houses.dto.chat.ChatListItemDto;
 import com.project.Houses.dto.chat.MessageDto;
-import com.project.Houses.entity.Application;
-import com.project.Houses.entity.Attachment;
-import com.project.Houses.entity.Message;
-import com.project.Houses.entity.User;
+import com.project.Houses.entity.*;
 import com.project.Houses.repository.ApplicationRepository;
 import com.project.Houses.repository.AttachmentRepository;
 import com.project.Houses.repository.MessageRepository;
@@ -41,6 +39,53 @@ public class ChatServiceImpl implements ChatService {
     private final AttachmentRepository attachmentRepository;
     private final SimpMessagingTemplate messagingTemplate;
     private final ModelMapper modelMapper;
+
+    @Override
+    @Transactional(readOnly = true)
+    public List<ChatListItemDto> getMyChats(Principal principal, String search, Long projectId) {
+        User currentUser = userRepository.findByLogin(principal.getName())
+                .orElseThrow(() -> new IllegalStateException("Пользователь не найден"));
+
+        List<Application> applications = applicationRepository.findActiveChatsForUser(currentUser);
+
+        return applications.stream()
+                .filter(app -> {
+                    if (projectId != null) {
+                        return app.getProject().getId().equals(projectId);
+                    }
+                    return true;
+                })
+                .filter(app -> {
+                    if (search != null && !search.isBlank()) {
+                        String pattern = search.toLowerCase();
+                        boolean isCurrentUserBuyer = app.getBuyer().getId().equals(currentUser.getId());
+                        User correspondent = isCurrentUserBuyer ? app.getProject().getSeller() : app.getBuyer();
+                        PersonalData corrData = correspondent.getPersonalData();
+
+                        if (corrData == null) return false;
+
+                        return (corrData.getFirstName() != null && corrData.getFirstName().toLowerCase().contains(pattern)) ||
+                                (corrData.getLastName() != null && corrData.getLastName().toLowerCase().contains(pattern)) ||
+                                (correspondent.getLogin() != null && correspondent.getLogin().toLowerCase().contains(pattern));
+                    }
+                    return true;
+                })
+                .map(app -> {
+                    ChatListItemDto dto = modelMapper.map(app, ChatListItemDto.class);
+
+                    boolean isCurrentUserBuyer = app.getBuyer().getId().equals(currentUser.getId());
+                    User correspondent = isCurrentUserBuyer ? app.getProject().getSeller() : app.getBuyer();
+
+                    dto.setCorrespondentLogin(correspondent.getLogin());
+                    if (correspondent.getPersonalData() != null) {
+                        dto.setCorrespondentFullName(correspondent.getPersonalData().getFirstName() + " " + correspondent.getPersonalData().getLastName());
+                    }
+                    dto.setCorrespondentRole(isCurrentUserBuyer ? "Продавец" : "Покупатель");
+
+                    return dto;
+                })
+                .collect(Collectors.toList());
+    }
 
     @Override
     @Transactional(readOnly = true)

@@ -1,5 +1,6 @@
 package com.project.Houses.service;
 
+import com.project.Houses.dto.chat.ChatListItemDto;
 import com.project.Houses.dto.chat.MessageDto;
 import org.springframework.core.io.Resource;
 import org.springframework.web.multipart.MultipartFile;
@@ -13,4 +14,5 @@ public interface ChatService {
     MessageDto sendMessage(String chatId, String content, String userLogin);
     void sendMessageWithAttachment(UUID chatId, MultipartFile file, String content);
     Resource loadFileAsResource(Long attachmentId);
+    List<ChatListItemDto> getMyChats(Principal principal, String search, Long projectId);
 }

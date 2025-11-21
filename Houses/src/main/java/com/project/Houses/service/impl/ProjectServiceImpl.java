@@ -44,6 +44,7 @@ public class ProjectServiceImpl implements ProjectService {
     private final CommentRepository commentRepository;
     private final ProjectImageRepository projectImageRepository;
     private final FavoriteProjectRepository favoriteProjectRepository;
+    private final ApplicationRepository applicationRepository;
     private final ModelMapper modelMapper;
 
     private Optional<User> getOptionalCurrentUser() {
@@ -299,7 +300,6 @@ public class ProjectServiceImpl implements ProjectService {
         if (project.getImages() != null) {
             project.getImages().forEach(image -> fileStorageService.deleteFile(image.getImageUrl()));
         }
-        // TODO: Добавить удаление фото для этапов строительства, если они есть
 
         projectRepository.delete(project);
     }
@@ -380,6 +380,19 @@ public class ProjectServiceImpl implements ProjectService {
     public List<ProjectSimpleDto> getProjectsByCurrentSellerSimple() {
         User currentUser = getCurrentUser();
         return projectRepository.findAllBySeller(currentUser).stream()
+                .map(p -> new ProjectSimpleDto(p.getId(), p.getTitle()))
+                .collect(Collectors.toList());
+    }
+
+    @Override
+    @Transactional(readOnly = true)
+    public List<ProjectSimpleDto> getProjectsForBuyerChats() {
+        User currentUser = getCurrentUser();
+        List<Application> applications = applicationRepository.findActiveChatsForUser(currentUser);
+
+        return applications.stream()
+                .map(Application::getProject)
+                .distinct()
                 .map(p -> new ProjectSimpleDto(p.getId(), p.getTitle()))
                 .collect(Collectors.toList());
     }

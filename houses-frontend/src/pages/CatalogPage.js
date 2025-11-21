@@ -109,7 +109,7 @@ const CatalogPage = () => {
             {!isLoading && !error && projects.length > 0 && (
                 <div className="catalog-projects-list">
                     {projects.map(project => (
-                      <Link to={`/project/${project.id}`} key={project.id} className="project-card-link">
+                      <Link to={`/projects/${project.id}`} key={project.id} className="project-card-link">
                         <div key={project.id} className="project-card">
                           <div className="project-card-header">
                               <img src={`http://localhost:8080${project.primaryImageUrl}`} alt={project.title} />

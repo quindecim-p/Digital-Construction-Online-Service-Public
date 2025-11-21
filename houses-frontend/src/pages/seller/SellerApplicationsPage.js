@@ -9,7 +9,7 @@ const ApplicationCard = ({ app, onStatusUpdate }) => {
         <div className="seller-app-card">
             <div className="seller-app-card__main">
                 <div className="seller-app-card__project-info">
-                    Заявка на объект: <Link to={`/project/${app.project.id}`}>{app.project.title}</Link>
+                    Заявка на объект: <Link to={`/projects/${app.project.id}`}>{app.project.title}</Link>
                 </div>
                 <div className="seller-app-card__buyer-info">
                     <h4>Данные покупателя:</h4>
@@ -28,10 +28,10 @@ const ApplicationCard = ({ app, onStatusUpdate }) => {
                         <button onClick={() => onStatusUpdate(app.id, ApplicationStatus.REJECTED)} className="cta-button danger small">Отклонить</button>
                     </div>
                 )}
-                {app.status === 'APPROVED' && app.chatId && (
+                {(app.status === 'APPROVED' || app.status === 'CLOSED') && app.chatId && (
                     <div className="actions">
-                        <Link to={`/deal/${app.chatId}`} className="cta-button primary small">
-                            Перейти к сделке
+                        <Link to={`/chats/${app.chatId}`} className="cta-button primary small">
+                            {app.status === 'CLOSED' ? 'Архив сделки' : 'Перейти к сделке'}
                         </Link>
                     </div>
                 )}
@@ -141,6 +141,7 @@ const SellerApplicationsPage = () => {
                     <button className={`tab-button ${appliedFilters.status === ApplicationStatus.PENDING ? 'active' : ''}`} onClick={() => handleInstantFilterChange('status', ApplicationStatus.PENDING)}>Новые</button>
                     <button className={`tab-button ${appliedFilters.status === ApplicationStatus.APPROVED ? 'active' : ''}`} onClick={() => handleInstantFilterChange('status', ApplicationStatus.APPROVED)}>Одобренные</button>
                     <button className={`tab-button ${appliedFilters.status === ApplicationStatus.REJECTED ? 'active' : ''}`} onClick={() => handleInstantFilterChange('status', ApplicationStatus.REJECTED)}>Отклоненные</button>
+                    <button className={`tab-button ${appliedFilters.status === ApplicationStatus.CLOSED ? 'active' : ''}`} onClick={() => handleInstantFilterChange('status', ApplicationStatus.CLOSED)}>Закрытые</button>
                 </div>
             </div>
 

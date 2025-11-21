@@ -28,4 +28,5 @@ public interface ProjectService {
     List<SellerProjectDto> getFavoriteProjects();
     List<ProjectMapDto> getProjectsForMap();
     List<ProjectSimpleDto> getProjectsByCurrentSellerSimple();
+    List<ProjectSimpleDto> getProjectsForBuyerChats();
 }

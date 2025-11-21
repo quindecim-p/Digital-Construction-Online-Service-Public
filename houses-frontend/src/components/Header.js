@@ -21,12 +21,13 @@ const Header = ({ onLogout }) => {
         <div className="nav-links">
           {currentUser ? (
             <>
-              <AppNavLink to="/catalog">Каталог</AppNavLink>
+              <AppNavLink to="/projects">Каталог</AppNavLink>
               <AppNavLink to="/map">Карта</AppNavLink>
 
               {currentUser.role === 'ROLE_BUYER' && (
                 <>
-                  <AppNavLink to="/my-applications">Мои заявки</AppNavLink>
+                  <AppNavLink to="/my-applications">Заявки</AppNavLink>
+                  <AppNavLink to="/chats">Сделки</AppNavLink>
                   <AppNavLink to="/favorites">Избранное</AppNavLink>
                 </>
               )}
@@ -35,6 +36,7 @@ const Header = ({ onLogout }) => {
                 <>
                   <AppNavLink to="/seller/projects">Мои объекты</AppNavLink>
                   <AppNavLink to="/seller/applications">Заявки</AppNavLink>
+                  <AppNavLink to="/chats">Сделки</AppNavLink>
                   <AppNavLink to="/seller/stats">Статистика</AppNavLink>
                 </>
               )}

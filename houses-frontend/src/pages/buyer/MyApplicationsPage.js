@@ -7,14 +7,16 @@ const STATUS_MAP = {
     PENDING: { text: 'Ожидает', className: 'status-pending' },
     APPROVED: { text: 'Одобрена', className: 'status-approved' },
     REJECTED: { text: 'Отклонена', className: 'status-rejected' },
-    CANCELLED: { text: 'Отменена', className: 'status-cancelled' }
+    CANCELLED: { text: 'Отменена', className: 'status-cancelled' },
+    CLOSED: { text: 'Закрыта', className: 'status-closed' }
 };
 
 const EMPTY_STATE_TEXT_MAP = {
     PENDING: 'ожидающих',
     APPROVED: 'одобренных',
     REJECTED: 'отклоненных',
-    CANCELLED: 'отмененных'
+    CANCELLED: 'отмененных',
+    CLOSED: 'закрытых'
 };
 
 const ApplicationCard = ({ application, onCancel }) => {
@@ -50,15 +52,15 @@ const ApplicationCard = ({ application, onCancel }) => {
                 </p>
                 
                 <div className="card-actions">
-                    <Link to={`/project/${projectInfo.id}`} className="cta-button secondary small">Перейти к объекту</Link>
+                    <Link to={`/projects/${projectInfo.id}`} className="cta-button secondary small">Перейти к объекту</Link>
                     {status === 'PENDING' && (
                         <button onClick={() => onCancel(application.id)} className="cta-button danger small">
                             Отменить заявку
                         </button>
                     )}
-                    {status === 'APPROVED' && chatId && (
-                        <Link to={`/deal/${chatId}`} className="cta-button primary small">
-                            Перейти к сделке
+                    {(status === 'APPROVED' || status === 'CLOSED') && chatId && (
+                        <Link to={`/chat/${chatId}`} className="cta-button primary small">
+                            {status === 'CLOSED' ? 'Архив сделки' : 'Перейти к сделке'}
                         </Link>
                     )}
                 </div>
@@ -164,6 +166,7 @@ const MyApplicationsPage = () => {
                     <button type="button" className={`tab-button ${filters.status === 'APPROVED' ? 'active' : ''}`} onClick={() => handleTabClick('APPROVED')}>Одобрены</button>
                     <button type="button" className={`tab-button ${filters.status === 'REJECTED' ? 'active' : ''}`} onClick={() => handleTabClick('REJECTED')}>Отклонены</button>
                     <button type="button" className={`tab-button ${filters.status === 'CANCELLED' ? 'active' : ''}`} onClick={() => handleTabClick('CANCELLED')}>Отмененные</button>
+                    <button type="button" className={`tab-button ${filters.status === 'CLOSED' ? 'active' : ''}`} onClick={() => handleTabClick('CLOSED')}>Закрытые</button>
                 </div>
 
                 <div className="sort-and-buttons">

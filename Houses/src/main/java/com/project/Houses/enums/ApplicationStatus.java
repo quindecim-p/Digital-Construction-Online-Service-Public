@@ -19,5 +19,10 @@ public enum ApplicationStatus {
     /**
      * Заявка отменена самим покупателем
      */
-    CANCELLED
+    CANCELLED,
+
+    /**
+     * Заявка закрыта одной из сторон
+     */
+    CLOSED
 }

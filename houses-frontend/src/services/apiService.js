@@ -91,6 +91,7 @@ export const getBuyerApplications = (params) => {
 export const cancelApplication = (applicationId) => {
     return apiClient.put(`/applications/${applicationId}/cancel`);
 };
+export const getBuyerProjectsForFilter = () => apiClient.get('/projects/my-deals-projects');
 
 // Common
 export const getCatalogProjects = (filters) => {
@@ -114,6 +115,8 @@ export const resolveReport = (reportId) => apiClient.put(`/reports/admin/${repor
 export const getDealInfo = (chatId) => {
     return apiClient.get(`/deal/${chatId}`);
 };
+export const closeDeal = (chatId) => apiClient.put(`/deal/${chatId}/close`);
+export const reopenDeal = (chatId) => apiClient.put(`/deal/${chatId}/reopen`);
 export const getChatHistory = (chatId) => {
     return apiClient.get(`/chat/${chatId}/history`);
 };
@@ -129,3 +132,4 @@ export const downloadFile = (attachmentId) => {
         responseType: 'blob', 
     });
 };
+export const getMyChats = (params) => apiClient.get('/chat/my-list', { params });

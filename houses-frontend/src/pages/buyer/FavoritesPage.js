@@ -14,7 +14,7 @@ const ProjectCard = ({ project }) => {
     };
 
     return (
-        <Link to={`/project/${project.id}`} className="project-card-link">
+        <Link to={`/projects/${project.id}`} className="project-card-link">
             <div className="catalog-projects-list">
                 <div className="project-card">
                     <div className="project-card-header">

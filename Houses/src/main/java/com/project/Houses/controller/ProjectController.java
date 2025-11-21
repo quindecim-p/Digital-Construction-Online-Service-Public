@@ -130,4 +130,10 @@ public class ProjectController {
         return ResponseEntity.ok(projectService.getProjectsByCurrentSellerSimple());
     }
 
+    @GetMapping("/my-deals-projects")
+    @PreAuthorize("hasAuthority('ROLE_BUYER')")
+    public ResponseEntity<List<ProjectSimpleDto>> getProjectsForBuyerChats() {
+        return ResponseEntity.ok(projectService.getProjectsForBuyerChats());
+    }
+
 }

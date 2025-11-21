@@ -6,4 +6,6 @@ import java.util.UUID;
 
 public interface DealService {
     DealInfoDto getDealInfo(UUID chatId);
+    void closeDeal(UUID chatId);
+    void reopenDeal(UUID chatId);
 }

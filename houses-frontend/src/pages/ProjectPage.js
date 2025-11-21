@@ -236,7 +236,7 @@ const ProjectPage = () => {
                                 <FaHeart /> {isFavorite ? 'В избранном' : 'В избранное'}
                             </button>
                             {project.status === 'FOR_SALE' ? (
-                                <Link to={`/project/${id}/apply`} className="cta-button primary">Отправить заявку</Link>
+                                <Link to={`/projects/${id}/apply`} className="cta-button primary">Отправить заявку</Link>
                             ) : (
                                 <button className="cta-button primary" disabled>Не в продаже</button>
                             )}

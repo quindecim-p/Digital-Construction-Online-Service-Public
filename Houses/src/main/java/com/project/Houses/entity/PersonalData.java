@@ -1,10 +1,13 @@
 package com.project.Houses.entity;
 
 import jakarta.persistence.*;
-import lombok.Data;
+import lombok.EqualsAndHashCode;
+import lombok.Getter;
+import lombok.Setter;
 import lombok.ToString;
 
-@Data
+@Getter
+@Setter
 @Entity
 @Table(name = "personal_data")
 public class PersonalData {
@@ -31,6 +34,7 @@ public class PersonalData {
     @MapsId
     @JoinColumn(name = "id")
     @ToString.Exclude
+    @EqualsAndHashCode.Exclude
     private User user;
 
 }

@@ -2387,6 +2387,7 @@ project-details-page .profile-header {
 }
 
 .chat-messages {
+    max-height: 110vh;
     flex-grow: 1;
     padding: 1.5rem;
     overflow-y: auto;
@@ -2527,4 +2528,70 @@ project-details-page .profile-header {
     background-color: var(--background-light);
     color: var(--primary-text);
     border: 1px solid var(--border-color);
+}
+
+.chats-list {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+.chat-card-link {
+    text-decoration: none;
+    color: inherit;
+}
+
+.chat-card {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1.5rem;
+    background-color: var(--background-light);
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    padding: 1.5rem 2rem;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.chat-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+    border-color: var(--surface-color);
+}
+
+.chat-card__project-title {
+    margin: 0 0 0.5rem 0;
+    font-size: 1.5rem;
+    font-weight: 600;
+    color: var(--primary-text);
+}
+
+.chat-card__correspondent {
+    margin: 0;
+    color: var(--secondary-text);
+}
+
+.chat-card__aside {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 1rem;
+    flex-shrink: 0;
+}
+
+.chat-card__date {
+    font-size: 0.9rem;
+    color: var(--secondary-text);
+}
+
+.chat-closed-banner {
+    padding: 1rem;
+    background-color: var(--surface-color);
+    text-align: center;
+    border-bottom: 1px solid var(--border-color);
+}
+.chat-closed-banner p {
+    margin: 0;
+    color: var(--secondary-text);
+    font-style: italic;
 }

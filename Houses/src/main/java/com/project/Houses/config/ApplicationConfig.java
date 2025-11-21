@@ -4,6 +4,7 @@ import com.project.Houses.dto.application.ApplicationBuyerDto;
 import com.project.Houses.dto.application.ApplicationSellerDto;
 import com.project.Houses.dto.auth.SignUpRequest;
 import com.project.Houses.dto.chat.AttachmentDto;
+import com.project.Houses.dto.chat.ChatListItemDto;
 import com.project.Houses.dto.chat.MessageDto;
 import com.project.Houses.dto.comment.CommentDto;
 import com.project.Houses.dto.project.ProjectDetailsDto;
@@ -132,6 +133,18 @@ public class ApplicationConfig {
                 });
 
         modelMapper.typeMap(Attachment.class, AttachmentDto.class);
+
+        modelMapper.typeMap(Application.class, ChatListItemDto.class)
+                .addMappings(mapper -> {
+                    mapper.map(Application::getChatId, ChatListItemDto::setChatId);
+                    mapper.map(src -> src.getProject().getId(), ChatListItemDto::setProjectId);
+                    mapper.map(src -> src.getProject().getTitle(), ChatListItemDto::setProjectTitle);
+                    mapper.map(Application::getSubmittedAt, ChatListItemDto::setDealStartedAt);
+
+                    mapper.skip(ChatListItemDto::setCorrespondentLogin);
+                    mapper.skip(ChatListItemDto::setCorrespondentFullName);
+                    mapper.skip(ChatListItemDto::setCorrespondentRole);
+                });
 
         return modelMapper;
     }
