@@ -1,6 +1,7 @@
 package com.project.Houses.controller;
 
 import com.project.Houses.dto.auth.SignUpRequest;
+import com.project.Houses.dto.stats.AdminStatisticsDto;
 import com.project.Houses.dto.user.AdminUserDto;
 import com.project.Houses.dto.user.AdminUserUpdateDto;
 import com.project.Houses.service.AdminService;
@@ -59,5 +60,10 @@ public class AdminController {
     public ResponseEntity<AdminUserDto> createUser(@Valid @RequestBody SignUpRequest signUpRequest) {
         AdminUserDto createdUser = adminService.createUser(signUpRequest);
         return new ResponseEntity<>(createdUser, HttpStatus.CREATED);
+    }
+
+    @GetMapping("/statistics")
+    public ResponseEntity<AdminStatisticsDto> getStatistics() {
+        return ResponseEntity.ok(adminService.getAdminStatistics());
     }
 }

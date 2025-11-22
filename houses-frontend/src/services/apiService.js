@@ -41,6 +41,9 @@ export const updateUserByAdmin = (userId, userData) => apiClient.put(`/admin/use
 export const createUserByAdmin = (userData) => {
     return apiClient.post('/admin/users', userData);
 };
+export const getAdminStatistics = () => {
+    return apiClient.get('/admin/statistics');
+};
 
 // Seller
 export const getSellerProjects = (filters) => {

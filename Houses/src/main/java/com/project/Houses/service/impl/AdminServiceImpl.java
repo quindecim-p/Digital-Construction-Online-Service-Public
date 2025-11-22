@@ -1,12 +1,18 @@
 package com.project.Houses.service.impl;
 
 import com.project.Houses.dto.auth.SignUpRequest;
+import com.project.Houses.dto.stats.AdminStatisticsDto;
 import com.project.Houses.dto.user.AdminUserDto;
 import com.project.Houses.dto.user.AdminUserUpdateDto;
+import com.project.Houses.entity.Application;
 import com.project.Houses.entity.PersonalData;
+import com.project.Houses.entity.Project;
 import com.project.Houses.entity.User;
+import com.project.Houses.enums.ApplicationStatus;
+import com.project.Houses.enums.ProjectStatus;
+import com.project.Houses.enums.ReportStatus;
 import com.project.Houses.enums.Role;
-import com.project.Houses.repository.UserRepository;
+import com.project.Houses.repository.*;
 import com.project.Houses.service.AdminService;
 import jakarta.persistence.criteria.Join;
 import jakarta.persistence.criteria.Predicate;
@@ -21,8 +27,10 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.util.StringUtils;
 
+import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Objects;
 import java.util.stream.Collectors;
 
 @Service
@@ -32,8 +40,14 @@ public class AdminServiceImpl implements AdminService {
     private final UserRepository userRepository;
     private final ModelMapper modelMapper;
     private final PasswordEncoder passwordEncoder;
+    private final ProjectRepository projectRepository;
+    private final CommentRepository commentRepository;
+    private final ReviewRepository reviewRepository;
+    private final ReportRepository reportRepository;
+    private final ApplicationRepository applicationRepository;
 
     @Override
+    @Transactional(readOnly = true)
     public List<AdminUserDto> getAllUsers(String searchTerm, String role, String sortBy, Sort.Direction direction) {
         String sortField = "contacts".equals(sortBy) ? "personalData.lastName" : sortBy;
         Sort sort = Sort.by(direction, sortField);
@@ -71,24 +85,14 @@ public class AdminServiceImpl implements AdminService {
     @Override
     @Transactional
     public void deleteUser(Long userId) {
-        User currentUser = getCurrentUser();
-        if (userId.equals(currentUser.getId())) {
-            throw new IllegalStateException("Вы не можете удалить свой собственный аккаунт");
-        }
-        User userToDelete = findUserById(userId);
-        checkPermissions(userToDelete, currentUser);
+        findAndAuthorizeTargetUser(userId, true);
         userRepository.deleteById(userId);
     }
 
     @Override
     @Transactional
     public void blockUser(Long userId) {
-        User currentUser = getCurrentUser();
-        if (userId.equals(currentUser.getId())) {
-            throw new IllegalStateException("Вы не можете заблокировать свой собственный аккаунт");
-        }
-        User userToBlock = findUserById(userId);
-        checkPermissions(userToBlock, currentUser);
+        User userToBlock = findAndAuthorizeTargetUser(userId, true);
         userToBlock.setLocked(true);
         userRepository.save(userToBlock);
     }
@@ -96,8 +100,7 @@ public class AdminServiceImpl implements AdminService {
     @Override
     @Transactional
     public void unblockUser(Long userId) {
-        User userToUnblock = findUserById(userId);
-        checkPermissions(userToUnblock, getCurrentUser());
+        User userToUnblock = findAndAuthorizeTargetUser(userId, false);
         userToUnblock.setLocked(false);
         userRepository.save(userToUnblock);
     }
@@ -123,6 +126,11 @@ public class AdminServiceImpl implements AdminService {
             userToUpdate.setPassword(passwordEncoder.encode(updateDto.getNewPassword()));
         }
 
+        if (userToUpdate.getPersonalData() == null) {
+            PersonalData newData = new PersonalData();
+            newData.setUser(userToUpdate);
+            userToUpdate.setPersonalData(newData);
+        }
         modelMapper.map(updateDto, userToUpdate.getPersonalData());
 
         if (updateDto.getRole() != Role.ROLE_SELLER) {
@@ -150,6 +158,56 @@ public class AdminServiceImpl implements AdminService {
         return modelMapper.map(savedUser, AdminUserDto.class);
     }
 
+    @Override
+    @Transactional(readOnly = true)
+    public AdminStatisticsDto getAdminStatistics() {
+        AdminStatisticsDto dto = new AdminStatisticsDto();
+
+        dto.setTotalUsers(userRepository.count());
+        dto.setTotalBuyers(userRepository.countByRole(Role.ROLE_BUYER));
+        dto.setTotalSellers(userRepository.countByRole(Role.ROLE_SELLER));
+        dto.setTotalAdmins(userRepository.countByRole(Role.ROLE_ADMIN));
+        dto.setBlockedUsers(userRepository.countByLockedTrue());
+
+        List<Project> allProjects = projectRepository.findAll();
+        dto.setTotalProjects(allProjects.size());
+
+        dto.setActiveProjects(allProjects.stream()
+                .filter(p -> p.getStatus() == ProjectStatus.FOR_SALE)
+                .count());
+
+        dto.setProjectsUnderConstruction(allProjects.stream()
+                .filter(p -> p.getStatus() == ProjectStatus.UNDER_CONSTRUCTION)
+                .count());
+
+        List<Project> soldProjects = allProjects.stream()
+                .filter(p -> p.getStatus() == ProjectStatus.SOLD)
+                .toList();
+        dto.setSoldProjects(soldProjects.size());
+
+        dto.setTotalComments(commentRepository.count());
+        dto.setTotalReviews(reviewRepository.count());
+
+        BigDecimal volume = soldProjects.stream()
+                .map(Project::getPrice)
+                .filter(Objects::nonNull)
+                .reduce(BigDecimal.ZERO, BigDecimal::add);
+        dto.setTotalSalesVolume(volume);
+
+        List<Application> allApps = applicationRepository.findAll();
+        dto.setTotalApplications(allApps.size());
+
+        dto.setApprovedApplications(allApps.stream()
+                .filter(a -> a.getStatus() == ApplicationStatus.APPROVED)
+                .count());
+
+        dto.setTotalReports(reportRepository.count());
+        dto.setOpenReports(reportRepository.countByStatus(ReportStatus.OPEN));
+        dto.setResolvedReports(reportRepository.countByStatus(ReportStatus.RESOLVED));
+
+        return dto;
+    }
+
     private User findUserById(Long userId) {
         return userRepository.findById(userId)
                 .orElseThrow(() -> new IllegalArgumentException("Пользователь не найден"));
@@ -161,13 +219,19 @@ public class AdminServiceImpl implements AdminService {
                 .orElseThrow(() -> new IllegalStateException("Текущий аутентифицированный пользователь не найден"));
     }
 
+    /**
+     * Универсальный метод поиска и проверки прав доступа к пользователю.
+     */
     private User findAndAuthorizeTargetUser(Long targetUserId, boolean disallowSelf) {
         User currentUser = getCurrentUser();
+
         if (disallowSelf && targetUserId.equals(currentUser.getId())) {
             throw new IllegalStateException("Вы не можете выполнить это действие над своим аккаунтом");
         }
+
         User targetUser = findUserById(targetUserId);
         checkPermissions(targetUser, currentUser);
+
         return targetUser;
     }
 

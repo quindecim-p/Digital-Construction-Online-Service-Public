@@ -121,33 +121,35 @@ const ReportModal = ({ isOpen, onClose, stats, currentUser }) => {
         
         doc.setFont('Roboto', 'normal');
 
-        const headStyles = { font: 'Roboto', fontStyle: 'bold', fillColor: [38, 50, 56], textColor: [255, 255, 255] };
-        const bodyStyles = { font: 'Roboto', fontStyle: 'normal' };
+        const headStyles = { font: 'Roboto', fontStyle: 'bold', fillColor: [38, 50, 56], textColor: 255 };
+        const bodyStyles = { font: 'Roboto', fontStyle: 'normal', textColor: 0 };
         
         const addHeaderAndFooter = () => {
              const pageCount = doc.internal.getNumberOfPages();
             for (let i = 1; i <= pageCount; i++) {
                 doc.setPage(i);
-                doc.setFontSize(16);
+                
+                doc.setFontSize(18);
                 doc.setFont('Roboto', 'bold'); 
+                doc.setTextColor(0);
                 doc.text('Статистический отчет', 14, 20);
                 
-                doc.setDrawColor(200, 200, 200);
-                doc.line(14, 23, doc.internal.pageSize.getWidth() - 14, 23);
+                doc.setDrawColor(0);
+                doc.line(14, 24, 196, 24);
 
                 const footerText = `Сформировано: ${date} | Риелтор: ${currentUser.login} | Стр. ${i} из ${pageCount}`;
                 doc.setFontSize(9);
                 doc.setFont('Roboto', 'normal'); 
-                doc.setTextColor(150);
+                doc.setTextColor(0);
                 doc.text(footerText, 14, doc.internal.pageSize.getHeight() - 10);
             }
         };
 
         doc.setFontSize(11);
-        doc.setTextColor(100);
-        doc.text(`Риелтор: ${currentUser.firstName} ${currentUser.lastName} (${currentUser.login})`, 14, 32);
+        doc.setTextColor(0);
+        doc.text(`Риелтор: ${currentUser.firstName} ${currentUser.lastName} (${currentUser.login})`, 14, 35);
         
-        let lastTableY = 38;
+        let lastTableY = 40;
 
         const summaryData = [];
         if (selectedFields.summary.totalProjects) summaryData.push(['Всего объектов в портфолио', stats.totalProjects]);
@@ -158,7 +160,7 @@ const ReportModal = ({ isOpen, onClose, stats, currentUser }) => {
         if (selectedFields.summary.averageSoldPrice) summaryData.push(['Средняя цена продажи', `${stats.averageSoldPrice.toLocaleString('ru-RU')} BYN`]);
 
         if (summaryData.length > 0) {
-            doc.setFontSize(12);
+            doc.setFontSize(13);
             doc.setFont('Roboto', 'bold');
             doc.setTextColor(0);
             doc.text('Общая сводка и финансовые показатели', 14, lastTableY + 8);
@@ -178,7 +180,7 @@ const ReportModal = ({ isOpen, onClose, stats, currentUser }) => {
         if (selectedFields.applications.closedApplications) applicationsData.push(['Закрыто', stats.closedApplications]);
 
         if (applicationsData.length > 0) {
-            doc.setFontSize(12);
+            doc.setFontSize(13);
             doc.setFont('Roboto', 'bold');
             doc.setTextColor(0);
             doc.text('Аналитика по заявкам', 14, lastTableY + 15);
@@ -198,7 +200,7 @@ const ReportModal = ({ isOpen, onClose, stats, currentUser }) => {
         if (selectedFields.projects.mostViewed) projectsData.push(['Самый просматриваемый', `${stats.mostViewedProjectTitle} (${stats.mostViewedProjectViews} п.)`]);
 
         if(projectsData.length > 0) {
-            doc.setFontSize(12);
+            doc.setFontSize(13);
             doc.setFont('Roboto', 'bold');
             doc.setTextColor(0);
             doc.text('Аналитика по объектам', 14, lastTableY + 15);
@@ -221,6 +223,7 @@ const ReportModal = ({ isOpen, onClose, stats, currentUser }) => {
         doc.text('Печать:', 14, signatureY);
 
         doc.text('Подпись:', 120, signatureY);
+        doc.setDrawColor(0);
         doc.line(138, signatureY, 190, signatureY);
 
         doc.save(`report-${currentUser.login}-${date}.pdf`);
