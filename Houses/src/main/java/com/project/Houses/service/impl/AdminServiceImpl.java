@@ -1,13 +1,12 @@
 package com.project.Houses.service.impl;
 
 import com.project.Houses.dto.auth.SignUpRequest;
+import com.project.Houses.dto.comment.CommentDto;
+import com.project.Houses.dto.review.ReviewDto;
 import com.project.Houses.dto.stats.AdminStatisticsDto;
 import com.project.Houses.dto.user.AdminUserDto;
 import com.project.Houses.dto.user.AdminUserUpdateDto;
-import com.project.Houses.entity.Application;
-import com.project.Houses.entity.PersonalData;
-import com.project.Houses.entity.Project;
-import com.project.Houses.entity.User;
+import com.project.Houses.entity.*;
 import com.project.Houses.enums.ApplicationStatus;
 import com.project.Houses.enums.ProjectStatus;
 import com.project.Houses.enums.ReportStatus;
@@ -206,6 +205,70 @@ public class AdminServiceImpl implements AdminService {
         dto.setResolvedReports(reportRepository.countByStatus(ReportStatus.RESOLVED));
 
         return dto;
+    }
+
+    @Override
+    @Transactional(readOnly = true)
+    public List<CommentDto> getModerationComments(String searchUser, Sort.Direction direction) {
+        Sort sort = Sort.by(direction, "createdAt");
+        List<Comment> comments;
+
+        if (StringUtils.hasText(searchUser)) {
+            comments = commentRepository.findByAuthorLoginContainingIgnoreCase(searchUser, sort);
+        } else {
+            comments = commentRepository.findAll(sort);
+        }
+
+        return comments.stream()
+                .map(c -> modelMapper.map(c, CommentDto.class))
+                .toList();
+    }
+
+    @Override
+    @Transactional(readOnly = true)
+    public List<ReviewDto> getModerationReviews(String searchUser, Sort.Direction direction) {
+        Sort sort = Sort.by(direction, "createdAt");
+        List<Review> reviews;
+
+        if (StringUtils.hasText(searchUser)) {
+            reviews = reviewRepository.findByAuthorLoginContainingIgnoreCase(searchUser, sort);
+        } else {
+            reviews = reviewRepository.findAll(sort);
+        }
+
+        return reviews.stream()
+                .map(r -> modelMapper.map(r, ReviewDto.class))
+                .toList();
+    }
+
+    @Override
+    @Transactional
+    public void deleteComment(Long id) {
+        commentRepository.deleteById(id);
+    }
+
+    @Override
+    @Transactional
+    public void deleteReview(Long id) {
+        reviewRepository.deleteById(id);
+    }
+
+    @Override
+    @Transactional
+    public void deleteProject(Long id) {
+        if (!projectRepository.existsById(id)) {
+            throw new IllegalArgumentException("Проект с ID " + id + " не найден");
+        }
+        projectRepository.deleteById(id);
+    }
+
+    @Override
+    @Transactional
+    public void deleteAllContentByUser(String login) {
+        User user = userRepository.findByLogin(login)
+                .orElseThrow(() -> new IllegalArgumentException("Пользователь с логином " + login + " не найден"));
+        commentRepository.deleteByAuthor(user);
+        reviewRepository.deleteByAuthor(user);
     }
 
     private User findUserById(Long userId) {

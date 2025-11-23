@@ -15,7 +15,6 @@ import jakarta.persistence.EntityNotFoundException;
 import jakarta.persistence.criteria.CriteriaBuilder;
 import jakarta.persistence.criteria.Root;
 import jakarta.servlet.http.HttpServletRequest;
-import jakarta.servlet.http.HttpSession;
 import lombok.RequiredArgsConstructor;
 import org.modelmapper.ModelMapper;
 import org.springframework.security.access.AccessDeniedException;
@@ -133,29 +132,34 @@ public class ProjectServiceImpl implements ProjectService {
                 .orElseThrow(() -> new EntityNotFoundException("Проект с ID " + id + " не найден"));
 
         Optional<User> optionalCurrentUser = getOptionalCurrentUser();
-        ProjectDetailsDto dto = modelMapper.map(project, ProjectDetailsDto.class);
 
         if (optionalCurrentUser.isPresent()) {
             User currentUser = optionalCurrentUser.get();
 
-            dto.setOwner(project.getSeller().getId().equals(currentUser.getId()));
+            if (currentUser.getRole() == Role.ROLE_BUYER && !project.getSeller().getId().equals(currentUser.getId())) {
 
+                if (project.getViewers() == null) {
+                    project.setViewers(new HashSet<>());
+                }
+
+                if (!project.getViewers().contains(currentUser)) {
+                    project.getViewers().add(currentUser);
+
+                    long currentViews = project.getViewCount() == null ? 0L : project.getViewCount();
+                    project.setViewCount(currentViews + 1);
+
+                    projectRepository.save(project);
+                }
+            }
+        }
+
+        ProjectDetailsDto dto = modelMapper.map(project, ProjectDetailsDto.class);
+
+        if (optionalCurrentUser.isPresent()) {
+            User currentUser = optionalCurrentUser.get();
+            dto.setOwner(project.getSeller().getId().equals(currentUser.getId()));
             if (currentUser.getRole() == Role.ROLE_BUYER) {
                 dto.setFavorite(favoriteProjectRepository.existsByUserIdAndProjectId(currentUser.getId(), id));
-
-                if (!currentUser.getId().equals(project.getSeller().getId())) {
-                    HttpSession session = request.getSession();
-                    @SuppressWarnings("unchecked")
-                    Set<Long> viewedProjects = (Set<Long>) session.getAttribute("viewedProjects");
-                    if (viewedProjects == null) {
-                        viewedProjects = new HashSet<>();
-                    }
-                    if (!viewedProjects.contains(id)) {
-                        projectRepository.incrementViewCount(id);
-                        viewedProjects.add(id);
-                        session.setAttribute("viewedProjects", viewedProjects);
-                    }
-                }
             } else {
                 dto.setFavorite(false);
             }

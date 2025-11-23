@@ -107,35 +107,37 @@ const SellerProjectsPage = () => {
             ) : (
                 <div className="seller-projects-list">
                     {projects.map(project => (
-                        <div key={project.id} className="project-card">
-                          <div className="project-card-header">
-                              <img src={`http://localhost:8080${project.primaryImageUrl}`} alt={project.title} />
-                              {getStatusBadge(project.status)}
-                              <div className="project-card-price-overlay">
-                                  {project.price.toLocaleString('ru-RU')} BYN
-                              </div>
-                          </div>
-                          <div className="project-card-content">
-                              <h3 className="project-card-title">{project.title}</h3>
-                              <p className="project-card-address">{project.address}</p>
-                              
-                              <div className="project-card-footer">
-                                  <div className="project-card-specs-stats">
-                                      <span><FaEye /> {project.viewCount || 0}</span>
-                                      <span><FaComment /> {project.commentCount}</span>
-                                      <span><FaStar /> {project.averageRating.toFixed(1)}</span>
-                                  </div>
-                                  <div className="project-card-specs-stats">
-                                      <span>{project.houseArea} м²</span>
-                                      <span>{project.roomCount} комн.</span>
-                                  </div>
-                              </div>
-
-                              <div className="project-card-actions">
-                                  <Link to={`/seller/projects/${project.id}`} className="cta-button secondary">Управлять</Link>
-                              </div>
-                          </div>
-                      </div>
+                        <Link 
+                            to={`/seller/projects/${project.id}`} 
+                            key={project.id} 
+                            className="project-card-link"
+                        >
+                            <div className="project-card">
+                                <div className="project-card-header">
+                                    <img src={`http://localhost:8080${project.primaryImageUrl}`} alt={project.title} />
+                                    {getStatusBadge(project.status)}
+                                    <div className="project-card-price-overlay">
+                                        {project.price.toLocaleString('ru-RU')} BYN
+                                    </div>
+                                </div>
+                                <div className="project-card-content">
+                                    <h3 className="project-card-title">{project.title}</h3>
+                                    <p className="project-card-address">{project.address}</p>
+                                    
+                                    <div className="project-card-footer">
+                                        <div className="project-card-specs-stats">
+                                            <span><FaEye /> {project.viewCount || 0}</span>
+                                            <span><FaComment /> {project.commentCount}</span>
+                                            <span><FaStar /> {project.averageRating.toFixed(1)}</span>
+                                        </div>
+                                        <div className="project-card-specs-stats">
+                                            <span>{project.houseArea} м²</span>
+                                            <span>{project.roomCount} комн.</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </Link>
                     ))}
                 </div>
             )}

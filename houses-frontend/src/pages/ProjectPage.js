@@ -38,7 +38,7 @@ const CommentForm = ({ onSubmit, parentId = null, onCancel }) => {
     );
 };
 
-const CommentItem = ({ comment, onReply }) => {
+const CommentItem = ({ comment, onReply, canReply }) => {
     const [isReplying, setIsReplying] = useState(false);
     return (
         <div className="comment-item">
@@ -47,7 +47,12 @@ const CommentItem = ({ comment, onReply }) => {
                 <span className="comment-date">{new Date(comment.createdAt).toLocaleString()}</span>
             </div>
             <p className="comment-text">{comment.text}</p>
-            <button onClick={() => setIsReplying(!isReplying)} className="reply-button">Ответить</button>
+            
+            {/* Кнопка "Ответить" видна только если есть права (Покупатель или Владелец) */}
+            {canReply && (
+                <button onClick={() => setIsReplying(!isReplying)} className="reply-button">Ответить</button>
+            )}
+
             {isReplying && (
                 <div className="reply-form-container">
                     <CommentForm parentId={comment.id} onSubmit={onReply} onCancel={() => setIsReplying(false)} />
@@ -55,7 +60,10 @@ const CommentItem = ({ comment, onReply }) => {
             )}
             {comment.replies && comment.replies.length > 0 && (
                 <div className="comment-replies">
-                    {comment.replies.map(reply => ( <CommentItem key={reply.id} comment={reply} onReply={onReply} /> ))}
+                    {/* Передаем права на ответ вложенным комментариям */}
+                    {comment.replies.map(reply => ( 
+                        <CommentItem key={reply.id} comment={reply} onReply={onReply} canReply={canReply} /> 
+                    ))}
                 </div>
             )}
         </div>
@@ -298,10 +306,11 @@ const ProjectPage = () => {
                     </button>
                 </div>
 
-                <div className="project-tabs__list">
+                <div className="project-tabs__content">
                     {activeTab === 'reviews' && (
                         <div className="project-reviews-section">
-                            {isBuyer && !isOwner && <ReviewForm onSubmit={handleAddReview} />}
+                            {/* Отзывы пишет ТОЛЬКО покупатель */}
+                            {isBuyer && <ReviewForm onSubmit={handleAddReview} />}
                             <PaginatedList
                                 items={reviews}
                                 renderItem={review => <ReviewItem key={review.id} review={review} />}
@@ -312,10 +321,19 @@ const ProjectPage = () => {
 
                     {activeTab === 'comments' && (
                         <div className="project-comments-section">
-                            {currentUser && <CommentForm onSubmit={handleAddComment} />}
+                            {/* Новые комменты пишет ТОЛЬКО покупатель */}
+                            {isBuyer && <CommentForm onSubmit={handleAddComment} />}
                             <PaginatedList
                                 items={comments}
-                                renderItem={comment => <CommentItem key={comment.id} comment={comment} onReply={handleAddComment} />}
+                                renderItem={comment => (
+                                    <CommentItem 
+                                        key={comment.id} 
+                                        comment={comment} 
+                                        onReply={handleAddComment} 
+                                        // Отвечать могут покупатели или владелец ЭТОГО объекта
+                                        canReply={isBuyer || isOwner}
+                                    />
+                                )}
                                 initialVisible={5}
                             />
                         </div>

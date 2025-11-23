@@ -395,7 +395,7 @@ select.input-field option {
 }
 
 .cta-button.secondary {
-  background-color: transparent;
+  background-color: var(--background-light);
   color: var(--primary-text);
   border: 1px solid var(--border-color);
 }
@@ -1224,7 +1224,7 @@ input:checked + .slider:before {
 }
 
 .seller-projects-list .project-card {
-  height: 500px;
+  height: 450px;
   background-color: var(--background-light);
   border: 1px solid var(--border-color);
   border-radius: 12px;
@@ -2082,6 +2082,12 @@ project-details-page .profile-header {
     background-color: var(--background-light);
     border: 1px solid var(--border-color);
     border-radius: 8px;
+    overflow: hidden; /* Важно для анимации скругления */
+    transition: border-color 0.3s ease;
+}
+
+.accordion-item.active {
+    border-color: var(--accent-gold); /* Подсветка рамки при открытии */
 }
 .accordion-header {
     background: none;
@@ -2094,26 +2100,42 @@ project-details-page .profile-header {
     cursor: pointer;
     text-align: left;
     color: var(--primary-text);
-    font-size: 1.2rem;
+    font-size: 1.1rem;
     font-weight: 600;
+    transition: background-color 0.2s ease;
 }
+
+.accordion-header:hover {
+    background-color: var(--surface-color);
+}
+
 .accordion-icon {
-    font-size: 2rem;
+    font-size: 1.5rem;
     font-weight: 300;
     color: var(--accent-gold);
     transition: transform 0.3s ease;
+    line-height: 1;
 }
+
 .accordion-icon.open {
     transform: rotate(45deg);
 }
-.accordion-content {
-    padding: 1.5rem;
-    border-top: 1px solid var(--border-color);
+.accordion-collapse {
+    height: 0;
+    overflow: hidden;
+    transition: height 0.3s ease-in-out; /* Плавность открытия */
 }
+
+.accordion-content {
+    padding: 0 1.5rem 1.5rem 1.5rem;
+    /* Верхняя граница теперь визуально отделяется отступом, а не линией, 
+       но если нужна линия, можно добавить border-top сюда */
+    color: var(--secondary-text);
+    line-height: 1.6;
+}
+
 .accordion-content p {
     margin: 0;
-    line-height: 1.7;
-    color: var(--secondary-text);
 }
 
 .contacts-layout {
@@ -2697,6 +2719,7 @@ project-details-page .profile-header {
   box-sizing: border-box;
   overflow: hidden;
   height: auto;
+  transition: transform 0.2s ease-in-out, box-shadow 0.2s ease-in-out;
 }
 
 .chart-container:hover {
@@ -2875,4 +2898,241 @@ project-details-page .profile-header {
 
 .report-checkbox-list input[type="checkbox"] {
     margin-right: 0.75rem;
+}
+
+/* --- Модерация (обновленные стили) --- */
+
+.moderation-tools-panel {
+    background-color: var(--background-light);
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    padding: 1.5rem;
+    margin-bottom: 2rem;
+    display: flex;
+    align-items: center;
+}
+
+.tool-section {
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+    width: 100%;
+}
+
+.tool-section h3 {
+    margin: 0;
+    color: var(--primary-text);
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 1.2rem;
+}
+
+.delete-project-form {
+    display: flex;
+    gap: 1rem;
+    flex-grow: 1;
+    max-width: 500px;
+}
+
+.cta-button.danger.small {
+    padding: 0.5rem 1rem;
+    font-size: 0.9rem;
+    white-space: nowrap;
+}
+
+.cta-button.danger-outline {
+    background: transparent;
+    border: 1px solid var(--error-color);
+    color: var(--error-color);
+    padding: 0.8rem 1.2rem;
+    border-radius: 8px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+/* Стиль для обрезки длинного текста в кнопке */
+.truncated-btn {
+    max-width: 250px; /* Ограничиваем ширину кнопки */
+    position: relative;
+}
+
+.truncated-btn .btn-text {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    display: block;
+    width: 100%;
+}
+
+.cta-button.danger-outline:hover {
+    background-color: var(--error-color);
+    color: white;
+}
+
+.moderation-filters-wrapper {
+    background-color: var(--surface-color);
+    padding: 1rem;
+    border-radius: 12px;
+    margin-bottom: 1.5rem;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.5rem;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.search-controls {
+    display: flex;
+    gap: 1rem;
+    flex: 1;
+    align-items: center;
+    flex-wrap: wrap; /* Чтобы на маленьких экранах переносилось */
+}
+
+.search-input-wrapper {
+    position: relative;
+    flex: 1;
+    min-width: 200px;
+    max-width: 300px;
+}
+
+.search-input-wrapper .search-icon {
+    position: absolute;
+    left: 10px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--secondary-text);
+}
+
+.search-input-wrapper .input-field {
+    padding-left: 35px;
+    background-color: var(--background-dark);
+}
+
+.sort-control {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.sort-control .input-field {
+    width: auto;
+    min-width: 150px;
+    background-color: var(--background-dark);
+}
+
+.moderation-list {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.moderation-card {
+    background-color: var(--background-light);
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    padding: 1.5rem;
+    transition: border-color 0.3s ease;
+}
+
+.moderation-card:hover {
+    border-color: var(--accent-gold);
+}
+
+.moderation-card__header {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 0.8rem;
+    font-size: 0.9rem;
+}
+
+.moderation-card__author strong {
+    color: var(--accent-gold);
+    margin-right: 1rem;
+    font-size: 1rem;
+}
+
+.moderation-card__author .date {
+    color: var(--secondary-text);
+}
+
+.moderation-card__type {
+    background-color: var(--surface-color);
+    padding: 2px 8px;
+    border-radius: 4px;
+    font-size: 0.8rem;
+    color: var(--secondary-text);
+}
+
+.project-link {
+    color: var(--primary-text);
+    text-decoration: none;
+    font-weight: 600;
+}
+.project-link:hover {
+    color: var(--accent-gold);
+    text-decoration: underline;
+}
+
+.moderation-card__content {
+    color: var(--primary-text);
+    margin-bottom: 1rem;
+    line-height: 1.5;
+    white-space: pre-wrap;
+}
+
+.moderation-card__actions {
+    display: flex;
+    justify-content: flex-end;
+    border-top: 1px solid var(--border-color);
+    padding-top: 1rem;
+}
+
+/* Стили для модального окна предупреждения */
+.modal-warning-content {
+    text-align: center;
+    margin-bottom: 2rem;
+}
+
+.warning-icon {
+    font-size: 3rem;
+    color: var(--error-color);
+    margin-bottom: 1rem;
+}
+
+.warning-text {
+    color: var(--error-color);
+    font-size: 0.9rem;
+    margin-top: 1rem;
+}
+
+.user-badge {
+    display: inline-block;
+    background-color: var(--background-dark);
+    padding: 0.5rem 1rem;
+    border-radius: 6px;
+    font-weight: bold;
+    border: 1px solid var(--border-color);
+    margin: 0.5rem 0;
+    max-width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+@media (max-width: 768px) {
+    .moderation-tools-panel, .tool-section, .moderation-filters-wrapper, .search-controls {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 1rem;
+    }
+    
+    .delete-project-form, .search-input-wrapper, .truncated-btn {
+        max-width: none;
+        width: 100%;
+    }
 }

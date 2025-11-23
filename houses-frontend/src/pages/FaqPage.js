@@ -1,17 +1,30 @@
-import React, { useState, useEffect, useCallback } from 'react';
+import React, { useState, useEffect, useCallback, useRef } from 'react';
 import { useAuth } from '../context/AuthContext';
 import { getFaq } from '../services/apiService';
 import FaqEditModal from '../components/FaqEditModal';
 
 const AccordionItem = ({ item }) => {
     const [isOpen, setIsOpen] = useState(false);
+    const contentRef = useRef(null);
+
     return (
-        <div className="accordion-item">
+        <div className={`accordion-item ${isOpen ? 'active' : ''}`}>
             <button className="accordion-header" onClick={() => setIsOpen(!isOpen)}>
                 <span>{item.question}</span>
                 <span className={`accordion-icon ${isOpen ? 'open' : ''}`}>+</span>
             </button>
-            {isOpen && <div className="accordion-content"><p>{item.answer}</p></div>}
+            
+            <div 
+                className="accordion-collapse" 
+                ref={contentRef} 
+                style={{ 
+                    height: isOpen ? `${contentRef.current.scrollHeight}px` : '0px'
+                }}
+            >
+                <div className="accordion-content">
+                    <p>{item.answer}</p>
+                </div>
+            </div>
         </div>
     );
 };

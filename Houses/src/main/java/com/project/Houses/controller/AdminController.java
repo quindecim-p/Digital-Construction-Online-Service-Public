@@ -1,6 +1,8 @@
 package com.project.Houses.controller;
 
 import com.project.Houses.dto.auth.SignUpRequest;
+import com.project.Houses.dto.comment.CommentDto;
+import com.project.Houses.dto.review.ReviewDto;
 import com.project.Houses.dto.stats.AdminStatisticsDto;
 import com.project.Houses.dto.user.AdminUserDto;
 import com.project.Houses.dto.user.AdminUserUpdateDto;
@@ -66,4 +68,45 @@ public class AdminController {
     public ResponseEntity<AdminStatisticsDto> getStatistics() {
         return ResponseEntity.ok(adminService.getAdminStatistics());
     }
+
+    @GetMapping("/comments")
+    public ResponseEntity<List<CommentDto>> getComments(
+            @RequestParam(required = false) String search,
+            @RequestParam(defaultValue = "DESC") Sort.Direction direction
+    ) {
+        return ResponseEntity.ok(adminService.getModerationComments(search, direction));
+    }
+
+    @GetMapping("/reviews")
+    public ResponseEntity<List<ReviewDto>> getReviews(
+            @RequestParam(required = false) String search,
+            @RequestParam(defaultValue = "DESC") Sort.Direction direction
+    ) {
+        return ResponseEntity.ok(adminService.getModerationReviews(search, direction));
+    }
+
+    @DeleteMapping("/comments/{id}")
+    public ResponseEntity<Void> deleteComment(@PathVariable Long id) {
+        adminService.deleteComment(id);
+        return ResponseEntity.ok().build();
+    }
+
+    @DeleteMapping("/reviews/{id}")
+    public ResponseEntity<Void> deleteReview(@PathVariable Long id) {
+        adminService.deleteReview(id);
+        return ResponseEntity.ok().build();
+    }
+
+    @DeleteMapping("/projects/{id}")
+    public ResponseEntity<Void> deleteProject(@PathVariable Long id) {
+        adminService.deleteProject(id);
+        return ResponseEntity.ok().build();
+    }
+
+    @DeleteMapping("/user/{login}/all")
+    public ResponseEntity<Void> deleteAllByUser(@PathVariable String login) {
+        adminService.deleteAllContentByUser(login);
+        return ResponseEntity.ok().build();
+    }
+
 }

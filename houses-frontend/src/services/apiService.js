@@ -44,6 +44,12 @@ export const createUserByAdmin = (userData) => {
 export const getAdminStatistics = () => {
     return apiClient.get('/admin/statistics');
 };
+export const getModerationComments = (params) => apiClient.get('/admin/comments', { params });
+export const getModerationReviews = (params) => apiClient.get('/admin/reviews', { params });
+export const deleteModerationComment = (id) => apiClient.delete(`/admin/comments/${id}`);
+export const deleteModerationReview = (id) => apiClient.delete(`/admin/reviews/${id}`);
+export const deleteProjectByAdmin = (id) => apiClient.delete(`/admin/projects/${id}`);
+export const deleteContentByUser = (login) => apiClient.delete(`/admin/user/${login}/all`);
 
 // Seller
 export const getSellerProjects = (filters) => {
