@@ -349,28 +349,66 @@ select.input-field option {
 }
 
 
+/* ========================================= */
+/*              HOME PAGE STYLES             */
+/* ========================================= */
+
+.home-page {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+}
+
+/* --- 1. Hero Section --- */
 .hero-section {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  text-align: center;
-  min-height: 60vh; /* Используем min-height для гибкости */
-  padding: 2rem;
-  background-color: var(--background-dark);
+    position: relative;
+    height: 90vh;
+    background-image: url('https://images.unsplash.com/photo-1600596542815-2495db98dada?ixlib=rb-4.0.3&auto=format&fit=crop&w=2340&q=80');
+    background-size: cover;
+    background-position: center;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+}
+
+.hero-overlay {
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: rgba(0, 0, 0, 0.6);
+    z-index: 1;
+}
+
+.hero-content {
+    position: relative;
+    z-index: 2;
+    max-width: 900px;
+    animation: fadeIn 1s ease-out;
 }
 
 .hero-title {
-  font-size: 5rem;
-  font-weight: 800;
-  margin: 0;
-  letter-spacing: -2px;
+    font-size: 4.5rem;
+    font-weight: 800;
+    color: var(--primary-text);
+    margin-bottom: 1.5rem;
+    line-height: 1.1;
+}
+
+.text-gold {
+    color: var(--accent-gold);
 }
 
 .hero-subtitle {
-  font-size: 1.5rem;
-  color: var(--secondary-text);
-  margin-top: 1rem;
-  margin-bottom: 2.5rem;
+    font-size: 1.4rem;
+    color: var(--primary-text);
+    margin-bottom: 3rem;
+    line-height: 1.6;
+}
+
+.hero-actions {
+    display: flex;
+    justify-content: center;
+    gap: 1.5rem;
 }
 
 .cta-buttons {
@@ -406,32 +444,308 @@ select.input-field option {
   cursor: pointer;
 }
 
-.features-section {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-  gap: 2rem;
-  padding: 4rem 2rem;
-  max-width: 1200px;
-  margin: 0 auto;
-  background-color: var(--background-dark);
+/* --- 2. Stats Banner --- */
+.stats-banner {
+    background-color: var(--accent-gold);
+    padding: 3rem 0;
+    color: var(--background-dark);
 }
 
-.feature-card {
-  background-color: var(--background-light);
-  padding: 2.5rem;
-  border-radius: 12px;
-  border: 1px solid var(--border-color);
+.stats-wrapper {
+    display: flex;
+    justify-content: space-around;
+    flex-wrap: wrap;
+    gap: 2rem;
 }
 
-.feature-title {
-  font-size: 1.5rem;
-  margin-top: 0;
-  color: var(--accent-gold);
+.stat-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
 }
 
-.feature-description {
-  color: var(--secondary-text);
-  line-height: 1.6;
+.stat-number {
+    font-size: 3.5rem;
+    font-weight: 900;
+    line-height: 1;
+}
+
+.stat-label {
+    font-size: 1.1rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    margin-top: 0.5rem;
+    opacity: 0.9;
+}
+
+/* --- 3. Sections (Grid & Layout) --- */
+.section-dark {
+    background-color: var(--background-dark); /* Темный фон */
+    padding: 6rem 0;
+}
+
+.section-light {
+    background-color: var(--background-light); /* Чуть светлее (серый), но не белый */
+    padding: 2rem 0;
+    border-top: 1px solid var(--border-color);
+    border-bottom: 1px solid var(--border-color);
+}
+
+.section-heading {
+    text-align: center;
+    font-size: 2.5rem;
+    margin-bottom: 4rem;
+    color: var(--primary-text);
+}
+
+/* Сетка преимуществ */
+.benefits-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); /* Адаптивная сетка */
+    gap: 2rem;
+    justify-content: center;
+}
+
+.benefit-card {
+    background-color: var(--background-light); /* Темная карточка */
+    padding: 2.5rem;
+    border-radius: 12px;
+    border: 1px solid var(--border-color);
+    transition: transform 0.3s ease, border-color 0.3s ease;
+    text-align: center;
+    cursor: default; /* Курсор стрелка (это не кнопка) */
+}
+
+.benefit-card:hover {
+    transform: translateY(-10px);
+    border-color: var(--accent-gold);
+}
+
+.benefit-icon {
+    font-size: 3rem;
+    color: var(--accent-gold);
+    margin-bottom: 1.5rem;
+}
+
+.benefit-card h3 {
+    font-size: 1.5rem;
+    margin-bottom: 1rem;
+    color: var(--primary-text);
+}
+
+.benefit-card p {
+    color: var(--secondary-text);
+    line-height: 1.6;
+}
+
+/* --- 4. Featured Projects (Новые поступления) --- */
+.section-header-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    margin-bottom: 3rem;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.section-header-row .section-heading { margin-bottom: 0; text-align: left; }
+
+.link-arrow {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    color: var(--accent-gold); /* Золотая ссылка */
+    font-weight: 700;
+    text-decoration: none;
+    font-size: 1.1rem;
+    transition: color 0.3s ease;
+}
+
+.link-arrow:hover {
+    color: var(--accent-gold-hover);
+}
+
+.featured-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+    gap: 2rem;
+}
+
+/* Карточка на главной (темная тема) */
+.home-card {
+    height: 100%;
+    background-color: var(--surface-color); /* Темный фон карточки */
+    border: 1px solid var(--border-color);
+    box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+    color: var(--primary-text);
+    transition: transform 0.3s ease, border-color 0.3s ease;
+}
+
+.home-card:hover {
+    transform: translateY(-5px);
+    border-color: var(--accent-gold);
+}
+
+.home-card .project-card-title { color: var(--primary-text); }
+.home-card .project-card-address { color: var(--secondary-text); }
+.home-card .project-card-price-overlay { 
+    color: var(--accent-gold);
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.8); 
+}
+
+.mini-specs {
+    display: flex;
+    gap: 1.5rem;
+    color: var(--secondary-text);
+    margin-top: 1rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--border-color);
+}
+.mini-specs span { display: flex; align-items: center; gap: 0.5rem; }
+
+/* --- 5. Steps --- */
+.steps-container {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    position: relative;
+}
+
+.step-item {
+    flex: 1;
+    text-align: center;
+    padding: 0 1rem;
+    position: relative;
+    z-index: 2;
+}
+
+.step-number {
+    font-size: 4rem;
+    font-weight: 900;
+    color: var(--background-dark);
+    -webkit-text-stroke: 2px var(--accent-gold);
+    opacity: 0.8;
+    margin-bottom: 1rem;
+    line-height: 1;
+}
+
+.step-line {
+    flex-grow: 1;
+    height: 2px;
+    background-color: var(--border-color);
+    margin-top: 2rem;
+    position: relative;
+    top: 20px;
+}
+
+.step-item h3 { color: var(--primary-text); }
+.step-item p { color: var(--secondary-text); }
+
+/* --- 6. Image Text Block (Опыт) --- */
+.section-image-text {
+    background-color: var(--background-light);
+    padding: 6rem 0;
+    border-top: 1px solid var(--border-color);
+}
+
+.content-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: center;
+}
+
+.text-block h2 {
+    font-size: 3rem;
+    margin-top: 0;
+    margin-bottom: 2rem;
+    line-height: 1.1;
+    color: var(--primary-text);
+}
+
+.text-block p {
+    font-size: 1.1rem;
+    color: var(--secondary-text);
+    line-height: 1.8;
+    margin-bottom: 2rem;
+}
+
+.text-block strong { color: var(--primary-text); }
+
+.image-placeholder-gradient {
+    width: 100%;
+    height: 400px;
+    background: linear-gradient(45deg, var(--background-dark), #2c2c2c);
+    border-radius: 12px;
+    border: 2px solid var(--accent-gold);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--accent-gold);
+    position: relative;
+}
+.image-placeholder-gradient::before {
+    content: '';
+    position: absolute;
+    top: 20px; left: -20px;
+    width: 100%; height: 100%;
+    border: 2px solid var(--border-color);
+    border-radius: 12px;
+    z-index: -1;
+}
+
+/* --- 7. CTA Section --- */
+.cta-section {
+    background-image: url('https://images.unsplash.com/photo-1512917774080-9991f1c4c750?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80');
+    background-size: cover;
+    background-attachment: fixed;
+    padding: 8rem 20px;
+    text-align: center;
+    position: relative;
+}
+
+.cta-section::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: rgba(18, 18, 18, 0.9); /* Сильное затемнение */
+}
+
+.cta-content {
+    position: relative;
+    z-index: 2;
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.cta-content h2 {
+    font-size: 3rem;
+    margin-bottom: 1.5rem;
+    color: var(--primary-text);
+}
+
+.cta-content p {
+    font-size: 1.3rem;
+    color: var(--secondary-text);
+    margin-bottom: 3rem;
+}
+
+.cta-buttons-row {
+    display: flex;
+    justify-content: center;
+    gap: 2rem;
+}
+
+/* --- Адаптив --- */
+@media (max-width: 900px) {
+    .hero-title { font-size: 3rem; }
+    .content-row { grid-template-columns: 1fr; gap: 2rem; }
+    .image-block { order: -1; }
+    .steps-container { flex-direction: column; align-items: center; gap: 2rem; }
+    .step-line { display: none; }
+    .cta-buttons-row { flex-direction: column; }
 }
 
 .main-footer {
