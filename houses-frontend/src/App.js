@@ -20,8 +20,6 @@ import ChatsPage from './pages/ChatsPage';
 import DealPage from './pages/DealPage';
 import ForgotPasswordPage from './pages/ForgotPasswordPage';
 import ResetPasswordPage from './pages/ResetPasswordPage';
-import ErrorPage from './pages/ErrorPage';
-import ForbiddenPage from './pages/ForbiddenPage';
 
 // Buyer Pages
 import MyApplicationsPage from './pages/buyer/MyApplicationsPage';
@@ -40,6 +38,12 @@ import AdminUsersPage from './pages/admin/AdminUsersPage';
 import AdminStatsPage from './pages/admin/AdminStatsPage';
 import AdminReportsPage from './pages/admin/AdminReportsPage';
 import AdminModerationPage from './pages/admin/AdminModerationPage';
+
+// Error Pages
+import ForbiddenPage from './pages/errors/ForbiddenPage';
+import NotFoundPage from './pages/errors/NotFoundPage';
+import ServerErrorPage from './pages/errors/ServerErrorPage';
+import BadRequestPage from './pages/errors/BadRequestPage';
 
 import './App.css';
 
@@ -98,7 +102,10 @@ const AppRoutes = () => {
         <Route path="/admin/moderation" element={<ProtectedRoute user={currentUser} allowedRoles={['ROLE_ADMIN']}><AdminModerationPage /></ProtectedRoute>} />
 
         <Route path="/forbidden" element={<ForbiddenPage />} />
-        <Route path="*" element={<ErrorPage code="404" title="Страница не найдена" message="К сожалению, страница, которую вы ищете, не существует." />} />
+        <Route path="/server-error" element={<ServerErrorPage />} />
+        <Route path="/bad-request" element={<BadRequestPage />} />
+        
+        <Route path="*" element={<NotFoundPage />} />
 
       </Routes>
     </Layout>
