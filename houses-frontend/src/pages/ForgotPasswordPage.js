@@ -41,7 +41,7 @@ const ForgotPasswordPage = () => {
             <p className="auth-subtitle">Введите ваш email, и мы отправим ссылку для сброса пароля</p>
             <form onSubmit={handleSubmit}>
               <div className="input-group">
-                <label className="input-label">Email *</label>
+                <label className="input-label">Email</label>
                 <input type="email" value={email} onChange={(e) => setEmail(e.target.value)} className="input-field" required />
               </div>
               <button type="submit" className="submit-button" disabled={isLoading}>

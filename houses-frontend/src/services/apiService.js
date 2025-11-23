@@ -29,6 +29,9 @@ export const updateProfile = (profileData) => {
 export const changePassword = (passwordData) => {
     return apiClient.put('/profile/change-password', passwordData);
 };
+export const verifyEmail = (data) => {
+    return apiClient.post('/verify', data);
+};
 
 // Admin
 export const getAdminUsers = (params) => {

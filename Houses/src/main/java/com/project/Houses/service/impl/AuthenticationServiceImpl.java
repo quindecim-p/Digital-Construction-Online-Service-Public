@@ -3,6 +3,7 @@ package com.project.Houses.service.impl;
 import com.project.Houses.dto.auth.JwtAuthenticationResponse;
 import com.project.Houses.dto.auth.SignInRequest;
 import com.project.Houses.dto.auth.SignUpRequest;
+import com.project.Houses.dto.auth.VerifyEmailRequest;
 import com.project.Houses.entity.PersonalData;
 import com.project.Houses.entity.User;
 import com.project.Houses.enums.Role;
@@ -10,8 +11,11 @@ import com.project.Houses.repository.UserRepository;
 import com.project.Houses.service.AuthenticationService;
 import com.project.Houses.service.EmailService;
 import com.project.Houses.service.JwtService;
+import lombok.AllArgsConstructor;
+import lombok.Data;
 import lombok.RequiredArgsConstructor;
 import org.modelmapper.ModelMapper;
+import org.springframework.scheduling.annotation.Scheduled;
 import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
 import org.springframework.security.crypto.password.PasswordEncoder;
@@ -20,7 +24,10 @@ import org.springframework.transaction.annotation.Transactional;
 import org.springframework.util.StringUtils;
 
 import java.time.LocalDateTime;
+import java.util.Map;
+import java.util.Random;
 import java.util.UUID;
+import java.util.concurrent.ConcurrentHashMap;
 
 @Service
 @RequiredArgsConstructor
@@ -33,21 +40,78 @@ public class AuthenticationServiceImpl implements AuthenticationService {
     private final EmailService emailService;
     private final ModelMapper modelMapper;
 
+    private final Map<String, PendingRegistration> pendingRegistrations = new ConcurrentHashMap<>();
+
     @Override
-    @Transactional
-    public JwtAuthenticationResponse signup(SignUpRequest request) {
+    public void signup(SignUpRequest request) {
         validateNewUserCredentials(request);
 
-        User user = modelMapper.map(request, User.class);
-        PersonalData personalData = modelMapper.map(request, PersonalData.class);
+        String normalizedEmail = request.getEmail().trim().toLowerCase();
 
-        user.setPassword(passwordEncoder.encode(request.getPassword()));
+        String code = String.valueOf(new Random().nextInt(900000) + 100000);
+
+        request.setPassword(passwordEncoder.encode(request.getPassword()));
+        request.setEmail(normalizedEmail);
+
+        PendingRegistration pending = new PendingRegistration(
+                request,
+                code,
+                LocalDateTime.now().plusMinutes(15)
+        );
+
+        pendingRegistrations.put(normalizedEmail, pending);
+
+        emailService.sendVerificationEmail(normalizedEmail, code);
+    }
+
+    @Override
+    @Transactional
+    public JwtAuthenticationResponse verifyEmail(VerifyEmailRequest request) {
+        String normalizedEmail = request.getEmail().trim().toLowerCase();
+        String normalizedCode = request.getCode().trim();
+
+        if (!pendingRegistrations.containsKey(normalizedEmail)) {
+
+            if (userRepository.existsByPersonalDataEmail(normalizedEmail)) {
+                throw new IllegalArgumentException("Пользователь уже зарегистрирован. Войдите в систему.");
+            }
+            throw new IllegalArgumentException("Заявка не найдена. Возможно, истекло время. Пройдите регистрацию заново.");
+        }
+
+        PendingRegistration pending = pendingRegistrations.get(normalizedEmail);
+
+        if (pending.getExpiryDate().isBefore(LocalDateTime.now())) {
+            pendingRegistrations.remove(normalizedEmail);
+            throw new IllegalArgumentException("Код истек.");
+        }
+
+        if (!pending.getVerificationCode().equals(normalizedCode)) {
+            throw new IllegalArgumentException("Неверный код подтверждения.");
+        }
+
+        SignUpRequest originalData = pending.getSignUpRequest();
+
+        User user = modelMapper.map(originalData, User.class);
+        user.setPassword(originalData.getPassword());
+
+        PersonalData personalData = modelMapper.map(originalData, PersonalData.class);
+        personalData.setEmail(normalizedEmail);
+
         user.setPersonalData(personalData);
         personalData.setUser(user);
+        user.setLocked(false);
 
         userRepository.save(user);
+
+        pendingRegistrations.remove(normalizedEmail);
+
         var jwt = jwtService.generateToken(user);
         return new JwtAuthenticationResponse(jwt);
+    }
+
+    @Scheduled(cron = "0 0 * * * *")
+    public void removeExpiredRegistrations() {
+        pendingRegistrations.entrySet().removeIf(e -> e.getValue().getExpiryDate().isBefore(LocalDateTime.now()));
     }
 
     @Override
@@ -102,5 +166,13 @@ public class AuthenticationServiceImpl implements AuthenticationService {
         if (userRepository.existsByPersonalDataEmail(request.getEmail())) throw new IllegalArgumentException("Этот email уже используется");
         if (userRepository.existsByPersonalDataPhoneNumber(request.getPhoneNumber())) throw new IllegalArgumentException("Этот номер телефона уже зарегистрирован");
         if (request.getRole() == Role.ROLE_SELLER && !StringUtils.hasText(request.getCompanyName())) throw new IllegalArgumentException("Название компании обязательно для риелтора");
+    }
+
+    @Data
+    @AllArgsConstructor
+    private static class PendingRegistration {
+        private SignUpRequest signUpRequest;
+        private String verificationCode;
+        private LocalDateTime expiryDate;
     }
 }

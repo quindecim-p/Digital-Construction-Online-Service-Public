@@ -47,7 +47,7 @@ const LoginPage = () => {
         
         <form onSubmit={handleSubmit}>
           <div className="input-group">
-            <label className="input-label">Логин *</label>
+            <label className="input-label">Логин</label>
             <input
               type="text" name="login" required
               className="input-field"
@@ -56,7 +56,7 @@ const LoginPage = () => {
           </div>
 
           <div className="input-group">
-            <label className="input-label">Пароль *</label>
+            <label className="input-label">Пароль</label>
             <input
               type="password" name="password" required
               className="input-field"

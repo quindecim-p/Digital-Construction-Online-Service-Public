@@ -56,11 +56,11 @@ const ResetPasswordPage = () => {
         {token ? (
           <form onSubmit={handleSubmit}>
             <div className="input-group">
-              <label className="input-label">Новый пароль *</label>
+              <label className="input-label">Новый пароль</label>
               <input type="password" name="newPassword" onChange={handleChange} className="input-field" required />
             </div>
             <div className="input-group">
-              <label className="input-label">Подтвердите пароль *</label>
+              <label className="input-label">Подтвердите пароль</label>
               <input type="password" name="confirmPassword" onChange={handleChange} className="input-field" required />
             </div>
             <button type="submit" className="submit-button" disabled={isLoading}>

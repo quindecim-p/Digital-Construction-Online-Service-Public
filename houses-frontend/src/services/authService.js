@@ -22,3 +22,7 @@ export const forgotPassword = (email) => {
 export const resetPassword = (data) => {
   return apiClient.post('/password/reset', data);
 };
+
+export const verifyEmail = (data) => {
+    return apiClient.post('/verify', data);
+};
