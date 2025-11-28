@@ -39,6 +39,7 @@ body {
 }
 
 .container {
+  width: 100%;
   max-width: 900px;
   margin: 0 auto;
   padding: 2rem;
@@ -943,6 +944,7 @@ textarea.input-field {
   justify-content: center;
   align-items: center;
   transition: box-shadow 0.3s ease;
+  position: relative;
 }
 
 .profile-avatar-button:hover {
@@ -1323,6 +1325,13 @@ input:checked + .slider:before {
 }
 
 .tabs-applications {
+  display: flex;
+  background-color: var(--surface-color);
+  padding: 5px;
+  border-radius: 8px;
+}
+
+.tabs-notifications {
   display: flex;
   background-color: var(--surface-color);
   padding: 5px;
@@ -2249,7 +2258,8 @@ project-details-page .profile-header {
 }
 
 .empty-state {
-    width: 1200px;
+    width: 100%; /* Занимает всю ширину родителя */
+    margin: 2rem auto; /* Центрируем */
     box-sizing: border-box;
     text-align: center;
     padding: 4rem 2rem;
@@ -3449,4 +3459,153 @@ project-details-page .profile-header {
         max-width: none;
         width: 100%;
     }
+}
+
+/* --- Notifications Page --- */
+
+.notifications-controls {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 2rem;
+    background-color: var(--background-light);
+    padding: 1rem;
+    border-radius: 12px;
+    flex-wrap: wrap;
+    gap: 1rem;
+}
+
+.sort-select {
+    width: auto;
+    min-width: 180px;
+    background-color: var(--surface-color);
+}
+
+.notifications-list {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    width: 100%;
+    margin: 0 auto;
+}
+
+.notification-card {
+    background-color: var(--background-light);
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    padding: 1.5rem;
+    display: flex;
+    align-items: flex-start;
+    gap: 1.5rem;
+    transition: all 0.2s ease;
+    cursor: pointer;
+    position: relative;
+}
+
+/* --- НЕПРОЧИТАННЫЕ --- */
+.notification-card.unread {
+    background-color: var(--surface-color); /* Чуть светлее */
+    border-left: 4px solid var(--accent-gold); /* Золотая полоска */
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+
+.notification-card.unread .notification-message {
+    font-weight: 700; /* Жирный текст */
+    color: #fff;
+}
+
+.notification-card.unread .notification-icon {
+    color: var(--accent-gold);
+}
+
+/* --- ПРОЧИТАННЫЕ --- */
+.notification-card.read {
+    opacity: 0.7; /* Чуть тусклее */
+    border-left: 4px solid transparent;
+}
+
+.notification-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+    border-color: var(--accent-gold);
+    opacity: 1;
+}
+
+.notification-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background-color: rgba(255,255,255,0.05);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.2rem;
+    color: var(--secondary-text);
+    flex-shrink: 0;
+}
+
+.notification-content {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    flex-grow: 1;
+}
+
+.notification-message {
+    margin: 0;
+    font-size: 1.1rem;
+    line-height: 1.5;
+    color: var(--primary-text);
+}
+
+.notification-date {
+    font-size: 0.85rem;
+    color: var(--secondary-text);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.new-badge {
+    background-color: var(--accent-gold);
+    color: var(--background-dark);
+    font-size: 0.7rem;
+    font-weight: bold;
+    padding: 2px 6px;
+    border-radius: 4px;
+    text-transform: uppercase;
+}
+
+/* --- Notification Badges --- */
+
+/* Красная точка на аватарке */
+.notification-badge-avatar {
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 10px;
+    height: 10px;
+    background-color: #CF6679; /* Красный цвет (твой error-color) */
+    border-radius: 50%;
+    border: 2px solid var(--background-dark); /* Обводка под цвет фона */
+    transform: translate(25%, -25%); 
+}
+
+/* Цифра внутри меню */
+.notification-badge-menu {
+    background-color: #CF6679;
+    color: white;
+    font-size: 0.75rem;
+    font-weight: 700;
+    height: 20px;
+    min-width: 20px;
+    padding: 0 6px;
+    border-radius: 10px;
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    line-height: 1;
+    margin-left: 10px;
+    margin-right: 0;
 }

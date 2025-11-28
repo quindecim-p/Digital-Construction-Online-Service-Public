@@ -2,14 +2,22 @@ import React from 'react';
 import { BrowserRouter as Router, Routes, Route, Navigate, useNavigate } from 'react-router-dom';
 import { AuthProvider, useAuth } from './context/AuthContext';
 
-// Layout & Common Pages
+// Layout
 import Layout from './components/Layout';
 import ProtectedRoute from './components/ProtectedRoute';
-import HomePage from './pages/HomePage';
+
+// Auth
 import LoginPage from './pages/LoginPage';
 import RegisterPage from './pages/RegisterPage';
+import ForgotPasswordPage from './pages/ForgotPasswordPage';
+import ResetPasswordPage from './pages/ResetPasswordPage';
+
+// Profile
 import ProfilePage from './pages/ProfilePage';
 import SettingsPage from './pages/SettingsPage';
+
+// Common
+import HomePage from './pages/HomePage';
 import CatalogPage from './pages/CatalogPage';
 import ProjectsMapPage from './pages/ProjectsMapPage';
 import FaqPage from './pages/FaqPage';
@@ -18,8 +26,10 @@ import ReportProblemPage from './pages/ReportProblemPage';
 import ProjectPage from './pages/ProjectPage';
 import ChatsPage from './pages/ChatsPage';
 import DealPage from './pages/DealPage';
-import ForgotPasswordPage from './pages/ForgotPasswordPage';
-import ResetPasswordPage from './pages/ResetPasswordPage';
+
+// Notifications
+import NotificationsPage from './pages/NotificationsPage';
+import { NotificationProvider } from './context/NotificationContext';
 
 // Buyer Pages
 import MyApplicationsPage from './pages/buyer/MyApplicationsPage';
@@ -74,6 +84,7 @@ const AppRoutes = () => {
         <Route path="/reset-password" element={<ResetPasswordPage />} />
 
         <Route path="/profile" element={<ProtectedRoute user={currentUser} allowedRoles={['ROLE_BUYER', 'ROLE_SELLER', 'ROLE_ADMIN']}><ProfilePage /></ProtectedRoute>} />
+        <Route path="/notifications" element={<ProtectedRoute user={currentUser} allowedRoles={['ROLE_BUYER', 'ROLE_SELLER', 'ROLE_ADMIN']}><NotificationsPage /></ProtectedRoute>} />
         <Route path="/settings" element={currentUser ? <SettingsPage /> : <Navigate to="/login" />}/>
 
         <Route path="/projects" element={<CatalogPage />} />
@@ -114,9 +125,11 @@ const AppRoutes = () => {
 
 const App = () => (
   <AuthProvider>
-    <Router>
-      <AppRoutes />
-    </Router>
+    <NotificationProvider>
+      <Router>
+        <AppRoutes />
+      </Router>
+    </NotificationProvider>
   </AuthProvider>
 );
 

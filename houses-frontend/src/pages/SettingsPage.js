@@ -86,16 +86,16 @@ const SettingsPage = () => {
           <h3>Уведомления</h3>
           <p className="settings-description">Управляйте уведомлениями, которые вы получаете.</p>
           <div className="settings-item">
-            <span>Email-уведомления</span>
+            <span>Push-уведомления</span>
             <label className="switch">
-              <input type="checkbox" defaultChecked />
+              <input type="checkbox"/>
               <span className="slider round"></span>
             </label>
           </div>
           <div className="settings-item">
-            <span>Push-уведомления</span>
+            <span>Email-уведомления</span>
             <label className="switch">
-              <input type="checkbox" />
+              <input type="checkbox"/>
               <span className="slider round"></span>
             </label>
           </div>

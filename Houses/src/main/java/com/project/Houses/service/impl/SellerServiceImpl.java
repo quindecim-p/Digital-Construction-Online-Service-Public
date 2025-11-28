@@ -1,6 +1,7 @@
 package com.project.Houses.service.impl;
 
 import com.project.Houses.dto.application.ApplicationSellerDto;
+import com.project.Houses.dto.kafka.ApplicationStatusEvent;
 import com.project.Houses.dto.stats.SellerStatisticsDto;
 import com.project.Houses.entity.Application;
 import com.project.Houses.entity.PersonalData;
@@ -12,6 +13,7 @@ import com.project.Houses.enums.ProjectStatus;
 import com.project.Houses.repository.ApplicationRepository;
 import com.project.Houses.repository.ProjectRepository;
 import com.project.Houses.repository.UserRepository;
+import com.project.Houses.service.KafkaProducerService;
 import com.project.Houses.service.SellerService;
 import jakarta.persistence.EntityNotFoundException;
 import jakarta.persistence.criteria.Join;
@@ -37,6 +39,7 @@ public class SellerServiceImpl implements SellerService {
     private final ApplicationRepository applicationRepository;
     private final ProjectRepository projectRepository;
     private final UserRepository userRepository;
+    private final KafkaProducerService kafkaProducerService;
     private final ModelMapper modelMapper;
 
     @Override
@@ -108,6 +111,30 @@ public class SellerServiceImpl implements SellerService {
 
         application.setStatus(newStatus);
         applicationRepository.save(application);
+
+        String statusInRussian = translateStatus(newStatus);
+        String messageText = String.format("Статус вашей заявки на объект \"%s\" изменен на: %s",
+                application.getProject().getTitle(), statusInRussian);
+
+        ApplicationStatusEvent event = new ApplicationStatusEvent(
+                application.getId(),
+                application.getBuyer().getId(),
+                application.getProject().getTitle(),
+                newStatus,
+                messageText
+        );
+
+        kafkaProducerService.sendStatusUpdateEvent(event);
+    }
+
+    private String translateStatus(ApplicationStatus status) {
+        return switch (status) {
+            case PENDING -> "В обработке";
+            case APPROVED -> "Одобрено";
+            case REJECTED -> "Отклонено";
+            case CLOSED -> "Закрыто";
+            default -> status.name();
+        };
     }
 
     @Override

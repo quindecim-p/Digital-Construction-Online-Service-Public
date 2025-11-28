@@ -33,6 +33,12 @@ export const verifyEmail = (data) => {
     return apiClient.post('/verify', data);
 };
 
+// Notifications
+export const getNotifications = () => apiClient.get('/notifications');
+export const getUnreadNotificationsCount = () => apiClient.get('/notifications/unread-count');
+export const markOneNotificationAsRead = (id) => apiClient.put(`/notifications/${id}/read`);
+export const markNotificationsAsRead = () => apiClient.put('/notifications/mark-read');
+
 // Admin
 export const getAdminUsers = (params) => {
     return apiClient.get('/admin/users', { params });
