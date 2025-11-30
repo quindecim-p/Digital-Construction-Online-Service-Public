@@ -28,6 +28,7 @@ public class Message {
     private Attachment attachment;
 
     private LocalDateTime sentAt;
+
     private boolean isRead = false;
 
     @PrePersist
