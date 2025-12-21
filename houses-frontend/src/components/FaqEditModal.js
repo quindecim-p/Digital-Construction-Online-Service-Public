@@ -91,10 +91,10 @@ const FaqEditModal = ({ isOpen, onClose, initialItems, onSave }) => {
             {error && <p className="message error" style={{textAlign: 'left'}}>{error}</p>}
 
             <div className="modal-actions">
-                <button onClick={onClose} className="cta-button secondary">Отмена</button>
                 <button onClick={handleSave} className="cta-button primary" disabled={isLoading}>
                     {isLoading ? 'Сохранение...' : 'Сохранить'}
                 </button>
+                <button onClick={onClose} className="cta-button secondary">Отмена</button>
             </div>
         </Modal>
     );

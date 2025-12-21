@@ -71,10 +71,10 @@ const ContactsEditModal = ({ isOpen, onClose, initialContacts, onSave }) => {
             {error && <p className="message error">{error}</p>}
             
             <div className="modal-actions">
-                <button onClick={onClose} className="cta-button secondary">Отмена</button>
                 <button onClick={handleSave} className="cta-button primary" disabled={isLoading}>
                     {isLoading ? 'Сохранение...' : 'Сохранить'}
                 </button>
+                <button onClick={onClose} className="cta-button secondary">Отмена</button>
             </div>
         </Modal>
     );

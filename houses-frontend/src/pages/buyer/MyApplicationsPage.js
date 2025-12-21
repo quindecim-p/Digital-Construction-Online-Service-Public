@@ -59,7 +59,7 @@ const ApplicationCard = ({ application, onCancel }) => {
                         </button>
                     )}
                     {(status === 'APPROVED' || status === 'CLOSED') && chatId && (
-                        <Link to={`/chat/${chatId}`} className="cta-button primary small">
+                        <Link to={`/chats/${chatId}`} className="cta-button primary small">
                             {status === 'CLOSED' ? 'Архив сделки' : 'Перейти к сделке'}
                         </Link>
                     )}
