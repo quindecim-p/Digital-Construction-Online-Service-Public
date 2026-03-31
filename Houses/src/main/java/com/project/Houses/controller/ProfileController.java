@@ -38,4 +38,15 @@ public class ProfileController {
         profileService.changePassword(currentUser, passwordChangeDto);
         return new ResponseEntity<>(HttpStatus.OK);
     }
+
+    @GetMapping("/settings")
+    public ResponseEntity<com.project.Houses.dto.user.NotificationSettingsDto> getSettings() {
+        return ResponseEntity.ok(profileService.getNotificationSettings());
+    }
+
+    @PutMapping("/settings")
+    public ResponseEntity<Void> updateSettings(@RequestBody com.project.Houses.dto.user.NotificationSettingsDto dto) {
+        profileService.updateNotificationSettings(dto);
+        return ResponseEntity.ok().build();
+    }
 }

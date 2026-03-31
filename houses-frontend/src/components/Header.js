@@ -29,15 +29,18 @@ const Header = ({ onLogout }) => {
                   <AppNavLink to="/my-applications">Заявки</AppNavLink>
                   <AppNavLink to="/chats">Сделки</AppNavLink>
                   <AppNavLink to="/favorites">Избранное</AppNavLink>
+                  <AppNavLink to="/build-request/new" className="dropdown-item">Заказать постройку</AppNavLink>
                 </>
               )}
 
               {currentUser.role === 'ROLE_SELLER' && (
                 <>
                   <AppNavLink to="/seller/projects">Мои объекты</AppNavLink>
-                  <AppNavLink to="/seller/applications">Заявки</AppNavLink>
+                  <AppNavLink to="/seller/applications">Мои заявки</AppNavLink>
+                  <AppNavLink to="/seller/market" className="dropdown-item">Биржа заявок</AppNavLink>
                   <AppNavLink to="/chats">Сделки</AppNavLink>
                   <AppNavLink to="/seller/stats">Статистика</AppNavLink>
+                  
                 </>
               )}
 

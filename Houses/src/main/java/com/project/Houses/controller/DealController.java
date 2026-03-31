@@ -1,6 +1,7 @@
 package com.project.Houses.controller;
 
 import com.project.Houses.dto.chat.DealInfoDto;
+import com.project.Houses.enums.DealCloseReason;
 import com.project.Houses.service.DealService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
@@ -23,8 +24,10 @@ public class DealController {
     }
 
     @PutMapping("/{chatId}/close")
-    public ResponseEntity<Void> closeDeal(@PathVariable UUID chatId) {
-        dealService.closeDeal(chatId);
+    public ResponseEntity<Void> closeDeal(
+            @PathVariable UUID chatId,
+            @RequestParam DealCloseReason reason) {
+        dealService.closeDeal(chatId, reason);
         return ResponseEntity.ok().build();
     }
 

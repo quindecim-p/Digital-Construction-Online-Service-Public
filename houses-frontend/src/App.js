@@ -55,6 +55,10 @@ import NotFoundPage from './pages/errors/NotFoundPage';
 import ServerErrorPage from './pages/errors/ServerErrorPage';
 import BadRequestPage from './pages/errors/BadRequestPage';
 
+// Build Pages
+import CreateBuildRequestPage from './pages/buyer/CreateBuildRequestPage';
+import BuildRequestsMarketPage from './pages/seller/BuildRequestsMarketPage';
+
 import './App.css';
 
 const AppRoutes = () => {
@@ -99,6 +103,7 @@ const AppRoutes = () => {
         <Route path="/projects/:id/apply" element={<ProtectedRoute user={currentUser} allowedRoles={['ROLE_BUYER']}><ApplicationPage /></ProtectedRoute>} />
         <Route path="/my-applications" element={<ProtectedRoute user={currentUser} allowedRoles={['ROLE_BUYER']}><MyApplicationsPage /></ProtectedRoute>} />
         <Route path="/favorites" element={<ProtectedRoute user={currentUser} allowedRoles={['ROLE_BUYER']}><FavoritesPage /></ProtectedRoute>} />
+        <Route path="/build-request/new" element={<ProtectedRoute user={currentUser} allowedRoles={['ROLE_BUYER']}><CreateBuildRequestPage /></ProtectedRoute>} />
 
         <Route path="/seller/projects" element={<ProtectedRoute user={currentUser} allowedRoles={['ROLE_SELLER']}><SellerProjectsPage /></ProtectedRoute>} />
         <Route path="/seller/projects/:id" element={<ProtectedRoute user={currentUser} allowedRoles={['ROLE_SELLER']}><ProjectPage /></ProtectedRoute>} />
@@ -106,6 +111,7 @@ const AppRoutes = () => {
         <Route path="/seller/projects/new" element={<ProtectedRoute user={currentUser} allowedRoles={['ROLE_SELLER']}><CreateProjectPage /></ProtectedRoute>} />
         <Route path="/seller/applications" element={<ProtectedRoute user={currentUser} allowedRoles={['ROLE_SELLER']}><SellerApplicationsPage /></ProtectedRoute>} />
         <Route path="/seller/stats" element={<ProtectedRoute user={currentUser} allowedRoles={['ROLE_SELLER']}><SellerStatsPage /></ProtectedRoute>} />
+        <Route path="/seller/market" element={<ProtectedRoute user={currentUser} allowedRoles={['ROLE_SELLER']}><BuildRequestsMarketPage /></ProtectedRoute>} />
         
         <Route path="/admin/users" element={<ProtectedRoute user={currentUser} allowedRoles={['ROLE_ADMIN']}><AdminUsersPage onForceLogout={handleLogout} /> </ProtectedRoute>} />
         <Route path="/admin/stats" element={<ProtectedRoute user={currentUser} allowedRoles={['ROLE_ADMIN']}><AdminStatsPage /></ProtectedRoute>} />

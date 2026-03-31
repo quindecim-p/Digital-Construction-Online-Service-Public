@@ -7,7 +7,7 @@ public enum Role {
     ROLE_BUYER,
 
     /**
-     * Продавец
+     * Подрядчик
      */
     ROLE_SELLER,
 

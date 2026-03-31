@@ -1,6 +1,7 @@
 package com.project.Houses.entity;
 
 import com.project.Houses.enums.ApplicationStatus;
+import com.project.Houses.enums.DealCloseReason;
 import jakarta.persistence.*;
 import lombok.Data;
 
@@ -38,6 +39,8 @@ public class Application {
 
     @Column(unique = true)
     private UUID chatId;
+
+    private DealCloseReason closeReason;
 
     @PrePersist
     protected void onPersist() {

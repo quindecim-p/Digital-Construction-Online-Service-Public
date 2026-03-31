@@ -235,7 +235,7 @@ public class ProjectServiceImpl implements ProjectService {
                 .orElseThrow(() -> new EntityNotFoundException("Проект не найден"));
 
         if (currentUser.getRole() == Role.ROLE_SELLER && !project.getSeller().getId().equals(currentUser.getId())) {
-            throw new AccessDeniedException("Риелторы не могут комментировать чужие проекты.");
+            throw new AccessDeniedException("Подрядчики не могут комментировать чужие проекты.");
         }
 
         Comment comment = new Comment();

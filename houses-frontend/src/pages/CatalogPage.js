@@ -112,7 +112,13 @@ const CatalogPage = () => {
                       <Link to={`/projects/${project.id}`} key={project.id} className="project-card-link">
                         <div key={project.id} className="project-card">
                           <div className="project-card-header">
-                              <img src={`http://localhost:8080${project.primaryImageUrl}`} alt={project.title} />
+                              <img 
+                                    src={project.primaryImageUrl 
+                                        ? `http://localhost:8080${project.primaryImageUrl}` 
+                                        : 'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80'
+                                    } 
+                                    alt={project.title} 
+                                />
                               {getStatusBadge(project.status)}
                               <div className="project-card-price-overlay">
                                   {project.price.toLocaleString('ru-RU')} BYN

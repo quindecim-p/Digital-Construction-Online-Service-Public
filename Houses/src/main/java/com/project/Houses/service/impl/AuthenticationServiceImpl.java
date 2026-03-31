@@ -165,7 +165,7 @@ public class AuthenticationServiceImpl implements AuthenticationService {
         if (userRepository.existsByLogin(request.getLogin())) throw new IllegalArgumentException("Этот логин уже занят");
         if (userRepository.existsByPersonalDataEmail(request.getEmail())) throw new IllegalArgumentException("Этот email уже используется");
         if (userRepository.existsByPersonalDataPhoneNumber(request.getPhoneNumber())) throw new IllegalArgumentException("Этот номер телефона уже зарегистрирован");
-        if (request.getRole() == Role.ROLE_SELLER && !StringUtils.hasText(request.getCompanyName())) throw new IllegalArgumentException("Название компании обязательно для риелтора");
+        if (request.getRole() == Role.ROLE_SELLER && !StringUtils.hasText(request.getCompanyName())) throw new IllegalArgumentException("Название компании обязательно для подрядчика");
     }
 
     @Data

@@ -238,7 +238,7 @@ const AdminUsersPage = () => {
                 <div className="tabs">
                     <button className={`tab-button ${activeTab === '' ? 'active' : ''}`} onClick={() => setActiveTab('')}>Все</button>
                     <button className={`tab-button ${activeTab === 'BUYER' ? 'active' : ''}`} onClick={() => setActiveTab('BUYER')}>Покупатели</button>
-                    <button className={`tab-button ${activeTab === 'SELLER' ? 'active' : ''}`} onClick={() => setActiveTab('SELLER')}>Риелторы</button>
+                    <button className={`tab-button ${activeTab === 'SELLER' ? 'active' : ''}`} onClick={() => setActiveTab('SELLER')}>Подрядчики</button>
                     <button className={`tab-button ${activeTab === 'ADMIN' ? 'active' : ''}`} onClick={() => setActiveTab('ADMIN')}>Админы</button>
                 </div>
             </div>
@@ -307,7 +307,7 @@ const AdminUsersPage = () => {
                         </label>
                         <label className={createFormData.role === 'ROLE_SELLER' ? 'active' : ''}>
                             <input type="radio" name="role" value="ROLE_SELLER" checked={createFormData.role === 'ROLE_SELLER'} onChange={handleCreateChange} />
-                            Риелтор
+                            Подрядчик
                         </label>
                     </div>
                     <div className="input-group"><label className="input-label">Логин *</label><input type="text" name="login" value={createFormData.login} onChange={handleCreateChange} className="input-field" required /></div>
@@ -363,7 +363,7 @@ const AdminUsersPage = () => {
                     <div className="input-group"><label className="input-label">Телефон</label><input type="tel" name="phoneNumber" value={editFormData.phoneNumber} onChange={handleEditChange} className="input-field" /></div>
                     <div className="input-group"><label className="input-label">Роль</label>
                         <select name="role" value={editFormData.role} onChange={handleEditChange} className="input-field">
-                            <option value="BUYER">Покупатель</option><option value="SELLER">Риелтор</option><option value="ADMIN">Администратор</option>
+                            <option value="BUYER">Покупатель</option><option value="SELLER">Подрядчик</option><option value="ADMIN">Администратор</option>
                         </select>
                     </div>
                     {editFormData.role === 'SELLER' && <>

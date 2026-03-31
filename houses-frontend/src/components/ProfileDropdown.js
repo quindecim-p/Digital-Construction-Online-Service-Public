@@ -34,7 +34,7 @@ const ProfileDropdown = ({ onLogout }) => {
   const getRoleName = (role) => {
       switch (role) {
           case 'ROLE_ADMIN': return 'Администратор';
-          case 'ROLE_SELLER': return 'Риелтор';
+          case 'ROLE_SELLER': return 'Подрядчик';
           case 'ROLE_BUYER': return 'Покупатель';
           default: return role;
       }

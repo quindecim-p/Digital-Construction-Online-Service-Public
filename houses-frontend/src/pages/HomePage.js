@@ -2,7 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { getCatalogProjects } from '../services/apiService';
 import { 
-    FaHome, FaKey, FaHandshake, FaShieldAlt, FaUserTie, 
+    FaHome, FaHammer, FaHandshake, FaShieldAlt, FaCogs, 
     FaChartLine, FaArrowRight 
 } from 'react-icons/fa';
 
@@ -31,21 +31,18 @@ const HomePage = ({ user }) => {
                 <div className="hero-overlay"></div>
                 <div className="hero-content">
                     <h1 className="hero-title">
-                        Искусство жить <span className="text-gold">исключительно</span>
+                        Строим будущее <span className="text-gold">прозрачно</span>
                     </h1>
                     <p className="hero-subtitle">
-                        PrimeEstates открывает двери в мир элитной недвижимости. 
-                        Технологии, комфорт и безупречный сервис на каждом этапе сделки.
+                        PrimeEstates - это единая цифровая платформа для покупки готовой недвижимости и управления индивидуальным строительством. Полный контроль от первой заявки до акта приемки.
                     </p>
                     <div className="hero-actions">
-                        <Link to="/projects" className="cta-button primary big-btn">
-                            Перейти в каталог
+                        <Link to="/build-request/new" className="cta-button primary big-btn">
+                            Заказать проект
                         </Link>
-                        {!user && (
-                            <Link to="/register" className="cta-button secondary big-btn">
-                                Стать партнером
-                            </Link>
-                        )}
+                        <Link to="/projects" className="cta-button secondary big-btn">
+                            Каталог объектов
+                        </Link>
                     </div>
                 </div>
             </section>
@@ -53,16 +50,16 @@ const HomePage = ({ user }) => {
             <section className="stats-banner">
                 <div className="container-wide stats-wrapper">
                     <div className="stat-item">
-                        <span className="stat-number">15+</span>
-                        <span className="stat-label">Лет на рынке</span>
+                        <span className="stat-number">100%</span>
+                        <span className="stat-label">Прозрачность смет</span>
+                    </div>
+                    <div className="stat-item">
+                        <span className="stat-number">24/7</span>
+                        <span className="stat-label">Связь с подрядчиком</span>
                     </div>
                     <div className="stat-item">
                         <span className="stat-number">1.2k</span>
-                        <span className="stat-label">Закрытых сделок</span>
-                    </div>
-                    <div className="stat-item">
-                        <span className="stat-number">350M</span>
-                        <span className="stat-label">BYN Оборот</span>
+                        <span className="stat-label">Успешных проектов</span>
                     </div>
                     <div className="stat-item">
                         <span className="stat-number">4.9</span>
@@ -76,24 +73,24 @@ const HomePage = ({ user }) => {
                     <h2 className="section-heading">Почему выбирают <span className="text-gold">PrimeEstates</span></h2>
                     <div className="benefits-grid">
                         <div className="benefit-card">
-                            <FaShieldAlt className="benefit-icon" />
-                            <h3>Безопасность сделок</h3>
-                            <p>Мы проверяем каждый объект и каждого участника. Ваши инвестиции под надежной юридической защитой нашей платформы.</p>
+                            <FaHammer className="benefit-icon" />
+                            <h3>Индивидуальное строительство</h3>
+                            <p>Не нашли дом мечты? Загрузите свой референс, укажите бюджет, и наши подрядчики разработают проект специально для вас.</p>
                         </div>
                         <div className="benefit-card">
                             <FaChartLine className="benefit-icon" />
-                            <h3>Честная оценка</h3>
-                            <p>Используем алгоритмы Big Data для анализа рынка, чтобы вы покупали по реальной цене и продавали с максимальной выгодой.</p>
+                            <h3>Календарное планирование</h3>
+                            <p>Следите за ходом стройки в реальном времени. Наглядная диаграмма Ганта покажет текущий этап и сроки завершения работ.</p>
                         </div>
                         <div className="benefit-card">
-                            <FaUserTie className="benefit-icon" />
-                            <h3>Персональный сервис</h3>
-                            <p>За каждым клиентом закрепляется менеджер. Мы на связи 24/7, чтобы решить любой вопрос: от ипотеки до дизайна.</p>
+                            <FaCogs className="benefit-icon" />
+                            <h3>Детальные сметы</h3>
+                            <p>Никаких скрытых платежей. Вся стоимость разбита по этапам с учетом материалов и услуг. Вы знаете, за что платите.</p>
                         </div>
                         <div className="benefit-card">
-                            <FaKey className="benefit-icon" />
-                            <h3>Эксклюзивная база</h3>
-                            <p>Доступ к закрытым продажам (Off-market), которые не попадают на публичные площадки. Только для наших клиентов.</p>
+                            <FaShieldAlt className="benefit-icon" />
+                            <h3>Цифровой документооборот</h3>
+                            <p>Договоры подряда, сметы и акты сдачи-приемки генерируются автоматически внутри системы на основе реальных данных.</p>
                         </div>
                     </div>
                 </div>
@@ -102,8 +99,8 @@ const HomePage = ({ user }) => {
             <section className="section-light">
                 <div className="container-wide">
                     <div className="section-header-row">
-                        <h2 className="section-heading text-dark">Новые поступления</h2>
-                        <Link to="/projects" className="link-arrow">Смотреть все <FaArrowRight /></Link>
+                        <h2 className="section-heading text-dark">Готовые объекты в продаже</h2>
+                        <Link to="/projects" className="link-arrow">Смотреть весь каталог <FaArrowRight /></Link>
                     </div>
                     
                     {loading ? (
@@ -115,7 +112,13 @@ const HomePage = ({ user }) => {
                                     <Link to={`/projects/${project.id}`} key={project.id} className="project-card-link">
                                         <div className="project-card home-card">
                                             <div className="project-card-header">
-                                                <img src={`http://localhost:8080${project.primaryImageUrl}`} alt={project.title} />
+                                                <img 
+                                                    src={project.primaryImageUrl 
+                                                        ? `http://localhost:8080${project.primaryImageUrl}` 
+                                                        : 'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80'
+                                                    } 
+                                                    alt={project.title} 
+                                                />
                                                 <span className="status-badge sale">В продаже</span>
                                                 <div className="project-card-price-overlay">
                                                     {project.price.toLocaleString('ru-RU')} BYN
@@ -134,7 +137,7 @@ const HomePage = ({ user }) => {
                                 ))
                             ) : (
                                 <div className="empty-placeholder-text text-dark">
-                                    <p>Объекты скоро появятся. Станьте первым продавцом!</p>
+                                    <p>Объекты скоро появятся. Вы можете стать первым!</p>
                                 </div>
                             )}
                         </div>
@@ -144,24 +147,24 @@ const HomePage = ({ user }) => {
 
             <section className="section-dark">
                 <div className="container-wide">
-                    <h2 className="section-heading">Путь к дому мечты</h2>
+                    <h2 className="section-heading">Путь к вашему новому дому</h2>
                     <div className="steps-container">
                         <div className="step-item">
                             <div className="step-number">01</div>
-                            <h3>Выбор</h3>
-                            <p>Изучите наш каталог с подробными фото, 3D-турами и честными описаниями.</p>
+                            <h3>Заявка</h3>
+                            <p>Оставьте заявку на постройку с указанием желаемых параметров и бюджета, либо выберите готовый проект.</p>
                         </div>
                         <div className="step-line"></div>
                         <div className="step-item">
                             <div className="step-number">02</div>
-                            <h3>Заявка</h3>
-                            <p>Оставьте заявку онлайн. Продавец свяжется с вами в чате платформы.</p>
+                            <h3>Планирование</h3>
+                            <p>Подрядчик подготовит смету и календарный график. Обсудите все детали в защищенном чате сделки.</p>
                         </div>
                         <div className="step-line"></div>
                         <div className="step-item">
                             <div className="step-number">03</div>
-                            <h3>Сделка</h3>
-                            <p>Оформление документов, безопасная оплата и передача ключей.</p>
+                            <h3>Реализация</h3>
+                            <p>Контролируйте стройку онлайн и подписывайте автоматически сгенерированные акты выполненных работ.</p>
                         </div>
                     </div>
                 </div>
@@ -172,12 +175,10 @@ const HomePage = ({ user }) => {
                     <div className="text-block">
                         <h2>Опыт, создающий наследие</h2>
                         <p>
-                            Компания <strong>PrimeEstates</strong> была основана с одной целью: изменить восприятие рынка недвижимости. 
-                            Мы объединили классический риелторский подход с современными IT-решениями.
+                            Компания <strong>PrimeEstates</strong> была основана с целью объединить строительный бизнес и современные IT-решения. Мы перевели сложный процесс постройки дома в удобный цифровой формат.
                         </p>
                         <p>
-                            Мы верим, что покупка дома — это не просто транзакция, это начало новой главы вашей жизни. 
-                            Наши аналитики, юристы и агенты работают как единый механизм, чтобы эта глава началась безупречно.
+                            Мы верим, что строительство не должно быть стрессом. Благодаря нашей CRM-системе, вы получаете полную прозрачность: от закупки каждого мешка цемента до подписания финального договора подряда.
                         </p>
                         <Link to="/contacts" className="cta-button secondary">Связаться с нами</Link>
                     </div>
@@ -191,11 +192,11 @@ const HomePage = ({ user }) => {
 
             <section className="cta-section">
                 <div className="cta-content">
-                    <h2>Готовы найти свой идеал?</h2>
-                    <p>Тысячи предложений уже ждут вас. Начните поиск прямо сейчас или разместите свой объект.</p>
+                    <h2>Готовы начать строительство?</h2>
+                    <p>Опишите дом своей мечты, и наши застройщики предложат лучшие условия реализации.</p>
                     <div className="cta-buttons-row">
-                        <Link to="/projects" className="cta-button primary big-btn">Искать дом</Link>
-                        <Link to="/contacts" className="cta-button secondary big-btn">Наши контакты</Link>
+                        <Link to="/build-request/new" className="cta-button primary big-btn">Оставить заявку</Link>
+                        <Link to="/projects" className="cta-button secondary big-btn">Смотреть готовые</Link>
                     </div>
                 </div>
             </section>

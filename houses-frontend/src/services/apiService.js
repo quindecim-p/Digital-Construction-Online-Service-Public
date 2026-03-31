@@ -38,6 +38,8 @@ export const getNotifications = () => apiClient.get('/notifications');
 export const getUnreadNotificationsCount = () => apiClient.get('/notifications/unread-count');
 export const markOneNotificationAsRead = (id) => apiClient.put(`/notifications/${id}/read`);
 export const markNotificationsAsRead = () => apiClient.put('/notifications/mark-read');
+export const getSettings = () => apiClient.get('/profile/settings');
+export const updateSettings = (settingsData) => apiClient.put('/profile/settings', settingsData);
 
 // Admin
 export const getAdminUsers = (params) => {
@@ -134,7 +136,7 @@ export const resolveReport = (reportId) => apiClient.put(`/reports/admin/${repor
 export const getDealInfo = (chatId) => {
     return apiClient.get(`/deal/${chatId}`);
 };
-export const closeDeal = (chatId) => apiClient.put(`/deal/${chatId}/close`);
+export const closeDeal = (chatId, reason) => apiClient.put(`/deal/${chatId}/close`, null, { params: { reason } });
 export const reopenDeal = (chatId) => apiClient.put(`/deal/${chatId}/reopen`);
 export const getChatHistory = (chatId) => {
     return apiClient.get(`/chat/${chatId}/history`);
@@ -152,3 +154,47 @@ export const downloadFile = (attachmentId) => {
     });
 };
 export const getMyChats = (params) => apiClient.get('/chat/my-list', { params });
+
+// Build Requests
+export const createBuildRequest = (requestData) => {
+    return apiClient.post('/build-requests', requestData);
+};
+export const getPendingBuildRequests = () => {
+    return apiClient.get('/build-requests/pending');
+};
+export const getMyBuildRequests = () => {
+    return apiClient.get('/build-requests/my');
+};
+export const acceptBuildRequest = (id) => {
+    return apiClient.post(`/build-requests/${id}/accept`);
+};
+export const cancelBuildRequest = (id) => {
+    return apiClient.put(`/build-requests/${id}/cancel`);
+};
+
+// Construction Stages
+export const getStages = (projectId) => {
+    return apiClient.get(`/stages/project/${projectId}`);
+};
+export const addStage = (projectId, stageData) => {
+    return apiClient.post(`/stages/project/${projectId}`, stageData);
+};
+export const updateStageStatus = (stageId, status) => {
+    return apiClient.put(`/stages/${stageId}/status`, null, { params: { status } });
+};
+export const deleteStage = (stageId) => {
+    return apiClient.delete(`/stages/${stageId}`);
+};
+export const addStageExpense = (stageId, expenseData) => apiClient.post(`/stages/${stageId}/expenses`, expenseData);
+export const deleteStageExpense = (expenseId) => apiClient.delete(`/stages/expenses/${expenseId}`);
+
+// Documents
+export const generateContract = (chatId) => {
+    return apiClient.get(`/documents/deal/${chatId}/contract`, { responseType: 'blob' });
+};
+export const generateEstimate = (chatId) => {
+    return apiClient.get(`/documents/deal/${chatId}/estimate`, { responseType: 'blob' });
+};
+export const generateAct = (chatId, stageId) => {
+    return apiClient.get(`/documents/deal/${chatId}/act/${stageId}`, { responseType: 'blob' });
+};

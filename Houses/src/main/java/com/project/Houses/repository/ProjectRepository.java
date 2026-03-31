@@ -16,8 +16,10 @@ import java.util.Optional;
 public interface ProjectRepository extends JpaRepository<Project, Long>, JpaSpecificationExecutor<Project> {
     @Query("SELECT p FROM Project p JOIN FETCH p.seller s JOIN FETCH s.personalData WHERE p.id = :id")
     Optional<Project> findByIdWithSeller(@Param("id") Long id);
+
     @Modifying
     @Query("UPDATE Project p SET p.viewCount = p.viewCount + 1 WHERE p.id = :id")
     void incrementViewCount(Long id);
+
     List<Project> findAllBySeller(User seller);
 }

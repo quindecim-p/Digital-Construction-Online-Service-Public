@@ -9,7 +9,7 @@ const fieldLabels = {
     users: {
         totalUsers: 'Всего пользователей',
         totalBuyers: 'Покупателей',
-        totalSellers: 'Риелторов',
+        totalSellers: 'Подрядчиков',
         totalAdmins: 'Администраторов',
         blockedUsers: 'Заблокированных',
     },
@@ -103,7 +103,7 @@ const AdminReportModal = ({ isOpen, onClose, stats, currentUser }) => {
         doc.setFont('Roboto', 'normal');
 
         const headStyles = { font: 'Roboto', fontStyle: 'bold', fillColor: [44, 62, 80], textColor: 255 };
-        const bodyStyles = { font: 'Roboto', fontStyle: 'normal', textColor: 0 }; // Черный текст
+        const bodyStyles = { font: 'Roboto', fontStyle: 'normal', textColor: 0 };
 
         const addHeaderAndFooter = () => {
             const pageCount = doc.internal.getNumberOfPages();
@@ -134,7 +134,7 @@ const AdminReportModal = ({ isOpen, onClose, stats, currentUser }) => {
         const usersData = [];
         if (selectedFields.users.totalUsers) usersData.push(['Всего пользователей', stats.totalUsers]);
         if (selectedFields.users.totalBuyers) usersData.push(['Покупателей', stats.totalBuyers]);
-        if (selectedFields.users.totalSellers) usersData.push(['Риелторов', stats.totalSellers]);
+        if (selectedFields.users.totalSellers) usersData.push(['Подрядчиков', stats.totalSellers]);
         if (selectedFields.users.totalAdmins) usersData.push(['Администраторов', stats.totalAdmins]);
         if (selectedFields.users.blockedUsers) usersData.push(['Заблокированных', stats.blockedUsers]);
 

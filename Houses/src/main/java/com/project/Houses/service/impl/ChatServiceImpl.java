@@ -80,7 +80,7 @@ public class ChatServiceImpl implements ChatService {
                     if (correspondent.getPersonalData() != null) {
                         dto.setCorrespondentFullName(correspondent.getPersonalData().getFirstName() + " " + correspondent.getPersonalData().getLastName());
                     }
-                    dto.setCorrespondentRole(isCurrentUserBuyer ? "Продавец" : "Покупатель");
+                    dto.setCorrespondentRole(isCurrentUserBuyer ? "Подрядчик" : "Покупатель");
 
                     return dto;
                 })

@@ -105,7 +105,7 @@ const RegisterPage = () => {
                             </label>
                             <label className={formData.role === 'ROLE_SELLER' ? 'active' : ''}>
                                 <input type="radio" name="role" value="ROLE_SELLER" checked={formData.role === 'ROLE_SELLER'} onChange={handleChange} />
-                                Риелтор
+                                Подрядчик
                             </label>
                         </div>
 

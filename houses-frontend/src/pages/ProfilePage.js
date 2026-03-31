@@ -99,7 +99,7 @@ const ProfilePage = () => {
 
         {formData.role === 'ROLE_SELLER' && (
           <div className="form-section">
-            <h3>Информация о риелторе</h3>
+            <h3>Информация о подрядчике</h3>
             <div className="input-group">
               <label className="input-label">Название компании</label>
               <input type="text" name="companyName" value={formData.companyName || ''} className="input-field" disabled={!isEditing} onChange={handleChange} />

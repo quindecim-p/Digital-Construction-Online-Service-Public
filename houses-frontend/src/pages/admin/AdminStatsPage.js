@@ -56,7 +56,7 @@ const AdminStatsPage = () => {
 
     const roleDistribution = [
         { name: 'Покупатели', value: stats.totalBuyers },
-        { name: 'Риелторы', value: stats.totalSellers },
+        { name: 'Подрядчики', value: stats.totalSellers },
         { name: 'Админы', value: stats.totalAdmins }
     ];
     const COLORS_ROLES = [COLORS.blue, COLORS.gold, COLORS.grey];
@@ -85,7 +85,6 @@ const AdminStatsPage = () => {
             <div className="chart-row-split">
                 <div className="chart-container">
                     <h3>Распределение ролей</h3>
-                    {/* ИЗМЕНЕНИЕ: height="100%" чтобы график занял всю высоту карточки */}
                     <ResponsiveContainer width="100%" height="100%">
                         <PieChart>
                             <Pie 
@@ -110,7 +109,6 @@ const AdminStatsPage = () => {
 
                 <div className="chart-container">
                     <h3>Статистика жалоб (Reports)</h3>
-                    {/* Удален inline style, теперь управляется через CSS .chart-container .stats-grid */}
                     <div className="stats-grid">
                         <StatCard icon={<FaExclamationTriangle />} title="Открытых жалоб" value={stats.openReports} />
                         <StatCard icon={<FaCheckCircle />} title="Всего решено" value={stats.resolvedReports} />

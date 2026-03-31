@@ -21,7 +21,6 @@ public class KafkaProducerServiceImpl implements KafkaProducerService {
 
         System.out.println(">>> [KAFKA PRODUCER] 1. Пытаюсь отправить сообщение: " + event);
 
-        // Отправляем и ждем подтверждения (асинхронно)
         CompletableFuture<SendResult<String, Object>> future = kafkaTemplate.send(topic, event);
 
         future.whenComplete((result, ex) -> {

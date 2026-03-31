@@ -282,9 +282,6 @@ public class AdminServiceImpl implements AdminService {
                 .orElseThrow(() -> new IllegalStateException("Текущий аутентифицированный пользователь не найден"));
     }
 
-    /**
-     * Универсальный метод поиска и проверки прав доступа к пользователю.
-     */
     private User findAndAuthorizeTargetUser(Long targetUserId, boolean disallowSelf) {
         User currentUser = getCurrentUser();
 
@@ -317,13 +314,13 @@ public class AdminServiceImpl implements AdminService {
         if (userRepository.existsByLogin(request.getLogin())) throw new IllegalArgumentException("Этот логин уже занят");
         if (userRepository.existsByPersonalDataEmail(request.getEmail())) throw new IllegalArgumentException("Этот email уже используется");
         if (userRepository.existsByPersonalDataPhoneNumber(request.getPhoneNumber())) throw new IllegalArgumentException("Этот номер телефона уже зарегистрирован");
-        if (request.getRole() == Role.ROLE_SELLER && !StringUtils.hasText(request.getCompanyName())) throw new IllegalArgumentException("Название компании обязательно для риелтора");
+        if (request.getRole() == Role.ROLE_SELLER && !StringUtils.hasText(request.getCompanyName())) throw new IllegalArgumentException("Название компании обязательно для подрядчика");
     }
 
     private void validateUserCredentialsOnUpdate(AdminUserUpdateDto updateDto, User userToUpdate) {
         if (!userToUpdate.getLogin().equals(updateDto.getLogin()) && userRepository.existsByLogin(updateDto.getLogin())) throw new IllegalArgumentException("Этот логин уже занят");
         if (!userToUpdate.getPersonalData().getEmail().equals(updateDto.getEmail()) && userRepository.existsByPersonalDataEmail(updateDto.getEmail())) throw new IllegalArgumentException("Этот email уже используется");
         if (!userToUpdate.getPersonalData().getPhoneNumber().equals(updateDto.getPhoneNumber()) && userRepository.existsByPersonalDataPhoneNumber(updateDto.getPhoneNumber())) throw new IllegalArgumentException("Этот номер телефона уже зарегистрирован");
-        if (updateDto.getRole() == Role.ROLE_SELLER && !StringUtils.hasText(updateDto.getCompanyName())) throw new IllegalArgumentException("Название компании обязательно для риелтора");
+        if (updateDto.getRole() == Role.ROLE_SELLER && !StringUtils.hasText(updateDto.getCompanyName())) throw new IllegalArgumentException("Название компании обязательно для подрядчика");
     }
 }

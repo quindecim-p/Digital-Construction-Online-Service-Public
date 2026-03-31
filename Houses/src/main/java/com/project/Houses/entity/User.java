@@ -67,6 +67,12 @@ public class User implements UserDetails {
     @OneToMany(mappedBy = "author", cascade = CascadeType.ALL, fetch = FetchType.LAZY)
     private List<Comment> comments;
 
+    @Column(name = "push_notifications_enabled")
+    private Boolean pushNotificationsEnabled = true;
+
+    @Column(name = "email_notifications_enabled")
+    private Boolean emailNotificationsEnabled = true;
+
     private String passwordResetToken;
     private LocalDateTime tokenExpiryDate;
 

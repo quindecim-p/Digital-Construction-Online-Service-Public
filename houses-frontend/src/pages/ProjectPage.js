@@ -48,7 +48,6 @@ const CommentItem = ({ comment, onReply, canReply }) => {
             </div>
             <p className="comment-text">{comment.text}</p>
             
-            {/* Кнопка "Ответить" видна только если есть права (Покупатель или Владелец) */}
             {canReply && (
                 <button onClick={() => setIsReplying(!isReplying)} className="reply-button">Ответить</button>
             )}
@@ -60,7 +59,6 @@ const CommentItem = ({ comment, onReply, canReply }) => {
             )}
             {comment.replies && comment.replies.length > 0 && (
                 <div className="comment-replies">
-                    {/* Передаем права на ответ вложенным комментариям */}
                     {comment.replies.map(reply => ( 
                         <CommentItem key={reply.id} comment={reply} onReply={onReply} canReply={canReply} /> 
                     ))}
@@ -257,9 +255,23 @@ const ProjectPage = () => {
 
             <div className="project-details-layout">
                 <div className="project-gallery">
-                    <Carousel showThumbs={false} infiniteLoop useKeyboardArrows autoPlay>
-                        {(project.images || []).map((image, index) => ( <div key={image.id || index}><img src={`http://localhost:8080${image.url}`} alt={`Фото ${index + 1}`} /></div> ))}
-                    </Carousel>
+                    {project.images && project.images.length > 0 ? (
+                        <Carousel showThumbs={false} infiniteLoop useKeyboardArrows autoPlay>
+                            {project.images.map((image, index) => ( 
+                                <div key={image.id || index}>
+                                    <img src={`http://localhost:8080${image.url}`} alt={`Фото ${index + 1}`} />
+                                </div> 
+                            ))}
+                        </Carousel>
+                    ) : (
+                        <div>
+                            <img 
+                                src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80" 
+                                alt="Проект без фото" 
+                                style={{ width: '100%', borderRadius: '12px', objectFit: 'cover', maxHeight: '600px' }} 
+                            />
+                        </div>
+                    )}
                 </div>
                 <div className="project-info">
                     <div className="info-section"><p className="price">{project.price.toLocaleString('ru-RU')} BYN</p><p className="address">{project.address}</p></div>
@@ -279,7 +291,7 @@ const ProjectPage = () => {
 
             {project.seller && (
                  <div className="project-seller-section">
-                    <h3>Продавец</h3>
+                    <h3>Подрядчик</h3>
                     <div className="seller-info-content">
                         <div className="seller-avatar">{project.seller.firstName && project.seller.firstName.charAt(0)}</div>
                         <div className="seller-details">
@@ -309,7 +321,6 @@ const ProjectPage = () => {
                 <div className="project-tabs__content">
                     {activeTab === 'reviews' && (
                         <div className="project-reviews-section">
-                            {/* Отзывы пишет ТОЛЬКО покупатель */}
                             {isBuyer && <ReviewForm onSubmit={handleAddReview} />}
                             <PaginatedList
                                 items={reviews}
@@ -321,7 +332,6 @@ const ProjectPage = () => {
 
                     {activeTab === 'comments' && (
                         <div className="project-comments-section">
-                            {/* Новые комменты пишет ТОЛЬКО покупатель */}
                             {isBuyer && <CommentForm onSubmit={handleAddComment} />}
                             <PaginatedList
                                 items={comments}
@@ -330,7 +340,6 @@ const ProjectPage = () => {
                                         key={comment.id} 
                                         comment={comment} 
                                         onReply={handleAddComment} 
-                                        // Отвечать могут покупатели или владелец ЭТОГО объекта
                                         canReply={isBuyer || isOwner}
                                     />
                                 )}

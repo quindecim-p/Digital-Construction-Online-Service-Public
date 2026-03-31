@@ -137,7 +137,7 @@ const ReportModal = ({ isOpen, onClose, stats, currentUser }) => {
                 doc.setDrawColor(0);
                 doc.line(14, 24, 196, 24);
 
-                const footerText = `Сформировано: ${date} | Риелтор: ${currentUser.login} | Стр. ${i} из ${pageCount}`;
+                const footerText = `Сформировано: ${date} | Подрядчик: ${currentUser.login} | Стр. ${i} из ${pageCount}`;
                 doc.setFontSize(9);
                 doc.setFont('Roboto', 'normal'); 
                 doc.setTextColor(0);
@@ -147,7 +147,7 @@ const ReportModal = ({ isOpen, onClose, stats, currentUser }) => {
 
         doc.setFontSize(11);
         doc.setTextColor(0);
-        doc.text(`Риелтор: ${currentUser.firstName} ${currentUser.lastName} (${currentUser.login})`, 14, 35);
+        doc.text(`Подрядчик: ${currentUser.firstName} ${currentUser.lastName} (${currentUser.login})`, 14, 35);
         
         let lastTableY = 40;
 

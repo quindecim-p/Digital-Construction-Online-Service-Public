@@ -3,8 +3,11 @@ package com.project.Houses.service.impl;
 import com.project.Houses.dto.chat.DealInfoDto;
 import com.project.Houses.dto.user.UserProfileDto;
 import com.project.Houses.entity.Application;
+import com.project.Houses.entity.Project;
 import com.project.Houses.entity.User;
 import com.project.Houses.enums.ApplicationStatus;
+import com.project.Houses.enums.DealCloseReason;
+import com.project.Houses.enums.ProjectStatus;
 import com.project.Houses.repository.ApplicationRepository;
 import com.project.Houses.repository.UserRepository;
 import com.project.Houses.service.DealService;
@@ -62,7 +65,7 @@ public class DealServiceImpl implements DealService {
 
     @Override
     @Transactional
-    public void closeDeal(UUID chatId) {
+    public void closeDeal(UUID chatId, DealCloseReason reason) {
         User currentUser = getCurrentUser();
         Application app = applicationRepository.findByChatId(chatId)
                 .orElseThrow(() -> new EntityNotFoundException("Сделка не найдена"));
@@ -79,6 +82,13 @@ public class DealServiceImpl implements DealService {
 
         app.setStatus(ApplicationStatus.CLOSED);
         app.setClosedBy(currentUser);
+        app.setCloseReason(reason);
+
+        if (reason == DealCloseReason.SUCCESS_SOLD) {
+            Project project = app.getProject();
+            project.setStatus(ProjectStatus.SOLD);
+        }
+
         applicationRepository.save(app);
     }
 
